@@ -1,0 +1,167 @@
+/* ==========================================================================
+   DESIGN TOKENS & CSS VARIABLES (المرحلة 3)
+   نظام تصميم طبي نظيف وهادئ: أزرق سماوي/تركواز طبي مع رمادي ناعم وتوافق كامل Dark Mode
+   ========================================================================== */
+
+:root {
+    /* الخط الأساسي */
+    --font-sans: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* تدرج المسافات المنظم (Spacing Scale: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 / 64) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* أنصاف الأقطار (Border Radii) */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* منطقة اللمس الآمنة للهواتف Touch Target */
+    --touch-min: 44px;
+
+    /* الظلال الهادئة الطبيعية (Shadows) */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+
+    /* الألوان الأساسية (Light Mode) */
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --bg-muted: #e2e8f0;
+
+    --border-color: #e2e8f0;
+    --border-subtle: #edf2f7;
+    --border-hover: #cbd5e1;
+    --border-focus: #0284c7;
+
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+    --text-inverse: #ffffff;
+
+    /* ألوان البراند (طبي هادئ وراقي: كحلي طبي + تركواز حيوي) */
+    --color-primary: #0284c7;          /* Sky/Cerulean Medical Blue */
+    --color-primary-hover: #0369a1;
+    --color-primary-soft: #f0f9ff;
+    --color-primary-border: #bae6fd;
+
+    --color-teal: #0d9488;             /* Clinical Teal */
+    --color-teal-hover: #0f766e;
+    --color-teal-soft: #f0fdfa;
+
+    --color-success: #16a34a;          /* Success Green */
+    --color-success-hover: #15803d;
+    --color-success-soft: #f0fdf4;
+    --color-success-border: #bbf7d0;
+
+    --color-warning: #ea580c;          /* Warning Amber */
+    --color-warning-soft: #fff7ed;
+    --color-warning-border: #fed7aa;
+
+    --color-danger: #dc2626;           /* Danger Red */
+    --color-danger-hover: #b91c1c;
+    --color-danger-soft: #fef2f2;
+    --color-danger-border: #fecaca;
+
+    /* أبعاد الحاويات القصوى */
+    --container-max: 1240px;
+    --header-height: 72px;
+
+    /* التوافقية مع المتغيرات السابقة في المشروع */
+    --dd-font: var(--font-sans);
+    --dd-radius: var(--radius-md);
+    --dd-radius-sm: var(--radius-sm);
+    --dd-radius-lg: var(--radius-lg);
+    --dd-touch: var(--touch-min);
+    --dd-space: var(--space-4);
+    --dd-shadow: var(--shadow-md);
+    --dd-shadow-sm: var(--shadow-sm);
+    --dd-max: var(--container-max);
+
+    --dd-navy: #0f172a;
+    --dd-blue: var(--color-primary);
+    --dd-blue-dark: var(--color-primary-hover);
+    --dd-blue-soft: var(--color-primary-soft);
+    --dd-teal: var(--color-teal);
+    --dd-ink: var(--text-main);
+    --dd-muted: var(--text-muted);
+    --dd-line: var(--border-color);
+    --dd-canvas: var(--bg-page);
+    --dd-paper: var(--bg-surface);
+}
+
+/* ==========================================================================
+   DARK MODE
+   دعم الوضع الليلي المتوافق مع toggle المشروع الحالي
+   ========================================================================== */
+html.dark, body.dark, [data-theme="dark"] {
+    --bg-page: #0b1120;
+    --bg-surface: #131d31;
+    --bg-surface-elevated: #1a2742;
+    --bg-subtle: #1e293b;
+    --bg-muted: #334155;
+
+    --border-color: #1e293b;
+    --border-subtle: #243248;
+    --border-hover: #475569;
+    --border-focus: #38bdf8;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --text-inverse: #0f172a;
+
+    --color-primary: #38bdf8;
+    --color-primary-hover: #7dd3fc;
+    --color-primary-soft: rgba(56, 189, 248, 0.12);
+    --color-primary-border: rgba(56, 189, 248, 0.25);
+
+    --color-teal: #14b8a6;
+    --color-teal-hover: #2dd4bf;
+    --color-teal-soft: rgba(20, 184, 166, 0.12);
+
+    --color-success: #22c55e;
+    --color-success-hover: #4ade80;
+    --color-success-soft: rgba(34, 197, 94, 0.12);
+    --color-success-border: rgba(34, 197, 94, 0.25);
+
+    --color-warning: #f97316;
+    --color-warning-soft: rgba(249, 115, 22, 0.12);
+    --color-warning-border: rgba(249, 115, 22, 0.25);
+
+    --color-danger: #ef4444;
+    --color-danger-hover: #f87171;
+    --color-danger-soft: rgba(239, 68, 68, 0.12);
+    --color-danger-border: rgba(239, 68, 68, 0.25);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+
+    --dd-navy: #f8fafc;
+    --dd-blue: var(--color-primary);
+    --dd-blue-dark: var(--color-primary-hover);
+    --dd-blue-soft: var(--color-primary-soft);
+    --dd-teal: var(--color-teal);
+    --dd-ink: var(--text-main);
+    --dd-muted: var(--text-muted);
+    --dd-line: var(--border-color);
+    --dd-canvas: var(--bg-page);
+    --dd-paper: var(--bg-surface);
+}

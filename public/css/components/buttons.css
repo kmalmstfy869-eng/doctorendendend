@@ -1,0 +1,116 @@
+/* ==========================================================================
+   BUTTONS COMPONENT
+   ========================================================================== */
+
+.btn, .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--touch-min, 44px);
+    padding: 0.55rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn:disabled, .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Primary */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    color: #ffffff;
+    box-shadow: 0 4px 8px rgba(2, 132, 199, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Teal */
+.btn-teal {
+    background-color: var(--color-teal);
+    color: #ffffff;
+}
+.btn-teal:hover {
+    background-color: var(--color-teal-hover);
+    color: #ffffff;
+}
+
+/* Secondary / Outline */
+.btn-secondary, .btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+.btn-secondary:hover, .btn-outline:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-hover);
+    color: var(--text-main);
+}
+
+/* Success */
+.btn-success {
+    background-color: var(--color-success);
+    color: #ffffff;
+}
+.btn-success:hover {
+    background-color: var(--color-success-hover);
+    color: #ffffff;
+}
+
+/* Danger */
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #ffffff;
+}
+.btn-danger:hover {
+    background-color: var(--color-danger-hover);
+    color: #ffffff;
+}
+
+/* Soft Variants */
+.btn-soft-primary {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    border-color: var(--color-primary-border);
+}
+.btn-soft-primary:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-soft-danger {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+    border-color: var(--color-danger-border);
+}
+
+/* Sizes */
+.btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+    min-height: 50px;
+    padding: 0.75rem 1.65rem;
+    font-size: 1.05rem;
+    border-radius: var(--radius-lg);
+}

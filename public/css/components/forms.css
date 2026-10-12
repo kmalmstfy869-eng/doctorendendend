@@ -1,0 +1,47 @@
+/* ==========================================================================
+   FORMS & INPUTS COMPONENT
+   ========================================================================== */
+
+.form-group, .field-group {
+    margin-bottom: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    text-align: start;
+}
+
+.form-label, .field-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.form-control, .input-text, select.form-control, textarea.form-control {
+    width: 100%;
+    min-height: var(--touch-min, 44px);
+    padding: 0.6rem 0.95rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    text-align: start;
+}
+
+.form-control:focus, .input-text:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-subtle);
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}

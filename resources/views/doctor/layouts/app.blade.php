@@ -11,6 +11,23 @@
     <link rel="icon" type="image/png" href="{{ asset('logo/favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('logo/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo/favicon.png') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    {{-- Core & Design Tokens --}}
+    <link rel="stylesheet" href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/reset.css') }}?v={{ @filemtime(public_path('css/core/reset.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/typography.css') }}?v={{ @filemtime(public_path('css/core/typography.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/utilities.css') }}?v={{ @filemtime(public_path('css/core/utilities.css')) ?: time() }}">
+
+    {{-- Components --}}
+    <link rel="stylesheet" href="{{ asset('css/components/buttons.css') }}?v={{ @filemtime(public_path('css/components/buttons.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/cards.css') }}?v={{ @filemtime(public_path('css/components/cards.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/badges.css') }}?v={{ @filemtime(public_path('css/components/badges.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/tables.css') }}?v={{ @filemtime(public_path('css/components/tables.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
+
+    {{-- Doctor Dashboard Base --}}
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/sidebar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
@@ -20,7 +37,6 @@
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/sidebar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/ux.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     @stack('extra_style')
 </head>
 

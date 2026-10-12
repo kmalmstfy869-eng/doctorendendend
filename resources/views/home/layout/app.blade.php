@@ -33,11 +33,28 @@
     ====================================================== --}}
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    {{-- Core & Design Tokens --}}
+    <link rel="stylesheet" href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/reset.css') }}?v={{ @filemtime(public_path('css/core/reset.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/typography.css') }}?v={{ @filemtime(public_path('css/core/typography.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/core/utilities.css') }}?v={{ @filemtime(public_path('css/core/utilities.css')) ?: time() }}">
+
+    {{-- Components --}}
+    <link rel="stylesheet" href="{{ asset('css/components/buttons.css') }}?v={{ @filemtime(public_path('css/components/buttons.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/cards.css') }}?v={{ @filemtime(public_path('css/components/cards.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/badges.css') }}?v={{ @filemtime(public_path('css/components/badges.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/tables.css') }}?v={{ @filemtime(public_path('css/components/tables.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
+
+    {{-- Layout & Public Base --}}
     <link rel="stylesheet" href="{{ asset('css/home/test.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home/settings.css') }}">
     <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layouts/public-nav.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/public-layout.css') }}?v={{ @filemtime(public_path('css/layouts/public-layout.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/public/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/public/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('css/public/refine.css') }}">
@@ -53,6 +70,7 @@
     <link rel="stylesheet" href="{{ asset('css/public/search-ui.css') }}">
 
     @stack('styles')
+    @stack('extra_style')
 
 </head>
 
@@ -550,7 +568,8 @@
     ====================================================== --}}
 
     @stack('scripts')
-
+    @stack('extra_scripts')
+    @stack('extra_java')
 
 </body>
 
