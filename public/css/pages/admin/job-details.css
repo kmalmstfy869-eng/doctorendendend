@@ -128,13 +128,13 @@
 .jd-page .jd-btn--reject { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
 .jd-page .jd-btn--delete { background: #fef2f2; color: #b91c1c; border-color: #fecaca; margin-inline-start: auto; }
 
-/* ---------- موبايل ---------- */
+/* ---------- موبايل و Pixel 9 Pro (412px) ---------- */
 @media (max-width: 640px) {
-    .jd-page { gap: 1rem; }
+    .jd-page { gap: 1rem; padding-inline: 12px; }
 
     .jd-page .jd-hero { flex-wrap: wrap; gap: .85rem; padding: 1.1rem; }
-    .jd-page .jd-hero h2 { font-size: 1.2rem; }
-    .jd-page .jd-hero__main { flex-basis: calc(100% - 4.5rem); }
+    .jd-page .jd-hero h2 { font-size: 1.25rem; }
+    .jd-page .jd-hero__main { flex: 1 1 100%; min-width: 0; }
     .jd-page .jd-hero__status { width: 100%; }
 
     .jd-page .jd-sec__head { padding: .85rem 1rem; }
@@ -149,6 +149,22 @@
 }
 
 @media (max-width: 480px) {
-    .jd-page .jd-row { flex-direction: column; gap: .1rem; padding: .7rem 0; }
-    .jd-page .jd-row dt { flex: none; }
+    .jd-page .jd-row { 
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.25rem; 
+        padding: 0.75rem 0; 
+        text-align: start;
+    }
+    .jd-page .jd-row dt { 
+        flex: none; 
+        font-size: 0.8rem;
+        color: var(--text-muted, #64748b);
+        margin: 0;
+    }
+    .jd-page .jd-row dd {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
 }
