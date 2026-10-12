@@ -1,0 +1,82 @@
+.assistant-toggle-icon {
+    transition: transform 0.2s ease;
+}
+
+.assistant-toggle-icon.is-open {
+    transform: rotate(180deg);
+}
+/* =========================================================
+   PENDING EMAIL
+========================================================= */
+
+.assistant-pending-email {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    margin-top: 8px;
+    padding: 9px 11px;
+
+    border-radius: 10px;
+
+    background: rgba(232, 155, 32, .10);
+    border: 1px solid rgba(232, 155, 32, .30);
+
+    white-space: normal;
+}
+
+.assistant-pending-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #e89b20;
+}
+
+.assistant-pending-address {
+    margin: 2px 0;
+    word-break: break-all;
+}
+
+.assistant-pending-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    margin-top: 2px;
+
+    color: #e89b20;
+    font-weight: 700;
+}
+/* زر إظهار/إخفاء كلمة المرور */
+.password-eye {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 0.75rem;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--muted-foreground, #64748b);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.password-eye:hover {
+    color: var(--foreground, #0f172a);
+    background: rgba(100, 116, 139, 0.12);
+}
+
+.password-eye svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* مساحة للأيقونة داخل الحقل */
+.relative:has(> .password-eye) > .field-input {
+    padding-inline-end: 2.5rem;
+}
