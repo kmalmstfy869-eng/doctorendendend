@@ -372,9 +372,9 @@
                             <div class="med-gallery">
 
                                 @foreach ($doctor?->clinic_images as $image)
-                                    <div class="med-gallery-image" data-image="{{ asset('storage/' . $image) }}">
+                                    <div class="med-gallery-image clinic-image-frame" data-gallery="clinic-{{ $doctor->id }}" data-image="{{ asset('storage/' . $image) }}">
 
-                                        <img src="{{ asset('storage/' . $image) }}" alt="صورة العيادة">
+                                        <img src="{{ asset('storage/' . $image) }}" alt="صورة العيادة" loading="lazy">
 
                                         <div class="med-image-overlay">
                                             <i class="fa-solid fa-expand"></i>

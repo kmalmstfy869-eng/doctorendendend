@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="{{ asset('css/components/tables.css') }}?v={{ @filemtime(public_path('css/components/tables.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/components/gallery.css') }}?v={{ @filemtime(public_path('css/components/gallery.css')) ?: time() }}">
 
     {{-- Layout & Public Base --}}
     <link rel="stylesheet" href="{{ asset('css/home/test.css') }}">
@@ -559,6 +560,7 @@
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/core/public-nav.js') }}"></script>
     <script src="{{ asset('js/doctor_details.js') }}"></script>
+    <script src="{{ asset('js/components/gallery.js') }}"></script>
     <script src="{{ asset('sw.js') }}"></script>
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>

@@ -71,6 +71,7 @@
 
 <script src="{{ asset('js/app_doctor.js') }}"></script>
 <script src="{{ asset('js/doctor_details.js') }}"></script>
+<script src="{{ asset('js/components/gallery.js') }}"></script>
     <script src="{{ asset('sw.js') }}"></script>
     <script src="{{ asset('js/push-notifications.js') }}"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
