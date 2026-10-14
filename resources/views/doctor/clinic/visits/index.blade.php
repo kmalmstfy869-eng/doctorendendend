@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/print.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/visits.css') }}">
 @endpush
-@section('title', 'الزيارات والكشوفات | دليل الأطباء')
+@section('title', 'الزيارات والكشوفات | ' . config('app.name'))
 
 @section('content')
 

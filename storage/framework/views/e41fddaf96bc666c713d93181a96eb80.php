@@ -1,17 +1,16 @@
-<?php $__env->startSection('title', 'جميع الأطباء | دليل الأطباء'); ?>
-
+<?php $__env->startSection('title', config('app.name') . ' | جميع الأطباء'); ?>
 <?php $__env->startSection('content'); ?>
 
     <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal4638470e2252daaacf3a7056bec03606 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.secondhero','data' => ['title' => 'جميع الأطباء','address' => 'دليل الأطباء المعتمد','contet1' => 'ابحث عن الطبيب','contentContinuation' => 'المناسب لك','note' => 'تصفح الأطباء حسب التخصص والمنطقة، وشاهد البيانات المتاحة لكل طبيب بسهولة.','home' => true]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.secondhero','data' => ['title' => 'جميع الأطباء','address' => ''.e(config('app.name')).' المعتمد','contet1' => 'ابحث عن الطبيب','contentContinuation' => 'المناسب لك','note' => 'تصفح الأطباء حسب التخصص والمنطقة، وشاهد البيانات المتاحة لكل طبيب بسهولة.','home' => true]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('home.hero.secondhero'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['title' => 'جميع الأطباء','address' => 'دليل الأطباء المعتمد','contet1' => 'ابحث عن الطبيب','content_continuation' => 'المناسب لك','note' => 'تصفح الأطباء حسب التخصص والمنطقة، وشاهد البيانات المتاحة لكل طبيب بسهولة.','home' => true]); ?>
+<?php $component->withAttributes(['title' => 'جميع الأطباء','address' => ''.e(config('app.name')).' المعتمد','contet1' => 'ابحث عن الطبيب','content_continuation' => 'المناسب لك','note' => 'تصفح الأطباء حسب التخصص والمنطقة، وشاهد البيانات المتاحة لكل طبيب بسهولة.','home' => true]); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal4638470e2252daaacf3a7056bec03606)): ?>
@@ -181,14 +180,14 @@
 
     <?php if (isset($component)) { $__componentOriginal7467471fa22351805a182d948e9da6fe = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal7467471fa22351805a182d948e9da6fe = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.banner.firstbanner','data' => ['nav' => 'هل أنت طبيب؟','title' => 'أنشئ ملفك الطبي وعرّف المرضى بخدماتك','link' => 'انضم لدليل الأطباء','route' => route('doctor_join')]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.banner.firstbanner','data' => ['nav' => 'هل أنت طبيب؟','title' => 'أنشئ ملفك الطبي وعرّف المرضى بخدماتك','link' => 'انضم إلى '.e(config('app.name')).'','route' => route('doctor_join')]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('home.banner.firstbanner'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['nav' => 'هل أنت طبيب؟','title' => 'أنشئ ملفك الطبي وعرّف المرضى بخدماتك','link' => 'انضم لدليل الأطباء','route' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute(route('doctor_join'))]); ?>
+<?php $component->withAttributes(['nav' => 'هل أنت طبيب؟','title' => 'أنشئ ملفك الطبي وعرّف المرضى بخدماتك','link' => 'انضم إلى '.e(config('app.name')).'','route' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute(route('doctor_join'))]); ?>
 
         سجّل كطبيب، للظهور في الموقع والوصول إلى المرضى.
 

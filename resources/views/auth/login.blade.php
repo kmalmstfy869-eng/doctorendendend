@@ -1,6 +1,5 @@
 @extends('home.layout.app')
-
-@section('title', 'تسجيل الدخول | دليل الأطباء')
+@section('title', config('app.name') . ' | تسجيل الدخول')
 
 @section('content')
 

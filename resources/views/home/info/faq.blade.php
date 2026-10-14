@@ -1,15 +1,18 @@
 @extends('home.layout.app')
 
-@section('title', 'الأسئلة الشائعة | دليل الأطباء')
-
+@section('title', config('app.name') . ' | الأسئلة الشائعة')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/public/faq.css') }}">
 @endpush
 
 @section('content')
-    <x-home.hero.secondhero title="الأسئلة الشائعة" address="فريق دليل طبيب" contet1=" لديك سؤال؟ لدينا "
-        content_continuation="الإجابة" note="اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام دليل الأطباء." />
-
+<x-home.hero.secondhero
+    title="الأسئلة الشائعة"
+    address="فريق {{ config('app.name') }}"
+    contet1="لديك سؤال؟ لدينا"
+    content_continuation="الإجابة"
+    note="اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام {{ config('app.name') }}."
+/>
 
     {{-- ===================== Categories ===================== --}}
     <section class="categories-section">
@@ -120,7 +123,6 @@
                             ملفاتهم.</div>
                     </article>
 
-
                 </div>
             </div>
 
@@ -172,8 +174,10 @@
                                 الموقع؟</div>
                             <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
                         </button>
-                        <div class="faq-answer">يمكنك التواصل مع إدارة دليل الأطباء من خلال صفحة «تواصل معنا»، وكتابة
-                            بياناتك ورسالتك وإرسالها إلى فريق الموقع.</div>
+                        <div class="faq-answer">
+                            يمكنك التواصل مع إدارة {{ config('app.name') }} من خلال صفحة «تواصل معنا»، وكتابة
+                            بياناتك ورسالتك وإرسالها إلى فريق الموقع.
+                        </div>
                     </article>
 
                 </div>
@@ -206,8 +210,10 @@
                                 مباشرة بعد التسجيل؟</div>
                             <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
                         </button>
-                        <div class="faq-answer">لا، لا تظهر بيانات الطبيب للزوار مباشرة بعد التسجيل. يتم أولًا مراجعة
-                            البيانات واعتماد الحساب، وبعد الموافقة يظهر ملف الطبيب على دليل الأطباء.</div>
+                        <div class="faq-answer">
+                            لا، لا تظهر بيانات الطبيب للزوار مباشرة بعد التسجيل. يتم أولًا مراجعة
+                            البيانات واعتماد الحساب، وبعد الموافقة يظهر ملف الطبيب على {{ config('app.name') }}.
+                        </div>
                     </article>
 
                     <article class="faq-item">
@@ -235,8 +241,12 @@
 
         </div>
     </section>
-    <x-home.banner.firstbanner nav="ما زلت تحتاج مساعدة؟" title="فريق دليل الأطباء جاهز لاستقبال استفسارك ومساعدتك"
-        link="تواصل معنا" :route="route('contact.index')">
+
+    <x-home.banner.firstbanner
+        nav="ما زلت تحتاج مساعدة؟"
+        title="فريق {{ config('app.name') }} جاهز لاستقبال استفسارك ومساعدتك"
+        link="تواصل معنا"
+        :route="route('contact.index')">
 
         لم تجد إجابة لسؤالك؟
 

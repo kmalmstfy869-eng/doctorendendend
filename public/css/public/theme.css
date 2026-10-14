@@ -117,14 +117,32 @@
     line-height: 1.85;
 }
 
-body.dark .home-hero {
+body.dark .home-hero,
+body.dark-mode .home-hero,
+body[data-theme="dark"] .home-hero,
+body.dark .doctors-hero,
+body.dark-mode .doctors-hero,
+body[data-theme="dark"] .doctors-hero {
     background:
-        radial-gradient(900px 360px at 90% 0%, rgba(56, 140, 210, 0.18), transparent 50%),
-        linear-gradient(160deg, #041018 0%, #0a2438 60%, #12324c 100%);
+        radial-gradient(900px 360px at 90% 0%, rgba(56, 140, 210, 0.15), transparent 50%),
+        linear-gradient(160deg, #041018 0%, #092032 60%, #0d283f 100%) !important;
+    border-bottom: 1px solid var(--border);
 }
 
-body.dark .header-join-button {
-    color: #fff;
+body.dark .header-join-button,
+body.dark-mode .header-join-button,
+body[data-theme="dark"] .header-join-button {
+    background: #1976d2 !important;
+    border-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+body.dark .header-join-button:hover,
+body.dark-mode .header-join-button:hover,
+body[data-theme="dark"] .header-join-button:hover {
+    background: #1565c0 !important;
+    border-color: #1565c0 !important;
+    color: #ffffff !important;
 }
 
 @media (max-width: 800px) {

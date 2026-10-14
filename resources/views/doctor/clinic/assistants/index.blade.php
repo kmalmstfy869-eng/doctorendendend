@@ -1,7 +1,6 @@
 @extends('doctor.layouts.app_clinc')
 
-@section('title', 'مساعدو الطبيب | دليل الأطباء')
-
+@section('title', 'مساعدو الطبيب | ' . config('app.name'))
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-assistants.css') }}">
     <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">

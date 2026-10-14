@@ -1,6 +1,6 @@
 @extends('home.layout.app')
 
-@section('title', 'تأكيد كلمة المرور | دليل الأطباء')
+@section('title', config('app.name') . ' | تأكيد كلمة المرور')
 
 @section('content')
 

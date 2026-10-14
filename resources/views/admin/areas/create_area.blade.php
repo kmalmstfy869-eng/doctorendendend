@@ -29,7 +29,7 @@
                     </h1>
 
                     <p>
-                        إضافة منطقه جديدة إلى دليل الأطباء
+                        {{ config('app.name') }} إضافة منطقه جديدة إلى
                     </p>
 
                 </div>
@@ -76,7 +76,7 @@
                         </h2>
 
                         <p>
-                            البيانات التي ستظهر في دليل الأطباء
+                            البيانات التي ستظهر في{{ config('app.name') }}
                         </p>
 
                     </div>
@@ -197,7 +197,7 @@
 
                                 <div class="input-wrapper">
 
-                                   <i class="fa-solid fa-location-dot"></i>
+                                    <i class="fa-solid fa-location-dot"></i>
 
                                     <input id="name" type="text" name="name" value="{{ old('name') }}"
                                         placeholder="مثال: الرحمانية " required>

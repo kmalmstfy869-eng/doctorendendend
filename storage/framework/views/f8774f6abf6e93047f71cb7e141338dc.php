@@ -1,4 +1,4 @@
-<?php $__env->startSection('title', 'تسجيل الدخول | دليل الأطباء'); ?>
+<?php $__env->startSection('title', config('app.name') . ' | تسجيل الدخول'); ?>
 
 <?php $__env->startSection('content'); ?>
 

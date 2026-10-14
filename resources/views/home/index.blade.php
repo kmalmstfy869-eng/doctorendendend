@@ -1,12 +1,11 @@
 @extends('home.layout.app')
-@section('title', 'دليل الأطباء | ابحث عن طبيبك')
-
+@section('title', config('app.name') . ' | ابحث عن طبيبك')
 
 
 @section('content')
 
     <main>
-        <x-home.hero.firsthero nav=" دليل طبي موثوق ومراجع" title="اعثر على طبيبك" title_continue=" بسهولة وثقة"
+        <x-home.hero.firsthero nav="دليل  طبي موثوق ومراجع" title="اعثر على طبيبك" title_continue=" بسهولة وثقة"
             note1=" ملفات طبية موثوقة" anser1="بيانات يراجعها الموقع" note2=" تقييمات المستخدمين"
             anser2="تجارب تساعدك على الاختيار" :home="true" :areas="$areas">
 

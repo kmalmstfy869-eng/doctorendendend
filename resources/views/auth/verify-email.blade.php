@@ -1,7 +1,6 @@
 @extends('home.layout.app')
 
-@section('title', 'تأكيد البريد الإلكتروني | دليل الأطباء')
-
+@section('title', config('app.name') . ' | تأكيد البريد الإلكتروني')
 @section('content')
 
 <div class="doctor-verify-page">
@@ -54,13 +53,11 @@
             </h1>
 
 
-            <p class="doctor-verify-description">
-
-                شكرًا لتسجيلك في دليل الأطباء.
-                أرسلنا لك رابط تأكيد إلى بريدك الإلكتروني.
-                اضغط على الرابط الموجود في الرسالة لتفعيل حسابك.
-
-            </p>
+<p class="doctor-verify-description">
+    شكرًا لتسجيلك في {{ config('app.name') }}.
+    أرسلنا لك رابط تأكيد إلى بريدك الإلكتروني.
+    اضغط على الرابط الموجود في الرسالة لتفعيل حسابك.
+</p>
 
 
             {{-- Success Message --}}

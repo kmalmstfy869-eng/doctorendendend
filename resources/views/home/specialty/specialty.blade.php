@@ -1,7 +1,6 @@
 @extends('home.layout.app')
 
-@section('title', 'كل التخصصات الطبية | دليل الأطباء')
-
+ @section('title', config('app.name') . ' | كل التخصصات الطبية')
 
 @section('content')
     <x-home.hero.secondhero title="التخصصات الطبية" address="ابحث حسب التخصص" contet1="كل التخصصات"

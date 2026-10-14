@@ -1,26 +1,7 @@
-<?php $__env->startSection('title', 'تواصل معنا | دليل الأطباء'); ?>
-
+<?php $__env->startSection('title', config('app.name') . ' | تواصل معنا'); ?>
 <?php $__env->startSection('content'); ?>
-    <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginal4638470e2252daaacf3a7056bec03606 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.secondhero','data' => ['title' => 'تواصل معنا','address' => 'فريق دليل طبيب','contet1' => ' فريق دليل طبيب','contentContinuation' => 'فريقنا','note' => 'عندك استفسار، اقتراح، أو فكرة مشروع تحتاج تنفيذها؟ ابعت لنا رسالتك، وفريقنا هيتواصل معاك.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('home.hero.secondhero'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes(['title' => 'تواصل معنا','address' => 'فريق دليل طبيب','contet1' => ' فريق دليل طبيب','content_continuation' => 'فريقنا','note' => 'عندك استفسار، اقتراح، أو فكرة مشروع تحتاج تنفيذها؟ ابعت لنا رسالتك، وفريقنا هيتواصل معاك.']); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginal4638470e2252daaacf3a7056bec03606)): ?>
-<?php $attributes = $__attributesOriginal4638470e2252daaacf3a7056bec03606; ?>
-<?php unset($__attributesOriginal4638470e2252daaacf3a7056bec03606); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginal4638470e2252daaacf3a7056bec03606)): ?>
-<?php $component = $__componentOriginal4638470e2252daaacf3a7056bec03606; ?>
-<?php unset($__componentOriginal4638470e2252daaacf3a7056bec03606); ?>
-<?php endif; ?>
+    <x-home.hero.secondhero title="تواصل معنا"address="فريق <?php echo e(config('app.name')); ?>"content1="فريق <?php echo e(config('app.name')); ?>" content_continuation="فريقنا"
+        note="عندك استفسار، اقتراح، أو فكرة مشروع تحتاج تنفيذها؟ ابعت لنا رسالتك، وفريقنا هيتواصل معاك." />
 
     <!-- =================================================
         Contact
@@ -274,9 +255,9 @@ unset($__errorArgs, $__bag); ?>
 
                     <h2>الأسئلة الشائعة</h2>
 
-                    <p>
-                        إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق دليل طبيب.
-                    </p>
+       <p>
+    إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق <?php echo e(config('app.name')); ?>.
+</p>
 
                 </div>
 

@@ -130,7 +130,7 @@ html body *:has(> .doctor-card) > * {
     box-shadow: 0 10px 24px rgba(11, 42, 69, 0.16);
     overflow: hidden;
     padding: 0;
-    background: #fff;
+    background: var(--input, #fff);
 }
 
 .doctor-card .doctor-image .med-doctor-image {
@@ -544,4 +544,107 @@ html body *:has(> .doctor-card) > * {
 
 .doctor-card {
     cursor: pointer;
+}
+
+/* ===================================================================
+   Dark Mode Support for Doctor Cards
+   =================================================================== */
+body.dark .doctor-card,
+body.dark-mode .doctor-card {
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .doctor-card:hover,
+body.dark-mode .doctor-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .doctor-card.doctor-card .doctor-favorite,
+body.dark-mode .doctor-card.doctor-card .doctor-favorite {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--text-light);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .doctor-card.doctor-card .doctor-favorite:hover,
+body.dark-mode .doctor-card.doctor-card .doctor-favorite:hover {
+    background: var(--input);
+    color: var(--text);
+}
+
+body.dark .doctor-card.doctor-card .doctor-favorite.is-active,
+body.dark-mode .doctor-card.doctor-card .doctor-favorite.is-active,
+body.dark .doctor-card.doctor-card .doctor-favorite.is-active i,
+body.dark-mode .doctor-card.doctor-card .doctor-favorite.is-active i {
+    color: #ef4444;
+}
+
+body.dark .doctor-card .doctor-image,
+body.dark-mode .doctor-card .doctor-image {
+    background: var(--input);
+    border-color: var(--card);
+}
+
+body.dark .doctor-card .doctor-button-card,
+body.dark-mode .doctor-card .doctor-button-card {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+}
+
+body.dark .doctor-card .doctor-button-card:hover,
+body.dark-mode .doctor-card .doctor-button-card:hover {
+    background: #1565c0;
+    border-color: #1565c0;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.4);
+}
+
+body.dark .doctor-card .doctor-button-card.free-button,
+body.dark-mode .doctor-card .doctor-button-card.free-button {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+body.dark .doctor-card .doctor-button-card.free-button:hover,
+body.dark-mode .doctor-card .doctor-button-card.free-button:hover {
+    background: var(--primary-light);
+    color: #ffffff;
+}
+
+body.dark .doctor-card .doctor-name-title,
+body.dark-mode .doctor-card .doctor-name-title {
+    color: var(--text);
+}
+
+body.dark .doctor-card .doctor-name p,
+body.dark-mode .doctor-card .doctor-name p {
+    color: var(--primary);
+}
+
+body.dark .doctor-card .doctor-detail,
+body.dark-mode .doctor-card .doctor-detail,
+body.dark .doctor-card .doctor-details,
+body.dark-mode .doctor-card .doctor-details,
+body.dark .doctor-card .limited-info,
+body.dark-mode .doctor-card .limited-info {
+    color: var(--text-light);
+}
+
+body.dark .doctor-card .limited-info,
+body.dark-mode .doctor-card .limited-info {
+    background: var(--input);
+    border-color: var(--border);
+}
+
+body.dark .doctor-card .doctor-cover,
+body.dark-mode .doctor-card .doctor-cover,
+body[data-theme="dark"] .doctor-card .doctor-cover {
+    background: linear-gradient(130deg, #071e33, #0d3860, #14497a) !important;
 }

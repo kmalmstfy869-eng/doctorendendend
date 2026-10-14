@@ -5,8 +5,7 @@
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/patient-files.css') }}">
 @endpush
 
-@section('title', 'ملفات المرضى | دليل الأطباء')
-
+@section('title', 'ملفات المرضى | ' . config('app.name'))
 @section('content')
 
     {{-- المودالات: رفع (مع بحث عن مريض مسجل) + عارض الصور --}}

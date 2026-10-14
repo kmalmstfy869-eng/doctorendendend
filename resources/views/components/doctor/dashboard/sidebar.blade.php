@@ -8,7 +8,7 @@
     <a href="{{ route('doctor.dashboard') }}" class="logo">
         <div class="logo-mark">د</div>
         <div class="logo-info">
-            <strong>دليل الأطباء</strong>
+            <strong>   {{ config('app.name') }} </strong>
             <span>بوابة الطبيب</span>
         </div>
     </a>

@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/patient-files.css') }}">
 @endpush
 
-@section('title', 'بيانات المريض | دليل الأطباء')
-
+@section('title', 'بيانات المريض | ' . config('app.name'))
 @section('content')
 
 

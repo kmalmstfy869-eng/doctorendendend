@@ -3486,13 +3486,29 @@ body.dark .med-whatsapp-action:hover {
     background: rgba(22,132,91,.15);
 }
 
-body.dark .med-book-now-action {
+body.dark .med-book-now-action,
+body.dark .med-book-sidebar,
+body.dark-mode .med-book-now-action,
+body.dark-mode .med-book-sidebar {
     background:
         linear-gradient(
             135deg,
             #3276ee,
             #205bc5
         );
+    color: #fff;
+}
+
+body.dark .med-confirm-button,
+body.dark-mode .med-confirm-button {
+    background:
+        linear-gradient(
+            135deg,
+            #3276ee,
+            #205bc5
+        );
+    color: #fff;
+    box-shadow: 0 7px 18px rgba(0,0,0,.35);
 }
 
 

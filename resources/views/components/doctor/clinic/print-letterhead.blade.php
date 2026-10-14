@@ -99,7 +99,7 @@
             <div class="bq-sheet-footer-text">
 
                 <strong>
-                    دليل الأطباء
+                      {{ config('app.name') }}
                 </strong>
 
                 <span>

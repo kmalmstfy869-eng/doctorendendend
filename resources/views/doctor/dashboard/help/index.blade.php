@@ -839,8 +839,11 @@
                 <i class="fa-brands fa-whatsapp"></i>
             </div>
             <h3>لم تجد إجابة لسؤالك؟</h3>
-            <p>فريق الدعم الفني لدليل الأطباء جاهز لمساعدتك في أي وقت خلال ساعات العمل للرد على كافة استفساراتك.</p>
-            <a href="{{App\Support\Whatsapp::link(null)}}" target="_blank" rel="noopener noreferrer"
+            <p>
+                فريق الدعم الفني لمنصة {{ config('app.name') }} جاهز لمساعدتك
+                خلال ساعات العمل والرد على استفساراتك.
+            </p>
+            <a href="{{ App\Support\Whatsapp::link(null) }}" target="_blank" rel="noopener noreferrer"
                 class="doc-help-whatsapp-btn">
                 <i class="fa-brands fa-whatsapp"></i>
                 تواصل معنا عبر واتساب

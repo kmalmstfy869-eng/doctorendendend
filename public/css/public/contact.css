@@ -189,3 +189,54 @@
         padding-right: 16px !important;
     }
 }
+
+/* ===================================================================
+   Dark Mode Support for Contact Page & Forms
+   =================================================================== */
+body.dark .contact-information,
+body.dark-mode .contact-information {
+    background: linear-gradient(155deg, #0d2847, #133a63);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .contact-form-card,
+body.dark-mode .contact-form-card {
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .contact-form-card .form-control,
+body.dark-mode .contact-form-card .form-control {
+    background: var(--input);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.dark .contact-form-card .form-control:focus,
+body.dark-mode .contact-form-card .form-control:focus {
+    border-color: var(--primary);
+    background: #101c27;
+    box-shadow: 0 0 0 3px rgba(99, 173, 244, 0.15);
+}
+
+body.dark .contact-form-card .form-group label,
+body.dark-mode .contact-form-card .form-group label {
+    color: var(--text);
+}
+
+body.dark .contact-form-card .submit-button,
+body.dark-mode .contact-form-card .submit-button {
+    background: #1976d2;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+}
+
+body.dark .contact-form-card .submit-button:hover,
+body.dark-mode .contact-form-card .submit-button:hover {
+    background: #1565c0;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.4);
+}
+

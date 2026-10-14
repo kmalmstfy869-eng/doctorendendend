@@ -1,6 +1,6 @@
 @extends('home.layout.app')
 
-@section('title', 'دليل الأطباء | تسجيل الطبيب')
+@section('title',  config('app.name') .' | تسجيل الطبيب')
 
 @section('content')
 
@@ -213,7 +213,7 @@
                             </strong>
 
                             أكمل بياناتك الأساسية ليظهر ملفك
-                            بشكل احترافي أمام المرضى داخل دليل الأطباء.
+                            بشكل احترافي أمام المرضى داخل  {{ config('app.name') }}.
 
                         </div>
 

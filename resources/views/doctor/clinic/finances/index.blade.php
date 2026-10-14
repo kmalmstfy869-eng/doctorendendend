@@ -1,7 +1,6 @@
 @extends('doctor.layouts.app_clinc')
 
-@section('title', 'المدفوعات والإيرادات | دليل الأطباء')
-
+@section('title', 'المدفوعات والإيرادات | ' . config('app.name'))
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-payments.css') }}">

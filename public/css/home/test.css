@@ -3984,7 +3984,7 @@ body.dark .site-header {
 
     padding: 0 14px;
 
-    background: var(--card-soft);
+    background: var(--input);
 
     color: var(--text);
 
@@ -4546,7 +4546,7 @@ textarea.form-control {
 }
 
 .mission-section {
-    background: white;
+    background: var(--card);
 
     border-top:
         1px solid
@@ -4589,6 +4589,12 @@ textarea.form-control {
     justify-content: center;
 }
 
+body.dark .mission-visual,
+body.dark-mode .mission-visual {
+    background: linear-gradient(145deg, #102235, #0b1a28);
+    border: 1px solid var(--border);
+}
+
 .mission-icon-box {
     width: 145px;
     height: 145px;
@@ -4607,6 +4613,11 @@ textarea.form-control {
     box-shadow:
         0 25px 55px
         rgba(23,105,194,.22);
+}
+
+body.dark .mission-icon-box,
+body.dark-mode .mission-icon-box {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
 
 .mission-text .section-badge {
@@ -4665,7 +4676,7 @@ textarea.form-control {
     align-items: center;
     justify-content: center;
 
-    background: #e7f8f0;
+    background: var(--secondary-light);
     color: var(--secondary);
 
     font-size: 10px;
@@ -6289,4 +6300,241 @@ body[data-theme="dark"] .header-logout-button:hover {
     object-fit: cover;
     object-position: center top;
 }
+
+/* =========================================================
+   Dark Mode Refinements — Buttons & Surfaces
+========================================================= */
+
+body.dark .home-floating-card,
+body.dark-mode .home-floating-card,
+body[data-theme="dark"] .home-floating-card {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+body.dark .home-floating-card p,
+body.dark-mode .home-floating-card p,
+body[data-theme="dark"] .home-floating-card p {
+    color: var(--text-light);
+}
+
+body.dark .home-floating-card-two .home-floating-icon,
+body.dark-mode .home-floating-card-two .home-floating-icon,
+body[data-theme="dark"] .home-floating-card-two .home-floating-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+body.dark .home-floating-card-one .home-floating-icon,
+body.dark-mode .home-floating-card-one .home-floating-icon,
+body[data-theme="dark"] .home-floating-card-one .home-floating-icon {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+body.dark .home-jobs-banner,
+body.dark-mode .home-jobs-banner,
+body[data-theme="dark"] .home-jobs-banner {
+    background: linear-gradient(125deg, #051a2e, #0c3558);
+    border: 1px solid var(--border);
+}
+
+body.dark .home-jobs-button,
+body.dark-mode .home-jobs-button,
+body[data-theme="dark"] .home-jobs-button {
+    background: #ffffff;
+    color: #084b96;
+}
+
+body.dark .home-jobs-button:hover,
+body.dark-mode .home-jobs-button:hover,
+body[data-theme="dark"] .home-jobs-button:hover {
+    background: #f0f7ff;
+    color: #063973;
+}
+
+body.dark .home-join-button,
+body.dark-mode .home-join-button,
+body[data-theme="dark"] .home-join-button,
+body.dark .header-join-button,
+body.dark-mode .header-join-button,
+body[data-theme="dark"] .header-join-button,
+body.dark .public-mobile-auth-btn.is-join,
+body.dark-mode .public-mobile-auth-btn.is-join,
+body[data-theme="dark"] .public-mobile-auth-btn.is-join,
+body.dark .doctors-search-button,
+body.dark-mode .doctors-search-button,
+body[data-theme="dark"] .doctors-search-button,
+body.dark .specialties-search-button,
+body.dark-mode .specialties-search-button,
+body[data-theme="dark"] .specialties-search-button,
+body.dark .submit-button,
+body.dark-mode .submit-button,
+body[data-theme="dark"] .submit-button,
+body.dark .details-btn,
+body.dark-mode .details-btn,
+body[data-theme="dark"] .details-btn,
+body.dark .post-job-button,
+body.dark-mode .post-job-button,
+body[data-theme="dark"] .post-job-button,
+body.dark .apply-btn,
+body.dark-mode .apply-btn,
+body[data-theme="dark"] .apply-btn,
+body.dark .doctor-button-card,
+body.dark-mode .doctor-button-card,
+body[data-theme="dark"] .doctor-button-card,
+body.dark .show-faq-button,
+body.dark-mode .show-faq-button,
+body[data-theme="dark"] .show-faq-button,
+body.dark .med-confirm-button,
+body.dark-mode .med-confirm-button,
+body[data-theme="dark"] .med-confirm-button,
+body.dark .btn-primary,
+body.dark-mode .btn-primary,
+body[data-theme="dark"] .btn-primary {
+    background: #1976d2 !important;
+    border-color: #1976d2 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+}
+
+body.dark .home-join-button:hover,
+body.dark-mode .home-join-button:hover,
+body[data-theme="dark"] .home-join-button:hover,
+body.dark .header-join-button:hover,
+body.dark-mode .header-join-button:hover,
+body[data-theme="dark"] .header-join-button:hover,
+body.dark .public-mobile-auth-btn.is-join:hover,
+body.dark-mode .public-mobile-auth-btn.is-join:hover,
+body[data-theme="dark"] .public-mobile-auth-btn.is-join:hover,
+body.dark .doctors-search-button:hover,
+body.dark-mode .doctors-search-button:hover,
+body[data-theme="dark"] .doctors-search-button:hover,
+body.dark .specialties-search-button:hover,
+body.dark-mode .specialties-search-button:hover,
+body[data-theme="dark"] .specialties-search-button:hover,
+body.dark .submit-button:hover,
+body.dark-mode .submit-button:hover,
+body[data-theme="dark"] .submit-button:hover,
+body.dark .details-btn:hover,
+body.dark-mode .details-btn:hover,
+body[data-theme="dark"] .details-btn:hover,
+body.dark .post-job-button:hover,
+body.dark-mode .post-job-button:hover,
+body[data-theme="dark"] .post-job-button:hover,
+body.dark .apply-btn:hover,
+body.dark-mode .apply-btn:hover,
+body[data-theme="dark"] .apply-btn:hover,
+body.dark .doctor-button-card:hover,
+body.dark-mode .doctor-button-card:hover,
+body[data-theme="dark"] .doctor-button-card:hover,
+body.dark .show-faq-button:hover,
+body.dark-mode .show-faq-button:hover,
+body[data-theme="dark"] .show-faq-button:hover,
+body.dark .med-confirm-button:hover:not(:disabled),
+body.dark-mode .med-confirm-button:hover:not(:disabled),
+body[data-theme="dark"] .med-confirm-button:hover:not(:disabled),
+body.dark .btn-primary:hover,
+body.dark-mode .btn-primary:hover,
+body[data-theme="dark"] .btn-primary:hover {
+    background: #1565c0 !important;
+    border-color: #1565c0 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.4);
+}
+
+body.dark .company-button,
+body.dark-mode .company-button,
+body[data-theme="dark"] .company-button {
+    background: #ffffff !important;
+    color: #084b96 !important;
+}
+
+body.dark .company-button:hover,
+body.dark-mode .company-button:hover,
+body[data-theme="dark"] .company-button:hover {
+    background: #f0f7ff !important;
+    color: #063973 !important;
+}
+
+body.dark .filter-button:hover,
+body.dark .filter-button.active,
+body.dark-mode .filter-button:hover,
+body.dark-mode .filter-button.active,
+body[data-theme="dark"] .filter-button:hover,
+body[data-theme="dark"] .filter-button.active,
+body.dark .page-button:hover,
+body.dark .page-button.active,
+body.dark-mode .page-button:hover,
+body.dark-mode .page-button.active,
+body[data-theme="dark"] .page-button:hover,
+body[data-theme="dark"] .page-button.active {
+    background: #1976d2 !important;
+    border-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+/* Hero Dark Mode */
+body.dark .doctors-hero,
+body.dark-mode .doctors-hero,
+body[data-theme="dark"] .doctors-hero,
+body.dark .home-hero,
+body.dark-mode .home-hero,
+body[data-theme="dark"] .home-hero {
+    background:
+        radial-gradient(900px 360px at 90% 0%, rgba(56, 140, 210, 0.15), transparent 50%),
+        linear-gradient(160deg, #041018 0%, #092032 60%, #0d283f 100%) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Home Join Section Dark Mode */
+body.dark .home-join-card,
+body.dark-mode .home-join-card,
+body[data-theme="dark"] .home-join-card {
+    background: #0d2235 !important;
+    border: 1px solid var(--border);
+}
+
+body.dark .home-join-visual,
+body.dark-mode .home-join-visual,
+body[data-theme="dark"] .home-join-visual {
+    background: linear-gradient(135deg, #10273d, #1a3c5a) !important;
+    border: 1px solid var(--border);
+    color: #63adf4;
+}
+
+body.dark .home-join-features span,
+body.dark-mode .home-join-features span,
+body[data-theme="dark"] .home-join-features span {
+    background: #101f2b !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+/* About / Company Section Dark Mode */
+body.dark .company-card,
+body.dark-mode .company-card,
+body[data-theme="dark"] .company-card {
+    background: linear-gradient(125deg, #041220 0%, #082138 55%, #0f3558 100%) !important;
+    border: 1px solid var(--border);
+}
+
+body.dark .company-small-card,
+body.dark-mode .company-small-card,
+body[data-theme="dark"] .company-small-card {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Doctor Card Cover Dark Mode */
+body.dark .doctor-cover,
+body.dark-mode .doctor-cover,
+body[data-theme="dark"] .doctor-cover {
+    background: linear-gradient(130deg, #071e33, #0d3860, #14497a) !important;
+}
+
 

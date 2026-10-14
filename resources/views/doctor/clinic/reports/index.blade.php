@@ -1,6 +1,6 @@
 @extends('doctor.layouts.app_clinc')
 
-@section('title', 'التقارير | دليل الأطباء')
+@section('title', 'التقارير | ' . config('app.name'))
 
 @section('content')
 

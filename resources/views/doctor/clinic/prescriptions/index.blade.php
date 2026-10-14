@@ -3,8 +3,7 @@
     <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/print.css') }}">
 @endpush
-@section('title', 'الروشتات | دليل الأطباء')
-
+@section('title', 'الروشتات | ' . config('app.name'))
 @section('content')
 
     {{-- ترويسة/تذييل الطباعة (مرة واحدة في الصفحة) --}}

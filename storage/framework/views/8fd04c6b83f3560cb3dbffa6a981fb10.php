@@ -10,7 +10,7 @@
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
 
     <title>
-        <?php echo $__env->yieldContent('title', 'دليل الأطباء'); ?>
+<?php echo $__env->yieldContent('title', config('app.name')); ?>
     </title>
 
 
@@ -46,25 +46,25 @@
     <link rel="stylesheet" href="<?php echo e(asset('css/components/gallery.css')); ?>?v=<?php echo e(@filemtime(public_path('css/components/gallery.css')) ?: time()); ?>">
 
     
-    <link rel="stylesheet" href="<?php echo e(asset('css/home/test.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/auth/auth.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/home/settings.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/base/tokens.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/layouts/public-nav.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/home/test.css')); ?>?v=<?php echo e(@filemtime(public_path('css/home/test.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/auth/auth.css')); ?>?v=<?php echo e(@filemtime(public_path('css/auth/auth.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/home/settings.css')); ?>?v=<?php echo e(@filemtime(public_path('css/home/settings.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/base/tokens.css')); ?>?v=<?php echo e(@filemtime(public_path('css/base/tokens.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/layouts/public-nav.css')); ?>?v=<?php echo e(@filemtime(public_path('css/layouts/public-nav.css')) ?: time()); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('css/layouts/public-layout.css')); ?>?v=<?php echo e(@filemtime(public_path('css/layouts/public-layout.css')) ?: time()); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/theme.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/responsive.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/refine.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/type-scale.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/cards-doctor.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/cards-job.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/doctor-profile.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/job-details.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/auth-pages.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/job-form.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/contact.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/ui-enhancements.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('css/public/search-ui.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/theme.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/theme.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/responsive.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/responsive.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/refine.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/refine.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/type-scale.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/type-scale.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/cards-doctor.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/cards-doctor.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/cards-job.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/cards-job.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/doctor-profile.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/doctor-profile.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/job-details.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/job-details.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/auth-pages.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/auth-pages.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/job-form.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/job-form.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/contact.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/contact.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/ui-enhancements.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/ui-enhancements.css')) ?: time()); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/public/search-ui.css')); ?>?v=<?php echo e(@filemtime(public_path('css/public/search-ui.css')) ?: time()); ?>">
 
     <?php echo $__env->yieldPushContent('styles'); ?>
     <?php echo $__env->yieldPushContent('extra_style'); ?>
@@ -146,9 +146,10 @@
 
                 <div class="site-logo-text">
 
-                    <h1>
-                        دليل الأطباء
-                    </h1>
+<h1>
+    <?php echo e(config('app.name')); ?>
+
+</h1>
 
                     <p>
                         طبيبك أقرب مما تتخيل
@@ -322,7 +323,7 @@
                     <i class="fa-solid fa-heart-pulse"></i>
                 </span>
                 <div>
-                    <strong>دليل الأطباء</strong>
+<strong><?php echo e(config('app.name')); ?></strong>
                     <small>طبيبك أقرب مما تتخيل</small>
                 </div>
             </div>
@@ -479,7 +480,7 @@
                         <div class="footer-logo-icon">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
-                        <h3>دليل الأطباء</h3>
+<h3><?php echo e(config('app.name')); ?></h3>
                     </div>
 
                     <p class="footer-description">
@@ -545,10 +546,9 @@
                 </div>
 
             </div>
-
-            <div class="footer-bottom">
-                © 2026 دليل الأطباء — جميع الحقوق محفوظة
-            </div>
+<div class="footer-bottom">
+    © <?php echo e(date('Y')); ?> <?php echo e(config('app.name')); ?> — جميع الحقوق محفوظة
+</div>
 
         </div>
 

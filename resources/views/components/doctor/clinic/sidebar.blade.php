@@ -23,7 +23,7 @@
                 <div class="min-w-0">
 
                     <p class="truncate text-sm font-bold text-sidebar-foreground">
-                        دليل الأطباء
+                          {{ config('app.name') }}
                     </p>
 
                     <p class="truncate text-xs text-muted-foreground">

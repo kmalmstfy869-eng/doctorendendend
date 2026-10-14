@@ -1,20 +1,19 @@
-<?php $__env->startSection('title', 'الأسئلة الشائعة | دليل الأطباء'); ?>
-
+<?php $__env->startSection('title', 'الأسئلة الشائعة | ' . config('app.name')); ?>
 <?php $__env->startPush('styles'); ?>
     <link rel="stylesheet" href="<?php echo e(asset('css/public/faq.css')); ?>">
 <?php $__env->stopPush(); ?>
 
 <?php $__env->startSection('content'); ?>
-    <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>
+<?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal4638470e2252daaacf3a7056bec03606 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.secondhero','data' => ['title' => 'الأسئلة الشائعة','address' => 'فريق دليل طبيب','contet1' => ' لديك سؤال؟ لدينا ','contentContinuation' => 'الإجابة','note' => 'اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام دليل الأطباء.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.secondhero','data' => ['title' => 'الأسئلة الشائعة','address' => 'فريق '.e(config('app.name')).'','contet1' => 'لديك سؤال؟ لدينا','contentContinuation' => 'الإجابة','note' => 'اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام '.e(config('app.name')).'.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('home.hero.secondhero'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['title' => 'الأسئلة الشائعة','address' => 'فريق دليل طبيب','contet1' => ' لديك سؤال؟ لدينا ','content_continuation' => 'الإجابة','note' => 'اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام دليل الأطباء.']); ?>
+<?php $component->withAttributes(['title' => 'الأسئلة الشائعة','address' => 'فريق '.e(config('app.name')).'','contet1' => 'لديك سؤال؟ لدينا','content_continuation' => 'الإجابة','note' => 'اعثر على إجابات واضحة وسريعة لكل ما تحتاج معرفته عن استخدام '.e(config('app.name')).'.']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal4638470e2252daaacf3a7056bec03606)): ?>
@@ -25,7 +24,6 @@
 <?php $component = $__componentOriginal4638470e2252daaacf3a7056bec03606; ?>
 <?php unset($__componentOriginal4638470e2252daaacf3a7056bec03606); ?>
 <?php endif; ?>
-
 
     
     <section class="categories-section">
@@ -136,7 +134,6 @@
                             ملفاتهم.</div>
                     </article>
 
-
                 </div>
             </div>
 
@@ -188,8 +185,10 @@
                                 الموقع؟</div>
                             <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
                         </button>
-                        <div class="faq-answer">يمكنك التواصل مع إدارة دليل الأطباء من خلال صفحة «تواصل معنا»، وكتابة
-                            بياناتك ورسالتك وإرسالها إلى فريق الموقع.</div>
+                        <div class="faq-answer">
+                            يمكنك التواصل مع إدارة <?php echo e(config('app.name')); ?> من خلال صفحة «تواصل معنا»، وكتابة
+                            بياناتك ورسالتك وإرسالها إلى فريق الموقع.
+                        </div>
                     </article>
 
                 </div>
@@ -222,8 +221,10 @@
                                 مباشرة بعد التسجيل؟</div>
                             <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
                         </button>
-                        <div class="faq-answer">لا، لا تظهر بيانات الطبيب للزوار مباشرة بعد التسجيل. يتم أولًا مراجعة
-                            البيانات واعتماد الحساب، وبعد الموافقة يظهر ملف الطبيب على دليل الأطباء.</div>
+                        <div class="faq-answer">
+                            لا، لا تظهر بيانات الطبيب للزوار مباشرة بعد التسجيل. يتم أولًا مراجعة
+                            البيانات واعتماد الحساب، وبعد الموافقة يظهر ملف الطبيب على <?php echo e(config('app.name')); ?>.
+                        </div>
                     </article>
 
                     <article class="faq-item">
@@ -251,16 +252,17 @@
 
         </div>
     </section>
+
     <?php if (isset($component)) { $__componentOriginal7467471fa22351805a182d948e9da6fe = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal7467471fa22351805a182d948e9da6fe = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.banner.firstbanner','data' => ['nav' => 'ما زلت تحتاج مساعدة؟','title' => 'فريق دليل الأطباء جاهز لاستقبال استفسارك ومساعدتك','link' => 'تواصل معنا','route' => route('contact.index')]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.banner.firstbanner','data' => ['nav' => 'ما زلت تحتاج مساعدة؟','title' => 'فريق '.e(config('app.name')).' جاهز لاستقبال استفسارك ومساعدتك','link' => 'تواصل معنا','route' => route('contact.index')]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('home.banner.firstbanner'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['nav' => 'ما زلت تحتاج مساعدة؟','title' => 'فريق دليل الأطباء جاهز لاستقبال استفسارك ومساعدتك','link' => 'تواصل معنا','route' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute(route('contact.index'))]); ?>
+<?php $component->withAttributes(['nav' => 'ما زلت تحتاج مساعدة؟','title' => 'فريق '.e(config('app.name')).' جاهز لاستقبال استفسارك ومساعدتك','link' => 'تواصل معنا','route' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute(route('contact.index'))]); ?>
 
         لم تجد إجابة لسؤالك؟
 

@@ -1,5 +1,4 @@
-<?php $__env->startSection('title', 'كل التخصصات الطبية | دليل الأطباء'); ?>
-
+ <?php $__env->startSection('title', config('app.name') . ' | كل التخصصات الطبية'); ?>
 
 <?php $__env->startSection('content'); ?>
     <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>

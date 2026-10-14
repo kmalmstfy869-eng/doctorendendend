@@ -1,5 +1,4 @@
-<?php $__env->startSection('title', 'تفاصيل الوظيفة | دليل الأطباء'); ?>
-
+<?php $__env->startSection('title', config('app.name') . ' | تفاصيل الوظيفة'); ?>
 <?php $__env->startPush('styles'); ?>
     <link rel="stylesheet" href="<?php echo e(asset('css/home/doctor_details.css')); ?>">
 <?php $__env->stopPush(); ?>

@@ -1,12 +1,11 @@
-<?php $__env->startSection('title', 'دليل الأطباء | ابحث عن طبيبك'); ?>
-
+<?php $__env->startSection('title', config('app.name') . ' | ابحث عن طبيبك'); ?>
 
 <?php $__env->startSection('content'); ?>
 
     <main>
 
 
-        <?php if (isset($component)) { $__componentOriginald36d3951f1394463954edb61ffc76839 = $component; } ?>
+<?php if (isset($component)) { $__componentOriginald36d3951f1394463954edb61ffc76839 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginald36d3951f1394463954edb61ffc76839 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.home.hero.firsthero','data' => ['nav' => 'من نحن','title' => 'نُسهل عليك الوصول','titleContinue' => 'لطبيبك المفضل','note1' => 'بحث سريع','anser1' => 'حسب التخصص والمكان','note2' => 'معلومات منظمة','anser2' => 'تجربة أوضح للمستخدم']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('home.hero.firsthero'); ?>
@@ -16,9 +15,8 @@
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
 <?php $component->withAttributes(['nav' => 'من نحن','title' => 'نُسهل عليك الوصول','title_continue' => 'لطبيبك المفضل','note1' => 'بحث سريع','anser1' => 'حسب التخصص والمكان','note2' => 'معلومات منظمة','anser2' => 'تجربة أوضح للمستخدم']); ?>
-            دليل الأطباء منصة رقمية تساعدك على اكتشاف الأطباء والتخصصات والخدمات الطبية بسهولة، من خلال تجربة بسيطة ومنظمة
-            تساعدك توصل للمعلومة اللي محتاجها بسهولة.
-         <?php echo $__env->renderComponent(); ?>
+    <?php echo e(config('app.name')); ?> منصة رقمية تساعدك على اكتشاف الأطباء والتخصصات والخدمات الطبية بسهولة، من خلال تجربة بسيطة ومنظمة تساعدك توصل للمعلومة اللي محتاجها بسهولة.
+ <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginald36d3951f1394463954edb61ffc76839)): ?>
 <?php $attributes = $__attributesOriginald36d3951f1394463954edb61ffc76839; ?>
@@ -40,7 +38,7 @@
                 <div class="section-head">
 
                     <span>
-                        لماذا دليل الأطباء؟
+لماذا <?php echo e(config('app.name')); ?>؟
                     </span>
 
                     <h2>

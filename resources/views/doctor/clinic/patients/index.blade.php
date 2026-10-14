@@ -1,7 +1,6 @@
 @extends('doctor.layouts.app_clinc')
 
-@section('title', 'المرضى | دليل الأطباء')
-
+@section('title', 'المرضى | ' . config('app.name'))
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
 @endpush

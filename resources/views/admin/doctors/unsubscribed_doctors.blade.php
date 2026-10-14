@@ -10,7 +10,7 @@
         <div class="doctor-pending-topbar">
             <div class="doctor-pending-page-title">
                 <h1>الأطباء غير المشتركين</h1>
-                <p>إدارة الأطباء الموجودين في الدليل بدون اشتراك نشط</p>
+                <p>إدارة الأطباء الموجودين في {{ config('app.name') }} بدون اشتراك نشط</p>
             </div>
         </div>
 

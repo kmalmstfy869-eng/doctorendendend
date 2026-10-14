@@ -1,7 +1,5 @@
 @extends('home.layout.app')
-
-@section('title', 'إنشاء وظيفة | دليل الأطباء')
-
+@section('title', config('app.name') . ' | إنشاء وظيفة')
 @section('content')
 
     {{-- =====================================================

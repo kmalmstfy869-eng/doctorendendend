@@ -1,8 +1,15 @@
-# Redesign progress — دليل الأطباء
+# Redesign progress —وصلة صحة
 
 ## Done
 1. **Clinic system (stage 1, approved):** `public/css/clinic/theme.css` rewritten as a presentational layer (palette, type, sidebar, stat cards, tables, tabs, inputs, modals, dropdowns, dark mode).
-2. **Public site mobile pass (stage 2):**
+2. **Dark Mode Audit & Fixes (Public & User-facing pages):**
+   - High-contrast blue buttons in Dark Mode (`#1976d2` with hover `#1565c0` and `#ffffff` text) across all public actions (doctor cards, jobs, search, submit, FAQ, confirmation, mobile auth drawer).
+   - `.doctors-hero` and `.home-hero` themed properly for dark mode with soft navy gradients instead of bright cyan/electric blue.
+   - Home join section (`.home-join-card`, `.home-join-visual`, feature tags) adapted to dark mode.
+   - About page company card (`.company-card`, `.company-small-card`) contrast fixed (prevented invisible white text on white background).
+   - Doctor card cover (`.doctor-cover`) dark mode gradients adjusted.
+   - Added version query parameters (`?v=...`) to stylesheet links in `app.blade.php` to prevent stale browser CSS caching.
+3. **Public site mobile pass (stage 2):**
    - New file `public/css/public/refine.css`, linked last in `resources/views/home/layout/app.blade.php` (only change to that file: one `<link>` line).
    - Brand name now shows beside the logo on phones.
    - Home hero: the big decorative doctor graphic is hidden on phones so search appears first; title sized for phones.
@@ -159,7 +166,7 @@ Targeted UI and responsive refinements requested by the user:
     - Ensured correct RTL alignment, comfortable line heights (`1.75`), compact WhatsApp CTA button, and clear spacing so text never collides or stacks uncomfortably.
 
 ## Stage 9 — Contact Page UI & Responsive Modernization (2026-09-28)
-Comprehensive professional UI and responsive redesign of the public "تواصل معنا" (Contact Us) page matching the visual identity of "دليل الأطباء".
+Comprehensive professional UI and responsive redesign of the public "تواصل معنا" (Contact Us) page matching the visual identity of "وصلة صحة".
 
 ### 1. Files Created & Modified
 - **`public/css/public/contact.css` (New)**:

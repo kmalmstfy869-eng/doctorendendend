@@ -1,5 +1,4 @@
-<?php $__env->startSection('title', 'استعادة كلمة المرور | دليل الأطباء'); ?>
-
+<?php $__env->startSection('title', 'استعادة كلمة المرور | ' . config('app.name')); ?>
 <?php $__env->startSection('content'); ?>
 
 <div class="doctor-forgot-page">

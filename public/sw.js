@@ -6,10 +6,10 @@ self.addEventListener('push', function (event) {
 
     const data = event.data.json();
 
-    const title = data.title || 'دليل الأطباء';
+    const title = data.title || 'وصلة صحة';
 
     const options = {
-        body: data.body || 'لديك إشعار جديد من دليل الأطباء.',
+        body: data.body || 'لديك إشعار جديد من  وصلة صحة.',
 
         icon: '/logo/favicon.png',
 

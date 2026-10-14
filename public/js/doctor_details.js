@@ -220,7 +220,7 @@ document.addEventListener(
                                 document.title,
 
                             text:
-                                "شاهد تفاصيل هذه الصفحة على دليل الأطباء",
+                                "شاهد تفاصيل هذه الصفحة على وصلة صحة",
 
                             url:
                                 window.location.href

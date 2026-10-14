@@ -1,7 +1,6 @@
 @extends('home.layout.app')
 
-@section('title', 'استعادة كلمة المرور | دليل الأطباء')
-
+@section('title', config('app.name') . ' | استعادة كلمة المرور')
 @section('content')
 
 <div class="doctor-forgot-page">

@@ -12,7 +12,8 @@
                         نظام إدارة العيادة
                     </p>
                     <p class="hidden truncate text-xs text-muted-foreground sm:block">
-                        دليل الأطباء
+                       {{ config('app.name') }}
+
                     </p>
                 </div>
 

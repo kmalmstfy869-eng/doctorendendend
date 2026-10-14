@@ -10,7 +10,7 @@
     <div class="doctor-pending-topbar">
         <div class="doctor-pending-page-title">
             <h1>الأطباء المرفضون </h1>
-            <p>إدارة الأطباء المرفضون من الدليل </p>
+            <p>إدارة الأطباء المرفضون من {{ config('app.name') }} </p>
         </div>
     </div>
 

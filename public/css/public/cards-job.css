@@ -173,3 +173,58 @@
         width: 100%;
     }
 }
+
+/* ===================================================================
+   Dark Mode Support for Jobs
+   =================================================================== */
+body.dark .job-card,
+body.dark-mode .job-card {
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .job-card:hover,
+body.dark-mode .job-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .job-card .details-btn,
+body.dark-mode .job-card .details-btn {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+}
+
+body.dark .job-card .details-btn:hover,
+body.dark-mode .job-card .details-btn:hover {
+    background: #1565c0;
+    border-color: #1565c0;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.4);
+}
+
+body.dark .post-job-card,
+body.dark-mode .post-job-card {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+body.dark .post-job-button,
+body.dark-mode .post-job-button {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+}
+
+body.dark .post-job-button:hover,
+body.dark-mode .post-job-button:hover {
+    background: #1565c0;
+    border-color: #1565c0;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.4);
+}
+

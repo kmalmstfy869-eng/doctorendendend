@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const confirmed =
                 window.confirm(
-                    'هل تريد تفعيل إشعارات دليل الأطباء؟'
+                    'هل تريد تفعيل إشعارات وصلة صحة ؟'
                 );
 
 

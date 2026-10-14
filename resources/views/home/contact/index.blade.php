@@ -1,9 +1,8 @@
 @extends('home.layout.app')
 
-@section('title', 'تواصل معنا | دليل الأطباء')
-
+@section('title', config('app.name') . ' | تواصل معنا')
 @section('content')
-    <x-home.hero.secondhero title="تواصل معنا" address="فريق دليل طبيب" contet1=" فريق دليل طبيب" content_continuation="فريقنا"
+    <x-home.hero.secondhero title="تواصل معنا"address="فريق {{ config('app.name') }}"content1="فريق {{ config('app.name') }}" content_continuation="فريقنا"
         note="عندك استفسار، اقتراح، أو فكرة مشروع تحتاج تنفيذها؟ ابعت لنا رسالتك، وفريقنا هيتواصل معاك." />
 
     <!-- =================================================
@@ -195,9 +194,9 @@
 
                     <h2>الأسئلة الشائعة</h2>
 
-                    <p>
-                        إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق دليل طبيب.
-                    </p>
+       <p>
+    إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق {{ config('app.name') }}.
+</p>
 
                 </div>
 

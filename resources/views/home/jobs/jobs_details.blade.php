@@ -1,7 +1,5 @@
 @extends('home.layout.app')
-
-@section('title', 'تفاصيل الوظيفة | دليل الأطباء')
-
+@section('title', config('app.name') . ' | تفاصيل الوظيفة')
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
 @endpush

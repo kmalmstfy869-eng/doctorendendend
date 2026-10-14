@@ -1,4 +1,4 @@
-<?php $__env->startSection('title', 'الوظائف المتاحه | دليل الأطباء'); ?>
+<?php $__env->startSection('title', config('app.name') . ' | الوظائف المتاحة'); ?>
 
 <?php $__env->startSection('content'); ?>
 

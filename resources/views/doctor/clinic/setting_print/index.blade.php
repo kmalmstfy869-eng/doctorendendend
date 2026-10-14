@@ -4,7 +4,7 @@
 
 @extends('doctor.layouts.app_clinc')
 
-@section('title', 'إعدادات الطباعة | دليل الأطباء')
+@section('title', 'إعدادات الطباعة | ' . config('app.name'))
 
 @section('content')
 

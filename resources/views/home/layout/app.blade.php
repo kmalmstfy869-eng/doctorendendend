@@ -10,7 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>
-        @yield('title', 'دليل الأطباء')
+@yield('title', config('app.name'))
     </title>
 
 
@@ -50,25 +50,25 @@
     <link rel="stylesheet" href="{{ asset('css/components/gallery.css') }}?v={{ @filemtime(public_path('css/components/gallery.css')) ?: time() }}">
 
     {{-- Layout & Public Base --}}
-    <link rel="stylesheet" href="{{ asset('css/home/test.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/settings.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/public-nav.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home/test.css') }}?v={{ @filemtime(public_path('css/home/test.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}?v={{ @filemtime(public_path('css/auth/auth.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/home/settings.css') }}?v={{ @filemtime(public_path('css/home/settings.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}?v={{ @filemtime(public_path('css/base/tokens.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/public-nav.css') }}?v={{ @filemtime(public_path('css/layouts/public-nav.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/layouts/public-layout.css') }}?v={{ @filemtime(public_path('css/layouts/public-layout.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/theme.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/refine.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/type-scale.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/cards-doctor.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/cards-job.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/doctor-profile.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/job-details.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/auth-pages.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/job-form.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/contact.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/ui-enhancements.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/public/search-ui.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/public/theme.css') }}?v={{ @filemtime(public_path('css/public/theme.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/responsive.css') }}?v={{ @filemtime(public_path('css/public/responsive.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/refine.css') }}?v={{ @filemtime(public_path('css/public/refine.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/type-scale.css') }}?v={{ @filemtime(public_path('css/public/type-scale.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/cards-doctor.css') }}?v={{ @filemtime(public_path('css/public/cards-doctor.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/cards-job.css') }}?v={{ @filemtime(public_path('css/public/cards-job.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/doctor-profile.css') }}?v={{ @filemtime(public_path('css/public/doctor-profile.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/job-details.css') }}?v={{ @filemtime(public_path('css/public/job-details.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/auth-pages.css') }}?v={{ @filemtime(public_path('css/public/auth-pages.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/job-form.css') }}?v={{ @filemtime(public_path('css/public/job-form.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/contact.css') }}?v={{ @filemtime(public_path('css/public/contact.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/ui-enhancements.css') }}?v={{ @filemtime(public_path('css/public/ui-enhancements.css')) ?: time() }}">
+    <link rel="stylesheet" href="{{ asset('css/public/search-ui.css') }}?v={{ @filemtime(public_path('css/public/search-ui.css')) ?: time() }}">
 
     @stack('styles')
     @stack('extra_style')
@@ -154,9 +154,9 @@
 
                 <div class="site-logo-text">
 
-                    <h1>
-                        دليل الأطباء
-                    </h1>
+<h1>
+    {{ config('app.name') }}
+</h1>
 
                     <p>
                         طبيبك أقرب مما تتخيل
@@ -336,7 +336,7 @@
                     <i class="fa-solid fa-heart-pulse"></i>
                 </span>
                 <div>
-                    <strong>دليل الأطباء</strong>
+<strong>{{ config('app.name') }}</strong>
                     <small>طبيبك أقرب مما تتخيل</small>
                 </div>
             </div>
@@ -478,7 +478,7 @@
                         <div class="footer-logo-icon">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
-                        <h3>دليل الأطباء</h3>
+<h3>{{ config('app.name') }}</h3>
                     </div>
 
                     <p class="footer-description">
@@ -544,10 +544,9 @@
                 </div>
 
             </div>
-
-            <div class="footer-bottom">
-                © 2026 دليل الأطباء — جميع الحقوق محفوظة
-            </div>
+<div class="footer-bottom">
+    © {{ date('Y') }} {{ config('app.name') }} — جميع الحقوق محفوظة
+</div>
 
         </div>
 

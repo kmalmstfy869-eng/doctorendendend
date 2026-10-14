@@ -1,10 +1,9 @@
 @extends('home.layout.app')
 
-@section('title', 'جميع الأطباء | دليل الأطباء')
-
+@section('title', config('app.name') . ' | جميع الأطباء')
 @section('content')
 
-    <x-home.hero.secondhero title="جميع الأطباء" address="دليل الأطباء المعتمد" contet1="ابحث عن الطبيب"
+    <x-home.hero.secondhero title="جميع الأطباء" address="{{ config('app.name') }} المعتمد" contet1="ابحث عن الطبيب"
         content_continuation="المناسب لك" note="تصفح الأطباء حسب التخصص والمنطقة، وشاهد البيانات المتاحة لكل طبيب بسهولة."
         :home="true" />
 
@@ -161,7 +160,7 @@
 
     </section>
 
-    <x-home.banner.firstbanner nav="هل أنت طبيب؟" title="أنشئ ملفك الطبي وعرّف المرضى بخدماتك" link="انضم لدليل الأطباء"
+    <x-home.banner.firstbanner nav="هل أنت طبيب؟" title="أنشئ ملفك الطبي وعرّف المرضى بخدماتك" link="انضم إلى {{ config('app.name') }}"
         :route="route('doctor_join')">
 
         سجّل كطبيب، للظهور في الموقع والوصول إلى المرضى.

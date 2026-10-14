@@ -4,7 +4,7 @@
     <div class="footer-brand">
 
         <strong>
-            دليلك الطبي
+              {{ config('app.name') }}
         </strong>
 
         <p>

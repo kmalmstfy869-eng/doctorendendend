@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="{{ asset('logo/favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('logo/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo/favicon.png') }}">
-    <title>@yield('title', 'لوحة الإدارة | دليل الأطباء')</title>
+<title>@yield('title', 'لوحة الإدارة | ' . config('app.name'))</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,7 @@
         <div class="sidebar-logo">
             <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
             <div class="logo-text">
-                <h2>دليل الأطباء</h2>
+                <h2>{{ config('app.name') }} </h2>
                 <p>لوحة الإدارة والتحكم</p>
             </div>
         </div>
@@ -310,7 +310,7 @@
 
                 <div class="header-title">
                     <h1>@yield('page-title', 'لوحة التحكم')</h1>
-                    <p>@yield('page-description', 'إدارة ومتابعة منصة دليل الأطباء')</p>
+                    <p>@yield('page-description', 'إدارة ومتابعة منصة ' . config('app.name'))</p>
                 </div>
             </div>
 

@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">
     @endpush
 @endonce
-@section('title', 'جدول العيادة | دليل الأطباء')
+@section('title', 'جدول العيادة | ' . config('app.name'))
 
 @php
     $dayLabels = [

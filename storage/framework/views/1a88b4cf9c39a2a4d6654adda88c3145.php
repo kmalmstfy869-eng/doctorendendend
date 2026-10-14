@@ -1,4 +1,4 @@
-<?php $__env->startSection('title', 'دليل الأطباء | تسجيل الطبيب'); ?>
+<?php $__env->startSection('title',  config('app.name') .' | تسجيل الطبيب'); ?>
 
 <?php $__env->startSection('content'); ?>
 
@@ -211,7 +211,7 @@
                             </strong>
 
                             أكمل بياناتك الأساسية ليظهر ملفك
-                            بشكل احترافي أمام المرضى داخل دليل الأطباء.
+                            بشكل احترافي أمام المرضى داخل  <?php echo e(config('app.name')); ?>.
 
                         </div>
 

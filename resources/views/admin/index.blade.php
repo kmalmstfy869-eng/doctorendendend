@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 
-@section('title', 'لوحة التحكم | دليل الأطباء')
+@section('title', 'لوحة التحكم | ' . config('app.name'))
 
 @section('content')
 
@@ -19,9 +19,8 @@
                 </h2>
 
                 <p>
-                    إليك ملخص حالة موقع دليل الأطباء اليوم
+                    إليك ملخص حالة موقع {{ config('app.name') }} اليوم
                 </p>
-
             </div>
 
             <div class="date-box">
