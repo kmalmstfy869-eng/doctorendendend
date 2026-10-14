@@ -5,6 +5,7 @@
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
     <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-payments.css') }}">
+
 @endpush
 
 @section('content')
@@ -614,6 +615,23 @@
 
                                                     <div class="dropdown-menu dropdown-menu-end min-w-[200px]">
 
+                                                        <button
+                                                            type="button"
+                                                            class="dropdown-item"
+                                                            data-pay-edit
+                                                            data-url="{{ route('clinic.payments.update', $row->row_id) }}"
+                                                            data-title="{{ $row->title ?: 'الحركة' }}"
+                                                            data-amount="{{ (float) $row->amount }}"
+                                                        >
+
+                                                            <i data-lucide="wallet"></i>
+
+                                                            تعديل المبلغ
+
+                                                        </button>
+
+                                                        <div class="my-1 h-px bg-border"></div>
+
                                                         @if ($hasNote)
 
                                                             <button
@@ -871,6 +889,24 @@
 
                                 @else
 
+                                    <button
+                                        type="button"
+                                        class="btn btn-default flex-1"
+                                        data-pay-edit
+                                        data-url="{{ route('clinic.payments.update', $row->row_id) }}"
+                                        data-title="{{ $row->title ?: 'الحركة' }}"
+                                        data-amount="{{ (float) $row->amount }}"
+                                    >
+
+                                        <i
+                                            data-lucide="wallet"
+                                            class="size-4"
+                                        ></i>
+
+                                        تعديل المبلغ
+
+                                    </button>
+
                                     @if ($hasNote)
 
                                         <button
@@ -897,7 +933,6 @@
                                         method="POST"
                                         action="{{ route('clinic.payments.destroy', $row->row_id) }}"
                                         onsubmit="return confirm('حذف هذا السجل؟')"
-                                        class="{{ $hasNote ? '' : 'flex-1' }}"
                                     >
 
                                         @csrf
@@ -905,7 +940,7 @@
 
                                         <button
                                             type="submit"
-                                            class="btn btn-destructive {{ $hasNote ? '' : 'w-full' }}"
+                                            class="btn btn-destructive"
                                             aria-label="حذف الحركة"
                                         >
 
@@ -941,20 +976,142 @@
         </div>
 
 
-        {{-- Pagination --}}
-        @if ($rows->hasPages())
+
 
             <div class="mt-4">
                 {{ $rows->links('vendor.pagination.custom') }}
             </div>
 
-        @endif
 
     </main>
 
 
     {{-- مودال تعديل الدفع --}}
     <x-doctor.clinic.edit-payment-modal />
+
+
+    {{-- مودال تعديل مبلغ حركة يدوية --}}
+    <div
+        class="pe-modal"
+        data-pay-edit-modal
+        aria-hidden="true"
+    >
+
+        <div
+            class="pe-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pay-edit-title"
+            dir="rtl"
+        >
+
+            <div class="pe-header">
+
+                <div class="pe-title-wrap">
+
+                    <div class="pe-icon">
+                        <i
+                            data-lucide="wallet"
+                            class="size-5"
+                        ></i>
+                    </div>
+
+                    <div class="min-w-0">
+
+                        <h3
+                            id="pay-edit-title"
+                            class="truncate text-lg font-bold"
+                        >
+                            تعديل المبلغ
+                        </h3>
+
+                        <p
+                            class="mt-1 truncate text-xs text-muted-foreground"
+                            data-pay-edit-name
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-icon"
+                    data-pay-edit-close
+                    aria-label="إغلاق"
+                    title="إغلاق"
+                >
+
+                    <i
+                        data-lucide="x"
+                        class="size-5"
+                    ></i>
+
+                </button>
+
+            </div>
+
+
+            <form
+                class="pe-body"
+                data-pay-edit-form
+                novalidate
+            >
+
+                <label
+                    for="pay-edit-amount"
+                    class="pe-label"
+                >
+                    المبلغ (ج.م)
+                </label>
+
+                <input
+                    id="pay-edit-amount"
+                    type="text"
+                    inputmode="decimal"
+                    name="amount"
+                    dir="ltr"
+                    autocomplete="off"
+                    class="pe-input"
+                >
+
+                <p
+                    class="pe-error hidden"
+                    role="alert"
+                    data-pay-edit-error
+                ></p>
+
+                <div class="pe-actions">
+
+                    <button
+                        type="submit"
+                        class="pe-save"
+                        data-pay-edit-submit
+                    >
+                        <i
+                            data-lucide="save"
+                            class="size-4"
+                        ></i>
+
+                        حفظ التعديل
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pe-cancel"
+                        data-pay-edit-close
+                    >
+                        إلغاء
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 
     {{-- مودال عرض ملاحظة الحركة اليدوية --}}
@@ -1054,5 +1211,6 @@
 
     <script src="{{ asset('js/clinic/booking-index.js') }}"></script>
     <script src="{{ asset('js/clinic/clinic-payments.js') }}"></script>
+    <script src="{{ asset('js/clinic/payment-edit.js') }}"></script>
 
 @endpush

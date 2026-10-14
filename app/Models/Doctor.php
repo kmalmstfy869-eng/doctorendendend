@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SafeUrl;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -44,12 +45,12 @@ class Doctor extends Model
 protected static function booted(): void { static::deleting(function (Doctor $doctor) { app(\App\Services\PatientFileService::class)->handleDoctorDeleting($doctor); }); }
     public function getGoogleMapsUrlAttribute($value): ?string
     {
-        return \App\Support\SafeUrl::googleMaps($value);
+        return SafeUrl::googleMaps($value);
     }
 
     public function setGoogleMapsUrlAttribute($value): void
     {
-        $this->attributes['google_maps_url'] = \App\Support\SafeUrl::googleMaps($value);
+        $this->attributes['google_maps_url'] = SafeUrl::googleMaps($value);
     }
     public function hasFeature(string $feature): bool
 {

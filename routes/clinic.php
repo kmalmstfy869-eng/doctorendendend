@@ -212,7 +212,7 @@ Route::middleware(['auth', 'verified', 'throttle:clinic-write', 'doctorbookingor
                     Route::get('payments', [PaymentController::class, 'index'])->name('payments.index');
                     Route::post('payments', [PaymentController::class, 'store'])->name('payments.store');
                     Route::delete('payments/{payment}', [PaymentController::class, 'destroy'])->name('payments.destroy');
-
+                    Route::put('payments/{payment}', [PaymentController::class, 'update'])->name('payments.update');
 
                     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 

@@ -45,15 +45,15 @@
 
 
 
-            <a href="<?php echo e(App\Support\Whatsapp::link(null)); ?>" target="_blank" rel="noopener noreferrer" class="whatsapp-box">
+        <a href="<?php echo e(App\Support\Whatsapp::link(null)); ?>" target="_blank" rel="noopener noreferrer" class="whatsapp-box">
 
-                <span class="whatsapp-icon">
-                    ☎
-                </span>
+            <span class="whatsapp-icon">
+                ☎
+            </span>
 
-                تواصل معنا عبر واتساب
+            تواصل معنا عبر واتساب
 
-            </a>
+        </a>
 
 
 
@@ -64,7 +64,7 @@
 
         © <?php echo e(date('Y')); ?>
 
-        دليل الاطباء — جميع الحقوق محفوظة
+        {{ config('app.name') }} — جميع الحقوق محفوظة
 
     </div>
 
@@ -73,12 +73,12 @@
 <script src="<?php echo e(asset('js/app_doctor.js')); ?>"></script>
 <script src="<?php echo e(asset('js/doctor_details.js')); ?>"></script>
 <script src="<?php echo e(asset('js/components/gallery.js')); ?>"></script>
-    <script src="<?php echo e(asset('sw.js')); ?>"></script>
-    <script src="<?php echo e(asset('js/push-notifications.js')); ?>"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.16.2/dist/cdn.min.js" integrity="sha384-hTDKg8MgHALzleab34+W1b6UpW6tektVmHXleL5Ztz8x2WFIJeaJp6ixjNBjbrDY" crossorigin="anonymous"></script>
- <?php echo $__env->yieldPushContent('scripts'); ?>
- <?php echo $__env->yieldPushContent('extra_scripts'); ?>
- <?php echo $__env->yieldPushContent('extra_java'); ?>
+<script src="<?php echo e(asset('sw.js')); ?>"></script>
+<script src="<?php echo e(asset('js/push-notifications.js')); ?>"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.16.2/dist/cdn.min.js" integrity="sha384-hTDKg8MgHALzleab34+W1b6UpW6tektVmHXleL5Ztz8x2WFIJeaJp6ixjNBjbrDY" crossorigin="anonymous"></script>
+<?php echo $__env->yieldPushContent('scripts'); ?>
+<?php echo $__env->yieldPushContent('extra_scripts'); ?>
+<?php echo $__env->yieldPushContent('extra_java'); ?>
 </body>
 
 </html>

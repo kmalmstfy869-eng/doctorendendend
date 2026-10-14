@@ -625,7 +625,7 @@ class DoctorController extends Controller
 
         $doctor->status = 'rejected';
 
-        $doctor->subscription->status = "expired";
+        $doctor->subscription?->update(['status' => 'expired']);
 
         $doctor->save();
 

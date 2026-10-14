@@ -114,6 +114,34 @@ class PaymentController extends Controller
         return back()->with('success', 'تم تسجيل الحركة بنجاح.');
     }
 
+    public function update(Request $request, Payment $payment)
+    {
+        $doctor = $request->user()->clinicDoctor();
+
+        abort_unless($doctor && $payment->doctor_id === $doctor->id, 403);
+
+        $data = $request->validate(
+            [
+                'amount' => ['required', 'regex:/^\d{1,7}(\.\d{1,2})?$/', 'gt:0'],
+            ],
+            [
+                'amount.required' => 'اكتب المبلغ.',
+                'amount.regex' => 'اكتب مبلغًا صحيحًا بالأرقام فقط، ولا يزيد عن 9,999,999 جنيه.',
+                'amount.gt' => 'المبلغ لازم يكون أكبر من صفر.',
+            ]
+        );
+
+        $payment->update(['amount' => $data['amount']]);
+
+        $request->session()->flash('success', 'تم تعديل المبلغ.');
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'تم تعديل المبلغ.']);
+        }
+
+        return back();
+    }
+
     public function destroy(Request $request, Payment $payment)
     {
         abort_unless(

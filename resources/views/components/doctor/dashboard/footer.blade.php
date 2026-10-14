@@ -63,7 +63,7 @@
     <div class="footer-copy">
 
         © {{ date('Y') }}
-        دليل الاطباء — جميع الحقوق محفوظة
+    {{ config('app.name') }}— جميع الحقوق محفوظة
 
     </div>
 

@@ -3,6 +3,7 @@
 <?php $__env->startPush('extra_style'); ?>
     <link rel="stylesheet" href="<?php echo e(asset('css/home/pagination.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('css/doctor/clinic/clinic-payments.css')); ?>">
+
 <?php $__env->stopPush(); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -642,6 +643,23 @@
 
                                                     <div class="dropdown-menu dropdown-menu-end min-w-[200px]">
 
+                                                        <button
+                                                            type="button"
+                                                            class="dropdown-item"
+                                                            data-pay-edit
+                                                            data-url="<?php echo e(route('clinic.payments.update', $row->row_id)); ?>"
+                                                            data-title="<?php echo e($row->title ?: 'الحركة'); ?>"
+                                                            data-amount="<?php echo e((float) $row->amount); ?>"
+                                                        >
+
+                                                            <i data-lucide="wallet"></i>
+
+                                                            تعديل المبلغ
+
+                                                        </button>
+
+                                                        <div class="my-1 h-px bg-border"></div>
+
                                                         <?php if($hasNote): ?>
 
                                                             <button
@@ -905,6 +923,24 @@
 
                                 <?php else: ?>
 
+                                    <button
+                                        type="button"
+                                        class="btn btn-default flex-1"
+                                        data-pay-edit
+                                        data-url="<?php echo e(route('clinic.payments.update', $row->row_id)); ?>"
+                                        data-title="<?php echo e($row->title ?: 'الحركة'); ?>"
+                                        data-amount="<?php echo e((float) $row->amount); ?>"
+                                    >
+
+                                        <i
+                                            data-lucide="wallet"
+                                            class="size-4"
+                                        ></i>
+
+                                        تعديل المبلغ
+
+                                    </button>
+
                                     <?php if($hasNote): ?>
 
                                         <button
@@ -931,7 +967,6 @@
                                         method="POST"
                                         action="<?php echo e(route('clinic.payments.destroy', $row->row_id)); ?>"
                                         onsubmit="return confirm('حذف هذا السجل؟')"
-                                        class="<?php echo e($hasNote ? '' : 'flex-1'); ?>"
                                     >
 
                                         <?php echo csrf_field(); ?>
@@ -939,7 +974,7 @@
 
                                         <button
                                             type="submit"
-                                            class="btn btn-destructive <?php echo e($hasNote ? '' : 'w-full'); ?>"
+                                            class="btn btn-destructive"
                                             aria-label="حذف الحركة"
                                         >
 
@@ -990,15 +1025,13 @@
         </div>
 
 
-        
-        <?php if($rows->hasPages()): ?>
+
 
             <div class="mt-4">
                 <?php echo e($rows->links('vendor.pagination.custom')); ?>
 
             </div>
 
-        <?php endif; ?>
 
     </main>
 
@@ -1024,6 +1057,130 @@
 <?php $component = $__componentOriginalfa971874f0cc23530af77fd742593001; ?>
 <?php unset($__componentOriginalfa971874f0cc23530af77fd742593001); ?>
 <?php endif; ?>
+
+
+    
+    <div
+        class="pe-modal"
+        data-pay-edit-modal
+        aria-hidden="true"
+    >
+
+        <div
+            class="pe-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pay-edit-title"
+            dir="rtl"
+        >
+
+            <div class="pe-header">
+
+                <div class="pe-title-wrap">
+
+                    <div class="pe-icon">
+                        <i
+                            data-lucide="wallet"
+                            class="size-5"
+                        ></i>
+                    </div>
+
+                    <div class="min-w-0">
+
+                        <h3
+                            id="pay-edit-title"
+                            class="truncate text-lg font-bold"
+                        >
+                            تعديل المبلغ
+                        </h3>
+
+                        <p
+                            class="mt-1 truncate text-xs text-muted-foreground"
+                            data-pay-edit-name
+                        ></p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-icon"
+                    data-pay-edit-close
+                    aria-label="إغلاق"
+                    title="إغلاق"
+                >
+
+                    <i
+                        data-lucide="x"
+                        class="size-5"
+                    ></i>
+
+                </button>
+
+            </div>
+
+
+            <form
+                class="pe-body"
+                data-pay-edit-form
+                novalidate
+            >
+
+                <label
+                    for="pay-edit-amount"
+                    class="pe-label"
+                >
+                    المبلغ (ج.م)
+                </label>
+
+                <input
+                    id="pay-edit-amount"
+                    type="text"
+                    inputmode="decimal"
+                    name="amount"
+                    dir="ltr"
+                    autocomplete="off"
+                    class="pe-input"
+                >
+
+                <p
+                    class="pe-error hidden"
+                    role="alert"
+                    data-pay-edit-error
+                ></p>
+
+                <div class="pe-actions">
+
+                    <button
+                        type="submit"
+                        class="pe-save"
+                        data-pay-edit-submit
+                    >
+                        <i
+                            data-lucide="save"
+                            class="size-4"
+                        ></i>
+
+                        حفظ التعديل
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pe-cancel"
+                        data-pay-edit-close
+                    >
+                        إلغاء
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 
     
@@ -1123,6 +1280,7 @@
 
     <script src="<?php echo e(asset('js/clinic/booking-index.js')); ?>"></script>
     <script src="<?php echo e(asset('js/clinic/clinic-payments.js')); ?>"></script>
+    <script src="<?php echo e(asset('js/clinic/payment-edit.js')); ?>"></script>
 
 <?php $__env->stopPush(); ?>
 
