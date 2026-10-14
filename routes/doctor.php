@@ -28,7 +28,7 @@ Route::middleware(['auth', 'verified', 'doctor', 'load_doctor','redirect_admin',
 
 
         Route::put('/profile', [DoctorProfileController::class, 'update'])
-            ->name('profile.update');
+            ->name('profile.update')->middleware('throttle:doctor-profile');
 
 
         Route::get('/notifications', [NotificationController::class, 'index'])
@@ -38,10 +38,10 @@ Route::middleware(['auth', 'verified', 'doctor', 'load_doctor','redirect_admin',
             ->name('notifications.read');
 
         Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])
-            ->name('notifications.destroy');
+            ->name('notifications.destroy')->middleware('throttle:doctor-notifications');
 
         Route::delete('/notifications', [NotificationController::class, 'destroyAll'])
-            ->name('notifications.destroyAll');
+            ->name('notifications.destroyAll')->middleware('throttle:doctor-notifications');
 
 
         Route::get('/reviews', [DoctorReviewsController::class, 'index'])
@@ -58,17 +58,17 @@ Route::middleware(['auth', 'verified', 'doctor', 'load_doctor','redirect_admin',
         Route::post(
             '/push-subscription/status',
             [PushSubscriptionController::class, 'status']
-        )->name('push-subscription.status');
+        )->name('push-subscription.status')->middleware('throttle:push-subscription');
 
         Route::post(
             '/push-subscription',
             [PushSubscriptionController::class, 'store']
-        )->name('push-subscription.store');
+        )->name('push-subscription.store')->middleware('throttle:push-subscription');
 
         Route::post(
             '/push-subscription/disable',
             [PushSubscriptionController::class, 'disable']
-        )->name('push-subscription.disable');
+        )->name('push-subscription.disable')->middleware('throttle:push-subscription');
 
         Route::get('/clinic/help', function () {
             return view('doctor.dashboard.help.index');

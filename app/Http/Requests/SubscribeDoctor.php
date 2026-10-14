@@ -89,6 +89,7 @@ class SubscribeDoctor extends FormRequest
                 'image',
                 'mimes:jpg,jpeg,png',
                 'max:5120',
+                'dimensions:max_width=4000,max_height=4000',
             ],
 
 
@@ -97,12 +98,14 @@ class SubscribeDoctor extends FormRequest
             'clinic_images' => [
                 'nullable',
                 'array',
+                'max:3',
             ],
 
             'clinic_images.*' => [
                 'image',
                 'mimes:jpg,jpeg,png',
                 'max:5120',
+                'dimensions:max_width=4000,max_height=4000',
             ],
         ];
     }

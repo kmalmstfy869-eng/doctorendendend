@@ -1105,6 +1105,10 @@ body.dark .site-header {
     text-align: center;
 }
 
+.home-hero-content h2 {
+    color: #fff;
+}
+
 .doctors-breadcrumb {
     display: flex;
 
@@ -5189,15 +5193,7 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 
-    .med-gallery {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 190px 150px;
-    }
 
-    .med-gallery-large {
-        grid-column: 1 / 3;
-        grid-row: auto;
-    }
 
     .med-day-times {
         grid-template-columns:
@@ -5312,20 +5308,8 @@ textarea.form-control {
         gap: 9px;
     }
 
-    .med-gallery {
-        display: grid;
 
-        grid-template-columns: 1fr;
 
-        grid-template-rows:
-            210px
-            150px
-            150px;
-    }
-
-    .med-gallery-large {
-        grid-column: auto;
-    }
 
     .med-day-info {
         gap: 7px;

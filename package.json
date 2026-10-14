@@ -19,10 +19,5 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
-    },
-    "dependencies": {
-        "build": "^0.1.4",
-        "npm": "^12.1.0",
-        "run": "^2.1.5"
     }
 }

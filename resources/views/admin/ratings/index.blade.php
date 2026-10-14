@@ -134,7 +134,7 @@
 
                     <input type="text"
                         name="search"
-                        value="{{ request('search') }}"
+                        value="{{ is_string(request('search')) ? request('search') : '' }}"
                         placeholder="ابحث باسم الطبيب...">
 
                     @if (request('search'))

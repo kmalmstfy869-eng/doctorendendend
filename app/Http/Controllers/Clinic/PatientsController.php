@@ -24,7 +24,7 @@ class PatientsController extends Controller
             $user = Auth::user();
         $doctor =$user->clinicDoctor();
 
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
 
         $query = $doctor->patients()
             ->select([
@@ -44,8 +44,8 @@ class PatientsController extends Controller
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "{$search}%")
-                    ->orWhere('phone', 'like', "{$search}%");
+                $q->where('name', 'like', addcslashes($search, '%_\\') . '%')
+                    ->orWhere('phone', 'like', addcslashes($search, '%_\\') . '%');
             });
         }
 
@@ -350,6 +350,7 @@ $totalPaid = $bookingPaid + $manualPaid;
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return back()
                 ->with(

@@ -5,6 +5,7 @@
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/subscription.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/edit.css') }}">
+
 @endpush
 
 @section('content')
@@ -19,7 +20,7 @@
         <input type="hidden" id="deletedClinicImages" name="deleted_clinic_images"
             value="{{ old('deleted_clinic_images', '[]') }}">
 
-        <section class="subscription" id="subscription">
+        <section class="subscription pe-hero" id="subscription">
 
             <div class="subscription-main">
 
@@ -33,29 +34,9 @@
                     </h2>
                 </div>
 
-                <span class="sub-status free-status">
-                    حدّث معلوماتك الطبية ومعلومات عيادتك التي تظهر للمرضى.
-                </span>
-
-                <div class="sub-features">
-
-                    <span class="sub-feature">
-                        ✓ اجعل مرضى أكثر يجدونك بسهولة
-                    </span>
-
-                    <span class="sub-feature">
-                        ✓ زوّد فرص ظهورك وحجز المرضى
-                    </span>
-
-                    <span class="sub-feature">
-                        ✓ اجعل ملفك الطبي أكثر احترافية
-                    </span>
-
-                    <span class="sub-feature">
-                        ✓ استفيد من مميزات حصرية للأطباء المشتركين
-                    </span>
-
-                </div>
+                <p class="pe-hero-desc">
+                    حدّث بياناتك الطبية ومعلومات عيادتك، وكل تغيير تحفظه يظهر للمرضى مباشرة.
+                </p>
 
                 @if ($doctor->hasFeature('booking'))
                     <div class="booking-notice">
@@ -91,14 +72,15 @@
             <div class="subscription-side">
 
                 <span class="expire-label">
-                    طوّر حسابك
+                    معاينة الملف
                 </span>
 
                 <div class="expire-date">
-                    شاهد ملفك كما يظهر للآخرين
+                    شاهد ملفك كما يظهر للمرضى
                 </div>
 
                 <a href="{{ route('doctor.profile.show') }}" class="upgrade-btn">
+                    <i class="fa-regular fa-eye"></i>
                     ملفي الطبي
                 </a>
 
@@ -224,31 +206,35 @@
                         </div>
                     @else
                         <section class="upg-card">
+
                             <div class="upg-top">
-                                <span class="upg-crown"><i class="fa-solid fa-crown"></i></span>
+
+                                <span class="upg-crown">
+                                    <i class="fa-solid fa-crown"></i>
+                                </span>
+
                                 <span class="upg-plan-badge">
                                     <i class="fa-solid fa-circle"></i>
                                     اشتراكك الحالي: مجاني
                                 </span>
+
                             </div>
 
-                            <span class="upg-kicker">✦ طوّر ظهورك</span>
-                            <h3 class="upg-title">لسه مش مشترك؟ <br> فايتك كتير!</h3>
-                            <p class="upg-desc">
-                                اشترك الآن وخلي ملفك الطبي يظهر بشكل أفضل، واستفيد من المميزات الإضافية اللي تساعدك توصل
-                                لعدد أكبر من المرضى.
-                            </p>
+                            <span class="upg-kicker">✦ ميزة للمشتركين</span>
 
-                            <ul class="upg-list">
-                                <li><i class="fa-solid fa-check"></i> خلّي مرضى أكتر يلاقوك بسهولة</li>
-                                <li><i class="fa-solid fa-check"></i> زوّد فرص ظهورك وحجز المرضى</li>
-                                <li><i class="fa-solid fa-check"></i> استفيد من مميزات حصرية للأطباء</li>
-                            </ul>
+                            <h3 class="upg-title">
+                                ارفع صورتك وصور عيادتك
+                            </h3>
+
+                            <p class="upg-desc">
+                                الصورة الشخصية وصور العيادة و الخريطة لموقعك والتقيمات متاحة للأطباء المشتركين فقط.
+                            </p>
 
                             <a href="{{ route('doctor.subscription') }}" class="upg-btn">
                                 <span>شوف الباقات</span>
                                 <i class="fa-solid fa-arrow-left"></i>
                             </a>
+
                         </section>
 
                     @endif
@@ -717,6 +703,7 @@
                                 </div>
 
                             </div>
+
                             <div class="form-group full">
 
                                 <label for="serviceInput">

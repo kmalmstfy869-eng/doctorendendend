@@ -42,6 +42,7 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    protected static function booted(): void { static::deleting(function (User $user) { if ($user->doctor) { app(\App\Services\PatientFileService::class)->handleDoctorDeleting($user->doctor); } }); }
     public function jobs()
     {
         return $this->hasMany(Job::class);

@@ -17,7 +17,7 @@ use App\Http\Controllers\Clinic\PatientFileController;
 
 
 
-Route::middleware(['auth', 'verified', 'doctorbookingorassistant','redirect_admin','assistant_isactive','doctor_approved'])
+Route::middleware(['auth', 'verified', 'throttle:clinic-write', 'doctorbookingorassistant','redirect_admin','assistant_isactive','doctor_approved'])
     ->prefix('clinic')
     ->name('clinic.')
     ->group(function () {

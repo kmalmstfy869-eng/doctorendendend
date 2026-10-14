@@ -16,7 +16,7 @@
 
                 <i class="fa-solid fa-magnifying-glass"></i>
 
-                <input type="text" id="jobs-searchInput" value="{{ request('q') }}"
+                <input type="text" id="jobs-searchInput" value="{{ is_string(request('q')) ? request('q') : '' }}"
                     placeholder="ابحث عن وظيفة...">
 
             </div>

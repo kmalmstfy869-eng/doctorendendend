@@ -93,7 +93,7 @@
 
                         <p>
                             اكتب بياناتك ورسالتك،
-                            وهنراجع طلبك في أقرب وقت.
+                            وهنتواصل معك في أقرب وقت.
                         </p>
 
                     </div>
@@ -185,96 +185,100 @@
 
     <section class="faq-section">
 
-        <div class="faq-heading ">
+        <div class="container">
 
-            <div class="section-q-heading">
+            <div class="faq-heading">
 
-                <span>اعرف أكثر</span>
+                <div class="section-q-heading">
 
-                <h2>الأسئلة الشائعة</h2>
+                    <span>اعرف أكثر</span>
 
-                <p>
-                    إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق دليل طبيب.
-                </p>
+                    <h2>الأسئلة الشائعة</h2>
+
+                    <p>
+                        إجابات سريعة على أكثر الأسئلة التي تصل إلى فريق دليل طبيب.
+                    </p>
+
+                </div>
+
+                <div class="faq-list">
+
+                    <!-- السؤال 1 -->
+                    <article class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            إزاي أبحث عن طبيب مناسب؟
+
+                            <i class="fa-solid fa-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+                            تقدر تبحث باسم الطبيب
+                            أو التخصص، وتستخدم الفلاتر
+                            لتحديد المنطقة والسعر
+                            المناسب ليك.
+                        </div>
+
+                    </article>
+
+                    <!-- السؤال 2 -->
+
+                    <article class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            هل استخدام الموقع مجاني؟
+
+                            <i class="fa-solid fa-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+                            أيوه، البحث عن الأطباء
+                            وتصفح بياناتهم متاح
+                            للمستخدمين بدون رسوم.
+                        </div>
+
+                    </article>
+
+                    <!-- السؤال 3 -->
+
+                    <article class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            إزاي أضيف طبيب إلى المفضلة؟
+
+                            <i class="fa-solid fa-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+                            اضغط على أيقونة القلب
+                            الموجودة في كارت الطبيب
+                            أو داخل صفحة تفاصيل الطبيب،
+                            وهيتضاف إلى المفضلة.
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- زر عرض الكل -->
+
+                <a class="show-faq-button" id="showFaqButton" href="{{ route('faq') }}">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    عرض جميع الأسئلة الشائعة
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </a>
 
             </div>
-
-            <div class="faq-list">
-
-                <!-- السؤال 1 -->
-                <article class="faq-item ">
-
-                    <button class="faq-question" type="button">
-
-                        إزاي أبحث عن طبيب مناسب؟
-
-                        <i class="fa-solid fa-chevron-down"></i>
-
-                    </button>
-
-                    <div class="faq-answer">
-                        تقدر تبحث باسم الطبيب
-                        أو التخصص، وتستخدم الفلاتر
-                        لتحديد المنطقة والسعر
-                        المناسب ليك.
-                    </div>
-
-                </article>
-
-                <!-- السؤال 2 -->
-
-                <article class="faq-item">
-
-                    <button class="faq-question" type="button">
-
-                        هل استخدام الموقع مجاني؟
-
-                        <i class="fa-solid fa-chevron-down"></i>
-
-                    </button>
-
-                    <div class="faq-answer">
-                        أيوه، البحث عن الأطباء
-                        وتصفح بياناتهم متاح
-                        للمستخدمين بدون رسوم.
-                    </div>
-
-                </article>
-
-                <!-- السؤال 3 -->
-
-                <article class="faq-item">
-
-                    <button class="faq-question" type="button">
-
-                        إزاي أضيف طبيب إلى المفضلة؟
-
-                        <i class="fa-solid fa-chevron-down"></i>
-
-                    </button>
-
-                    <div class="faq-answer">
-                        اضغط على أيقونة القلب
-                        الموجودة في كارت الطبيب
-                        أو داخل صفحة تفاصيل الطبيب،
-                        وهيتضاف إلى المفضلة.
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- زر عرض الكل -->
-
-            <a class="show-faq-button" id="showFaqButton" href="{{ route('faq') }}">
-
-                <i class="fa-solid fa-circle-question"></i>
-
-                عرض جميع الأسئلة الشائعة
-
-                <i class="fa-solid fa-chevron-left"></i>
-
-            </a>
 
         </div>
 

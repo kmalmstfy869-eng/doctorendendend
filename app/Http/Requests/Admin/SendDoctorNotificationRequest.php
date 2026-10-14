@@ -37,6 +37,7 @@ class SendDoctorNotificationRequest extends FormRequest
             'message' => [
                 'required',
                 'string',
+                'max:2000',
             ],
 
             'page' => [

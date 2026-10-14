@@ -542,7 +542,7 @@
                     <div class="relative flex min-w-0 flex-1 items-center">
 
                         <input name="search" type="text" class="field-input w-full pl-24 pr-4"
-                            value="{{ request('search') }}" placeholder="ابحث باسم المريض أو الهاتف...">
+                            value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="ابحث باسم المريض أو الهاتف...">
 
                         @if (request('search') || request('status') || request('source'))
                             <a href="{{ route('clinic.bookings.index') }}"

@@ -51,7 +51,9 @@ class AdminDoctorCreateController extends Controller
             $validated = $request->validated();
 
 
-            $user = DB::transaction(function () use ($request, $validated) {
+            $writtenImages = [];
+
+            $user = DB::transaction(function () use ($request, $validated, &$writtenImages) {
 
                 /*
                 |--------------------------------------------------------------------------
@@ -121,6 +123,7 @@ class AdminDoctorCreateController extends Controller
                         'image_doctors/'
                         . uniqid()
                         . '.webp';
+                    $writtenImages[] = $doctorImage;
 
                     // حفظ الصورة WebP بجودة 80
                     $image->save(
@@ -178,6 +181,7 @@ class AdminDoctorCreateController extends Controller
                             quality: 80
                         );
 
+                        $writtenImages[] = $path;
                         $clinicImages[] = $path;
                     }
                 }
@@ -407,13 +411,17 @@ class AdminDoctorCreateController extends Controller
 
 
         } catch (\Exception $e) {
+            report($e);
+
+            foreach ($writtenImages ?? [] as $img) {
+                Storage::disk('public')->delete($img);
+            }
 
             return back()
                 ->withInput()
                 ->with(
                     'error',
-                    $e->getMessage()
-                    ?: 'حدث خطأ أثناء إضافة الطبيب، حاول مرة أخرى.'
+                    'حدث خطأ أثناء إضافة الطبيب، حاول مرة أخرى.'
                 );
         }
     }

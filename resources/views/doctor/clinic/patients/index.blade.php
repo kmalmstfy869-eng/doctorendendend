@@ -47,7 +47,7 @@
 
         <div class="relative mb-4 max-w-md">
 
-            <input id="patients-live-search" type="text" name="search" value="{{ request('search') }}"
+            <input id="patients-live-search" type="text" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}"
                 placeholder="ابحث بالاسم أو رقم الملف أو الهاتف" autocomplete="off" data-live-search
                 data-live-search-url="{{ route('clinic.patients') }}" data-live-search-target="#patients-results"
                 data-live-search-pagination="#patients-pagination" data-live-search-count="#patients-count"

@@ -109,7 +109,7 @@
 
                     <p>
                     @if (request('search'))
-                    نتائج البحث عن: <strong>"{{ request('search') }}"</strong> <span class="results-count">
+                    نتائج البحث عن: <strong>"{{ is_string(request('search')) ? request('search') : '' }}"</strong> <span class="results-count">
                     — {{ $reviews->total() }} نتيجة </span>
                     @else
                     التقييمات التي قام المرضى بإضافتها لك <span class="results-count">
@@ -132,7 +132,7 @@
 
                         <i class="fa-solid fa-magnifying-glass"></i>
 
-                        <input type="text" name="search" value="{{ request('search') }}"
+                        <input type="text" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}"
                             placeholder="ابحث باسم المريض...">
 
                         @if (request('search'))

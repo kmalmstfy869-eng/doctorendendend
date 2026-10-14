@@ -26,7 +26,7 @@ class ExtraStorageController extends Controller
     {
         $this->svc->expireDue();
 
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $state = in_array($request->input('state'), ['active', 'soon', 'expired'], true) ? $request->input('state') : 'all';
 
         $subs = StorageSubscription::query()
@@ -78,7 +78,7 @@ class ExtraStorageController extends Controller
 
     public function searchDoctors(Request $request)
     {
-        $q = trim((string) $request->input('q', ''));
+        $q = trim((is_string($request->input('q')) ? $request->input('q') : ''));
         $like = '%' . addcslashes($q, '%_\\') . '%';
 
         $rows = Doctor::query()->doctors()->active()

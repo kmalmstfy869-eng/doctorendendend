@@ -141,13 +141,39 @@
 }
 
 /* ===================================================================
-   FAQ Accordion Fix (Bottom of Contact Page & General FAQ)
-   Fixes the issue where text leaks below closed questions on mobile.
+   FAQ Section Spacing (fix: FAQ glued to screen edges)
    =================================================================== */
 .faq-section {
     overflow-x: hidden;
     box-sizing: border-box;
+    padding: 60px 16px !important;
 }
+
+.faq-section .faq-heading {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 40px 12px !important;
+    }
+
+    .faq-section .faq-heading {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
+
+/* ===================================================================
+   FAQ Accordion Fix (Bottom of Contact Page & General FAQ)
+   Fixes the issue where text leaks below closed questions on mobile.
+   =================================================================== */
 
 /* When closed: height is 0, padding-top & bottom are 0 so no text peeks out */
 .faq-answer {

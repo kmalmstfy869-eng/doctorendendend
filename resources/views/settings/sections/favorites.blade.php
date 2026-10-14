@@ -83,6 +83,10 @@
             @endforeach
 
         </div>
+
+        @if ($favorites instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator)
+            <div class="mt-4">{{ $favorites->links('vendor.pagination.custom') }}</div>
+        @endif
     @else
         <div class="empty-state">
 

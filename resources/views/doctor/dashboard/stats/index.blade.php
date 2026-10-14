@@ -180,7 +180,7 @@
 @if ($hasAccess)
     @push('scripts')
         <script>window.STATS_CHART = @json($chart);</script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
         <script src="{{ asset('js/doctor/stats.js') }}?v={{ @filemtime(public_path('js/doctor/stats.js')) ?: time() }}"></script>
     @endpush
 @endif

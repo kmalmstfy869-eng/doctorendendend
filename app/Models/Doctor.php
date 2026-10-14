@@ -41,7 +41,17 @@ class Doctor extends Model
     |--------------------------------------------------------------------------
     */
 
-public function hasFeature(string $feature): bool
+protected static function booted(): void { static::deleting(function (Doctor $doctor) { app(\App\Services\PatientFileService::class)->handleDoctorDeleting($doctor); }); }
+    public function getGoogleMapsUrlAttribute($value): ?string
+    {
+        return \App\Support\SafeUrl::googleMaps($value);
+    }
+
+    public function setGoogleMapsUrlAttribute($value): void
+    {
+        $this->attributes['google_maps_url'] = \App\Support\SafeUrl::googleMaps($value);
+    }
+    public function hasFeature(string $feature): bool
 {
     if (
         ! $this->subscription ||
@@ -96,11 +106,11 @@ public function hasFeature(string $feature): bool
                 CASE
                     WHEN subscriptions.status = 'active'
                         AND subscriptions.end_date IS NOT NULL
-                        AND subscriptions.end_date > NOW()
+                        AND subscriptions.end_date > ?
                     THEN plans.sort_order
                     ELSE 999
                 END ASC
-            ")
+            ", [now()])
             ->select('doctors.*');
     }
 

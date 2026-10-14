@@ -40,6 +40,13 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended(route('clinic.dashboard'));
         }
 
+        if ($user->role === 'assistant' && ! $user->doctorAssistant) {
+            Auth::logout();
+
+            return redirect()->route('login')
+                ->with('error', 'لا يوجد حساب مساعد مرتبط بهذا الحساب.');
+        }
+
         if ($user->role === 'assistant' && $user?->doctorAssistant?->is_active == 0) {
             Auth::logout();
 
@@ -69,7 +76,9 @@ class AuthenticatedSessionController extends Controller
         }
 
         if (! $user->hasVerifiedEmail()) {
-            rescue(fn () => $user->sendEmailVerificationNotification());
+            if (\Illuminate\Support\Facades\Cache::add('verification-link-sent:' . $user->id, true, now()->addMinutes(5))) {
+                rescue(fn () => $user->sendEmailVerificationNotification());
+            }
             return redirect()->route('verification.notice');
         }
 

@@ -33,7 +33,7 @@ class HomeController extends Controller
             ->active()
             ->doctors()
             ->orderByPlan()
-            ->take(3)
+            ->take(4)
             ->get();
 
         return view(
@@ -47,22 +47,20 @@ class HomeController extends Controller
         $user = $request->user();
 
         $jobs = $user->jobs()
-            ->latest()
-            ->get();
+            ->latest()->paginate(50, ['*'], 'jobs_page')->withQueryString();
 
         $favorites = $user->favoriteDoctors()
             ->with(['user', 'area', 'specialty', 'rating', 'subscription.plan'])
             ->active()
             ->doctors()
-            ->latest('favorites.created_at')
-            ->get();
+            ->latest('favorites.created_at')->paginate(50, ['*'], 'fav_page')->withQueryString();
 
         return view('home.profile.profile', [
             'user' => $user,
             'jobs' => $jobs,
             'link' => 'home',
             'favorites' => $favorites,
-            'favoriteIds' => $favorites->pluck('id')->all(),
+            'favoriteIds' => $favorites->getCollection()->pluck('id')->all(),
         ]);
     }
 }

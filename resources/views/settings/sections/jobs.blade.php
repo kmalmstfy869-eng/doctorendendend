@@ -150,6 +150,10 @@
 
         </div>
 
+        @if ($jobs instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator)
+            <div class="mt-4">{{ $jobs->links('vendor.pagination.custom') }}</div>
+        @endif
+
     @else
 
         <div class="empty-state">

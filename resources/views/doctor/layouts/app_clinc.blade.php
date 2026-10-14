@@ -8,11 +8,10 @@
     <meta name="description" content="ملخص يومي لحالة العيادة: الحجوزات، الطابور، المواعيد والإيرادات.">
     <meta property="og:title" content="لوحة التحكم">
     <meta property="og:description" content="ملخص يومي لحالة العيادة: الحجوزات، الطابور، المواعيد والإيرادات.">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png" href="{{ asset('logo/favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('logo/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('logo/favicon.png') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
     
     {{-- Core & Design Tokens --}}
     <link rel="stylesheet" href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
@@ -33,8 +32,9 @@
     <link rel="stylesheet" href="{{ asset('css/clinic/theme.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ asset('css/clinic/responsive.css') }}">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js" integrity="sha384-cztVf4nptt4arwI8Ixfn8naubPgxH22BSvA0CuqFUCulIT+dgnb18vSqiZbbPDL1" crossorigin="anonymous" defer></script>
     @stack('extra_style')
+    <link rel="stylesheet" href="{{ asset('css/clinic-tw.css') }}?v={{ @filemtime(public_path('css/clinic-tw.css')) ?: time() }}">
 </head>
 
 <body class="min-h-screen w-full overflow-x-hidden bg-background text-foreground">
@@ -51,7 +51,7 @@
         @yield('content')
 
     </div>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.16.2/dist/cdn.min.js" integrity="sha384-hTDKg8MgHALzleab34+W1b6UpW6tektVmHXleL5Ztz8x2WFIJeaJp6ixjNBjbrDY" crossorigin="anonymous"></script>
     <script src="{{ asset('js/clinic/app.js') }}"></script>
     @stack('extra_java')
     @stack('extra_scripts')

@@ -6,7 +6,7 @@ h1, .h1 {
     font-size: clamp(1.65rem, 3.2vw + 0.5rem, 2.45rem);
     font-weight: 800;
     line-height: 1.28;
-    color: var(--text-main);
+    color: inherit;
     margin-block: 0 0.5em;
     letter-spacing: -0.015em;
 }
@@ -15,7 +15,7 @@ h2, .h2 {
     font-size: clamp(1.35rem, 2.4vw + 0.4rem, 1.85rem);
     font-weight: 700;
     line-height: 1.35;
-    color: var(--text-main);
+    color: inherit;
     margin-block: 0 0.5em;
 }
 
@@ -23,7 +23,7 @@ h3, .h3 {
     font-size: clamp(1.15rem, 1.8vw + 0.3rem, 1.45rem);
     font-weight: 700;
     line-height: 1.4;
-    color: var(--text-main);
+    color: inherit;
     margin-block: 0 0.5em;
 }
 
@@ -31,14 +31,14 @@ h4, .h4 {
     font-size: 1.1rem;
     font-weight: 600;
     line-height: 1.45;
-    color: var(--text-main);
+    color: inherit;
     margin-block: 0 0.4em;
 }
 
 p {
     margin-block: 0 0.8em;
     line-height: 1.75;
-    color: var(--text-main);
+    color: inherit;
 }
 
 .text-muted {

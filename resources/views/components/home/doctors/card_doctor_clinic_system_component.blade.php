@@ -96,10 +96,11 @@
 
         @php
             $ratings = $doctor->rating;
+            $ratingEnabled = $doctor->hasFeature('subscription');
         @endphp
 
 
-        @if ($ratings->isNotEmpty() && $doctor->hasFeature('subscription'))
+        @if ($ratingEnabled && $ratings->isNotEmpty())
 
             @php
 
@@ -145,12 +146,22 @@
                 </span>
 
             </div>
+        @elseif ($ratingEnabled)
+            {{-- التقييم مفعّل بس لسه محدش قيّم --}}
+            <div class="limited-info">
+
+                <i class="fa-regular fa-star"></i>
+
+                لا توجد تقييمات بعد
+
+            </div>
         @else
+            {{-- الطبيب تقييماته غير مفعّلة --}}
             <div class="limited-info">
 
                 <i class="fa-solid fa-lock"></i>
 
-                التقييم غير متاح الآن
+                التقييم غير مفعّل
 
             </div>
 
@@ -183,26 +194,9 @@
         </div>
 
 
-        <!-- الخدمات -->
-
-        <div class="doctor-services">
-
-            <span class="service-tag">
-                كشف طبي
-            </span>
-
-            <span class="service-tag">
-                متابعة دورية
-            </span>
-
-            <span class="service-tag">
-                استشارات
-            </span>
-
-        </div>
 
 
-        <!-- زر الملف -->
+
 
         <a href="{{ route('doctors.show', $doctor->id) }}" class="doctor-button-card">
 

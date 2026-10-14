@@ -11,7 +11,7 @@ class SpecialtyController extends Controller
 {
     public function index(Request $request)
     {
-        $q = trim((string) $request->query('q'));
+        $q = trim((is_string($request->query('q')) ? $request->query('q') : ''));
 
         $Specialties = Specialties::orderBy('sort_order')
             ->when($q !== '', function ($query) use ($q) {

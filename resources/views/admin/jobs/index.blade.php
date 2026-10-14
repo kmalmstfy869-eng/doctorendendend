@@ -6,30 +6,51 @@
 
 @section('page-description', 'عرض وإدارة الوظائف المنشورة على المنصة')
 
+@push('extra_style')
+    <link rel="stylesheet" href="{{ asset('css/admin/jobs.css') }}">
+@endpush
+
 @section('content')
+
+    @php
+        $isUserView = isset($user) && $user;
+
+        $totalJobsCount = $totalJobsCount ?? $jobs->total();
+        $pendingJobsCount = $pendingJobsCount ?? 0;
+        $approvedJobsCount = $approvedJobsCount ?? 0;
+        $rejectedJobsCount = $rejectedJobsCount ?? 0;
+    @endphp
 
     <div class="users-page">
 
-        <div class="users-header">
+        {{-- =====================================================
+             HEADER
+        ====================================================== --}}
 
-            <div class="users-title">
+        <div class="pg-head">
 
-                <div class="title-icon">
+            <div class="pg-title">
+
+                <div class="pg-title-icon">
                     <i class="fa-solid fa-briefcase"></i>
                 </div>
 
-                <div>
+                <div class="pg-title-text">
 
-                    <h2>
-                        @if (isset($user) && $user)
+                    <small>
+                        إدارة الوظائف
+                    </small>
+
+                    <h1>
+                        @if ($isUserView)
                             وظائف {{ $user->name }}
                         @else
                             جميع الوظائف
                         @endif
-                    </h2>
+                    </h1>
 
                     <p>
-                        @if (isset($user) && $user)
+                        @if ($isUserView)
                             جميع الوظائف التي قام المستخدم بنشرها
                         @else
                             جميع الوظائف المنشورة على المنصة
@@ -37,42 +58,90 @@
                     </p>
 
                 </div>
-            <div class="users-count-card">
-
-                <div class="users-count-icon">
-
-                    <i class="fa-solid fa-users"></i>
-
-                </div>
-
-                <div class="users-count-data">
-
-                    <span>
-                        إجمالي الوظائف
-                    </span>
-
-                    <strong>
-                        {{ $jobs->total() }}
-                    </strong>
-
-                </div>
 
             </div>
-            </div>
 
 
-            @if (isset($user) && $user)
-                <a href="{{ route('admin.jobs.index') }}" class="doctor-button-card">
-
-                    عرض جميع الوظائف
+            @if ($isUserView)
+                <a href="{{ route('admin.jobs.index') }}" class="pg-btn">
 
                     <i class="fa-solid fa-briefcase"></i>
+
+                    عرض جميع الوظائف
 
                 </a>
             @endif
 
         </div>
 
+
+        {{-- =====================================================
+             STAT CARDS
+        ====================================================== --}}
+
+        <div class="pg-stats">
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon primary">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>إجمالي الوظائف</span>
+                    <strong>{{ $totalJobsCount }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon warning">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>قيد المراجعة</span>
+                    <strong>{{ $pendingJobsCount }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon success">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>المقبولة</span>
+                    <strong>{{ $approvedJobsCount }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon danger">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>المرفوضة</span>
+                    <strong>{{ $rejectedJobsCount }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {{-- =====================================================
+             JOBS TABLE
+        ====================================================== --}}
 
         <div class="users-card">
 
@@ -92,9 +161,11 @@
                                 الوظيفة
                             </th>
 
-                            <th>
-                                بواسطة
-                            </th>
+                            @unless ($isUserView)
+                                <th>
+                                    بواسطة
+                                </th>
+                            @endunless
 
                             <th>
                                 الشركة
@@ -135,7 +206,7 @@
                             <tr>
 
                                 <td>
-                                    🧡{{ $jobs->firstItem() + $loop->index }}
+                                 🧡   {{ $jobs->firstItem() + $loop->index }}
                                 </td>
 
 
@@ -162,11 +233,13 @@
                                 </td>
 
 
-                                <td>
+                                @unless ($isUserView)
+                                    <td>
 
-                                    {{ $job->user->name ?? 'مستخدم غير معروف' }}
+                                        {{ $job->user->name ?? 'مستخدم غير معروف' }}
 
-                                </td>
+                                    </td>
+                                @endunless
 
 
                                 <td>
@@ -303,7 +376,7 @@
 
                             <tr>
 
-                                <td colspan="10">
+                                <td colspan="{{ $isUserView ? 9 : 10 }}">
 
                                     <x-home.banner.no_results logo="fa-solid fa-briefcase" title="لا توجد وظائف"
                                         content="لم يتم العثور على أي وظائف منشورة." />

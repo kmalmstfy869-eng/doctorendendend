@@ -58,6 +58,7 @@ class SpecialtyController extends Controller
             );
 
     } catch (\Throwable $e) {
+            report($e);
 
         return redirect()
             ->back()
@@ -106,6 +107,7 @@ class SpecialtyController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()
@@ -132,6 +134,7 @@ class SpecialtyController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()

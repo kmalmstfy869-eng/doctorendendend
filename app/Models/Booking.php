@@ -44,6 +44,17 @@ protected $fillable = [
     |--------------------------------------------------------------------------
     */
 
+    protected static function booted(): void
+    {
+        static::saving(function (Booking $booking) {
+            $booking->active_slot = in_array(
+                $booking->status ?? 'pending',
+                ['pending', 'confirmed', 'in_progress'],
+                true
+            ) ? 1 : null;
+        });
+    }
+
     public function doctor(): BelongsTo
     {
         return $this->belongsTo(Doctor::class);

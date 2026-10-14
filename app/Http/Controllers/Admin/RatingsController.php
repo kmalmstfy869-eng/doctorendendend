@@ -193,6 +193,7 @@ class RatingsController extends Controller
                 ->with('success', 'تم حذف التقييم بنجاح ❤️');
 
         } catch (\Exception $e) {
+            report($e);
 
                     return back()
                         ->withInput()

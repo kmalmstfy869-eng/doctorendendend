@@ -14,7 +14,7 @@ class JobsController extends Controller
     {
         $page_job = true;
 
-        $q = trim((string) $request->query('q'));
+        $q = trim((is_string($request->query('q')) ? $request->query('q') : ''));
 
         $jobs = Job::with('user')
             ->active()
@@ -28,7 +28,7 @@ class JobsController extends Controller
                 });
             })
             ->latest()
-            ->paginate(9)
+            ->paginate(12)
             ->withQueryString();
 
         if ($request->ajax()) {
@@ -79,6 +79,7 @@ class JobsController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()
@@ -97,6 +98,12 @@ class JobsController extends Controller
     public function show(Job $job)
     {
         $page_job = true;
+
+        $viewer = Auth::user();
+        $canSeeAll = $viewer && ($viewer->id === $job->user_id || $viewer->role === 'admin');
+        if (! $canSeeAll && ! Job::active()->whereKey($job->id)->exists()) {
+            abort(404);
+        }
 
         $job->load("user");
 
@@ -149,6 +156,7 @@ class JobsController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()
@@ -185,6 +193,7 @@ class JobsController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()

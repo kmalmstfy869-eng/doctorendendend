@@ -4,6 +4,10 @@
 
 @section('content')
 
+    @push('extra_style')
+        <link rel="stylesheet" href="{{ asset('css/doctor/clinic/report.css') }}">
+    @endpush
+
     <main class="mx-auto w-full max-w-[1400px] px-3 py-5 sm:px-5 sm:py-6">
 
         {{-- =========================================================
@@ -542,7 +546,8 @@
 
             <div class="section-card-body">
 
-                <div class="overflow-x-auto">
+                {{-- Desktop / Tablet: Table --}}
+                <div class="src-table-wrap">
 
                     <table class="clinic-table">
 
@@ -615,6 +620,59 @@
                         </tbody>
 
                     </table>
+
+                </div>
+
+
+                {{-- Mobile: Cards --}}
+                <div class="src-cards" id="rep-src-cards">
+
+                    @foreach ($bookingSources as $source)
+                        <div class="src-card">
+
+                            {{-- الأيقونة + النسبة --}}
+                            <div class="src-card-top">
+
+                                <span class="src-card-icon {{ $source['badge'] }}">
+
+                                    <i data-lucide="{{ $source['icon'] }}" class="size-4"></i>
+
+                                </span>
+
+                                <span class="badge src-card-percent {{ $source['badge'] }}">
+                                    {{ $source['percentage'] }}%
+                                </span>
+
+                            </div>
+
+
+                            {{-- اسم المصدر --}}
+                            <p class="src-card-name">
+                                {{ $source['label'] }}
+                            </p>
+
+
+                            {{-- العدد --}}
+                            <p class="src-card-count">
+
+                                {{ $source['count'] }}
+
+                                <small>
+                                    حجز
+                                </small>
+
+                            </p>
+
+
+                            {{-- الشريط --}}
+                            <div class="src-card-bar">
+
+                                <div style="width: {{ min(100, max(0, (float) $source['percentage'])) }}%;"></div>
+
+                            </div>
+
+                        </div>
+                    @endforeach
 
                 </div>
 

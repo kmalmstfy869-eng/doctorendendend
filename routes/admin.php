@@ -23,7 +23,7 @@ use App\Http\Controllers\Admin\userController;
 use App\Http\Controllers\User\ContactMessageController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'verified', 'is_admin', 'redirect_doctor', 'redirect_assistant'])
+Route::middleware(['auth', 'verified', 'throttle:admin-write', 'is_admin', 'redirect_doctor', 'redirect_assistant'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

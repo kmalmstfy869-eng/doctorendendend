@@ -18,7 +18,7 @@
 
                     <i class="fa-solid fa-magnifying-glass"></i>
 
-                    <input type="text" id="doctorSearch" value="{{ request('q') }}"
+                    <input type="text" id="doctorSearch" value="{{ is_string(request('q')) ? request('q') : '' }}"
                         placeholder="ابحث باسم الطبيب أو التخصص...">
 
                 </div>

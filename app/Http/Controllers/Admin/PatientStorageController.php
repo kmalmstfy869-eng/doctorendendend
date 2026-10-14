@@ -58,7 +58,7 @@ class PatientStorageController extends Controller
     public function files(Request $request, PatientFileService $service)
     {
         $view = $request->input('view') === 'deleted' ? 'deleted' : 'current';
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $doctorId = (int) $request->input('doctor_id');
         $status = in_array($request->input('status'), ['done', 'pending', 'failed'], true) ? $request->input('status') : null;
         $type = in_array($request->input('type'), ['pdf', 'image'], true) ? $request->input('type') : null;
@@ -193,7 +193,7 @@ class PatientStorageController extends Controller
 
     public function quotas(Request $request)
     {
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $limit = in_array($request->input('limit'), ['near', 'full', 'attention'], true) ? $request->input('limit') : null;
         $sort = in_array($request->input('sort'), ['used', 'percent', 'name'], true) ? $request->input('sort') : 'percent';
 

@@ -17,7 +17,7 @@ class DoctorController extends Controller
 {
     public function index(Request $request)
     {
-        $q = trim((string) $request->query('q'));
+        $q = trim((is_string($request->query('q')) ? $request->query('q') : ''));
         $favoriteIds = $request->user()
             ? $request->user()->favoriteDoctors()->pluck('doctors.id')->all()
             : [];
@@ -45,7 +45,7 @@ class DoctorController extends Controller
                 $request->query('sort') === 'price',
                 fn($query) => $query->reorder()->orderBy('doctors.consultation_price', 'asc')
             )
-            ->paginate(9)
+            ->paginate(12)
             ->withQueryString();
 
         if ($request->ajax()) {
@@ -90,9 +90,7 @@ class DoctorController extends Controller
         $mapSrc = null;
 
         if (filled($doctor->google_maps_url)) {
-            $mapSrc = str_contains($doctor->google_maps_url, '/maps/embed')
-                ? $doctor->google_maps_url
-                : 'https://maps.google.com/maps?q=' . urlencode((string) $doctor->address) . '&output=embed';
+            $mapSrc = \App\Support\SafeUrl::googleMapsEmbed($doctor->google_maps_url, (string) $doctor->address);
         }
 
         $doctorImageExists = $doctor->hasFeature('subscription')
@@ -141,7 +139,7 @@ class DoctorController extends Controller
             ->orderByPlan()
             ->where('doctors.specialty_id', $doctor->specialty_id)
             ->where('doctors.id', '!=', $doctor->id)
-            ->limit(3)
+            ->limit(4)
             ->get();
 
         $ratings = $doctor->rating()

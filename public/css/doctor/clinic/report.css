@@ -1,0 +1,94 @@
+         /* =========================================================
+           Booking Sources — Table (desktop) / Cards (mobile)
+        ========================================================== */
+
+        .src-cards {
+            display: none;
+        }
+
+        .src-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--background);
+            min-width: 0;
+        }
+
+        /* الصف العلوي: الأيقونة + النسبة */
+        .src-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .src-card-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 11px;
+        }
+
+        .src-card-percent {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        /* اسم المصدر: سطر لوحده بعرض الكارت كله */
+        .src-card-name {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.6;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .src-card-count {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .src-card-count small {
+            margin-inline-start: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted-foreground);
+        }
+
+        .src-card-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--muted);
+            overflow: hidden;
+        }
+
+        .src-card-bar > div {
+            height: 100%;
+            max-width: 100%;
+            border-radius: inherit;
+            background-color: var(--primary);
+        }
+
+        @media (max-width: 639px) {
+
+            .src-table-wrap {
+                display: none;
+            }
+
+            .src-cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+        }
+

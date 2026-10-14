@@ -75,12 +75,12 @@
 
                 <div class="ap-field">
                     <label>من ({{ $view === 'deleted' ? 'تاريخ الحذف' : 'تاريخ الرفع' }})</label>
-                    <input type="date" name="from" id="f-from" value="{{ request('from') }}" class="ap-input" onchange="this.form.submit()">
+                    <input type="date" name="from" id="f-from" value="{{ is_string(request('from')) ? request('from') : '' }}" class="ap-input" onchange="this.form.submit()">
                 </div>
 
                 <div class="ap-field">
                     <label>إلى</label>
-                    <input type="date" name="to" id="f-to" value="{{ request('to') }}" class="ap-input" onchange="this.form.submit()">
+                    <input type="date" name="to" id="f-to" value="{{ is_string(request('to')) ? request('to') : '' }}" class="ap-input" onchange="this.form.submit()">
                 </div>
 
                 <a href="{{ route('admin.storage.files', ['view' => $view]) }}" class="ap-btn ap-btn--ghost">مسح الفلاتر</a>

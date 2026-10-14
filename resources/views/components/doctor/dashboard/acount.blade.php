@@ -16,7 +16,12 @@
         str_ends_with($planSlug, '-yearly') => 'سنوي',
         default => null,
     };
-$isPending = $doctor->status === 'pending';
+    $isPending = $doctor->status === 'pending';
+    $doctorImageExists =
+        $doctor->hasFeature('subscription') &&
+        filled($doctor->doctor_image) &&
+        Storage::disk('public')->exists($doctor->doctor_image);
+
 @endphp
 
 <div class="panel" id="account-summary">
@@ -46,7 +51,7 @@ $isPending = $doctor->status === 'pending';
 
             <div class="account-avatar">
 
-                @if ($doctorImage)
+                @if ($doctorImageExists)
                     <img src="{{ asset('storage/' . $doctorImage) }}" alt="د. {{ $doctorname }}"
                         class="account-doctor-image">
                 @else
@@ -72,17 +77,17 @@ $isPending = $doctor->status === 'pending';
                 </span>
 
 
-            @if ($isPending)
-            <div class="account-status is-pending">
-                <i></i>
-                قيد المراجعة
-            </div>
-        @else
-            <div class="account-status">
-                <i></i>
-                الحساب نشط
-            </div>
-        @endif
+                @if ($isPending)
+                    <div class="account-status is-pending">
+                        <i></i>
+                        قيد المراجعة
+                    </div>
+                @else
+                    <div class="account-status">
+                        <i></i>
+                        الحساب نشط
+                    </div>
+                @endif
             </div>
 
         </div>

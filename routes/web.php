@@ -29,18 +29,18 @@ Route::middleware(['auth'])->group(function () {
         ->middleware(['redirect_assistant', 'throttle:email-change']);
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
-        ->name('profile.destroy')
+        ->name('profile.destroy')->middleware('throttle:password-check')
         ->middleware('redirect_assistant');
 });
 
 
 
     Route::get('/jobs/create', [JobsController::class, 'create'])
-        ->name('jobs.create');
+        ->name('jobs.create')->middleware('loginverified');
 
     Route::post('/jobs', [JobsController::class, 'store'])
         ->name('job.store')
-        ->middleware(['throttle:jobs','auth']);
+        ->middleware(['throttle:jobs','auth','loginverified']);
 /*
 
 
@@ -58,7 +58,7 @@ Route::middleware([
 ])->group(function () {
 
     Route::post('/doctors/{doctor}/favorite', [FavoriteController::class, 'toggle'])
-        ->name('favorites.toggle');
+        ->name('favorites.toggle')->middleware('throttle:favorites');
 
     Route::get('/', [HomeController::class, 'index'])
         ->name('home');
@@ -67,11 +67,11 @@ Route::middleware([
         return view('home.info.about');
     })->name('about');
 
-    Route::resource('specialties', SpecialtyController::class);
+    Route::resource('specialties', SpecialtyController::class)->only(['index', 'show']);
 
-    Route::resource('doctors', DoctorController::class);
+    Route::resource('doctors', DoctorController::class)->only(['index', 'show']);
 
-    Route::resource('jobs', JobsController::class)->except(['create', 'store']);
+    Route::resource('jobs', JobsController::class)->except(['create', 'store'])->middlewareFor(['update', 'destroy'], ['auth', 'throttle:jobs-manage'])->middlewareFor('edit', 'auth');
 
     Route::post(
         '/doctors/{doctor}/book',
@@ -86,13 +86,13 @@ Route::middleware([
     Route::post(
         '/contact',
         [ContactMessageController::class, 'store']
-    )->name('contact.store')->middleware('throttle:book');
+    )->name('contact.store')->middleware('throttle:contact');
 
     Route::get('/faq', function () {
         return view('home.info.faq');
     })->name('faq');
 
-    Route::post('ratings', [RatingsController::class, 'store'])->name('ratings.store');
+    Route::post('ratings', [RatingsController::class, 'store'])->name('ratings.store')->middleware('throttle:ratings');
 });
 
 

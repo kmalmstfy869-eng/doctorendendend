@@ -22,6 +22,7 @@ class PasswordController extends Controller
         $request->user()->update([
             'password' => Hash::make($validated['password']),
         ]);
+        \Illuminate\Support\Facades\Auth::guard('web')->logoutOtherDevices($validated['password']);
 
         return back()->with('success', 'تم تغيير كلمة المرور بنجاح.');
     }

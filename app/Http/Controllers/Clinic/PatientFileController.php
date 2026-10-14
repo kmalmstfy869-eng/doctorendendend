@@ -23,7 +23,7 @@ class PatientFileController extends Controller
         Gate::authorize('viewAny', PatientFile::class);
 
         $doctor = $request->user()->clinicDoctor();
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
 
         $files = PatientFile::query()
             ->select(['id', 'doctor_id', 'patient_id', 'original_name', 'mime_type', 'size', 'created_at'])

@@ -1,5 +1,7 @@
 @props(['doctor', 'doctorname', 'notifications'])
+
 <header class="topbar" id="dashboard-header">
+
 
 
     <div class="header-info">
@@ -70,13 +72,11 @@
                     <img src="{{ asset('storage/' . $doctor->doctor_image) }}" alt="د. {{ $doctorname }}"
                         class="top-doctor-image">
                 @else
-                    <div class="med-doctor-image-placeholder">
-
-                        <div class="med-placeholder-icon">
-                            <span><i class="fa-solid fa-user-doctor"></i></span>
-                        </div>
-
+               <div class="med-doctor-image-placeholder">
+                    <div class="med-placeholder-icon">
+                        <span>♙</span>
                     </div>
+                </div>
                 @endif
 
             </div>

@@ -1,4 +1,3 @@
-
 /* =========================================================
    MEDICAL PROFILE — PREMIUM UI
    RTL / RESPONSIVE / DARK MODE
@@ -377,6 +376,11 @@
     flex: 0 0 auto;
 }
 
+.med-doctor-buttons form {
+    margin: 0;
+    display: flex;
+}
+
 .med-favorite-button,
 .med-share-button {
     position: relative;
@@ -415,13 +419,6 @@
         0 9px 22px rgba(20,50,80,.09);
 }
 
-.med-favorite-button:hover,
-.med-favorite-button.active {
-    color: #e5484d;
-    border-color: #f2c9cb;
-    background: #fff6f6;
-}
-
 .med-share-button {
     color: var(--med-primary);
 }
@@ -432,9 +429,11 @@
     background: #f3f9ff;
 }
 
-.med-share-button:active,
-.med-favorite-button:active {
-    transform: translateY(-1px);
+.med-favorite-button:hover,
+.med-favorite-button.is-active {
+    color: #e5484d;
+    border-color: #f6c9cb;
+    background: #fff3f3;
 }
 
 .med-share-button i,
@@ -966,6 +965,7 @@
 ========================================================= */
 
 .med-gallery {
+    grid-auto-rows: 190px;
     display: grid;
 
     grid-template-columns:
@@ -1443,7 +1443,7 @@
 
 
 /* =========================================================
-   17. REVIEWS
+   17. REVIEWS SUMMARY
 ========================================================= */
 
 .med-review-summary {
@@ -1659,77 +1659,8 @@
 
 
 /* =========================================================
-   19. REVIEW ITEMS
+   19. REVIEWS LIST
 ========================================================= */
-
-.med-review-item {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--med-border-light);
-    min-width: 0;
-}
-
-.med-review-item:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-}
-
-.med-review-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-    margin-bottom: 12px;
-    min-width: 0;
-}
-
-.med-review-user {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.med-user-avatar {
-    width: 43px;
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 43px;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            #eaf5ff,
-            #e1f1ff
-        );
-
-    color: var(--med-primary);
-    font-weight: 950;
-    border: 1px solid #d9eafa;
-}
-
-.med-review-user > div:last-child {
-    min-width: 0;
-}
-
-.med-review-user h4 {
-    margin: 0 0 3px;
-    color: #2b374a;
-    font-size: 14px;
-    font-weight: 900;
-    overflow-wrap: anywhere;
-}
-
-.med-review-user span {
-    color: #9aa2ad;
-    font-size: 10px;
-}
 
 .med-review-stars {
     color: #e8aa23;
@@ -1738,24 +1669,138 @@
     flex: 0 0 auto;
 }
 
-.med-review-item > p {
+.med-reviews-list {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--med-border-light);
+    min-width: 0;
+}
+
+.med-reviews-list-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.med-reviews-list-head h3 {
     margin: 0;
-    padding: 13px 15px;
+    color: var(--med-text);
+    font-size: 17px;
+    font-weight: 900;
+}
 
-    color: #657184;
-    line-height: 1.9;
-    font-size: 13px;
+.med-reviews-count {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 9px;
 
-    background: #f8fafc;
-    border-radius: 12px;
-    border: 1px solid #eef2f6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
+    border-radius: 999px;
+    background: var(--med-primary-light);
+    color: var(--med-primary);
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.med-review-item {
+    min-width: 0;
+    padding: 18px;
+    margin-bottom: 14px;
+
+    background: var(--med-card-bg);
+    border: 1px solid var(--med-border);
+    border-radius: 17px;
+    box-shadow: var(--med-shadow-sm);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.med-review-item:hover {
+    border-color: #d5e3f1;
+}
+
+.med-review-item:last-child {
+    margin-bottom: 0;
+}
+
+.med-review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    min-width: 0;
+}
+
+.med-review-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.med-user-avatar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--med-primary-light);
+    border: 1px solid rgba(22,119,210,.14);
+    color: var(--med-primary);
+
+    font-size: 16px;
+    font-weight: 950;
+    text-transform: uppercase;
+}
+
+.med-review-user-info {
+    min-width: 0;
+}
+
+.med-review-user-info h4 {
+    margin: 0 0 3px;
+    color: var(--med-text);
+    font-size: 14px;
+    font-weight: 900;
     overflow-wrap: anywhere;
 }
 
+.med-review-user-info time {
+    display: block;
+    color: var(--med-muted);
+    font-size: 11px;
+}
+
+.med-review-comment {
+    margin: 14px 0 0;
+    padding: 13px 15px;
+
+    color: var(--med-text-soft);
+    font-size: 13px;
+    line-height: 1.9;
+
+    background: var(--med-surface);
+    border: 1px solid var(--med-border-light);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
 .med-no-reviews {
-    margin-top: 22px;
-    padding: 45px 20px;
+    padding: 42px 20px;
 
     display: flex;
     flex-direction: column;
@@ -1764,46 +1809,39 @@
 
     text-align: center;
 
-    background:
-        linear-gradient(
-            145deg,
-            #fafcfe,
-            #f6f9fc
-        );
-
-    border: 1px dashed #d9e2ec;
+    background: var(--med-surface);
+    border: 1px dashed var(--med-border);
     border-radius: 18px;
 }
 
 .med-no-reviews > i {
-    width: 65px;
-    height: 65px;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 14px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    margin-bottom: 16px;
-
     border-radius: 50%;
-    background: #fff;
+    background: var(--med-card-bg);
     color: #f5b82e;
-    font-size: 27px;
+    font-size: 26px;
 
     box-shadow:
         0 8px 25px rgba(20,40,60,.07);
 }
 
 .med-no-reviews h3 {
-    margin: 0 0 8px;
-    color: #1e293b;
-    font-size: 18px;
+    margin: 0 0 7px;
+    color: var(--med-text);
+    font-size: 17px;
     font-weight: 900;
 }
 
 .med-no-reviews p {
     margin: 0;
-    color: #64748b;
+    color: var(--med-text-soft);
     font-size: 13px;
     line-height: 1.7;
 }
@@ -2854,28 +2892,40 @@
         font-size: 10px;
     }
 
-    .med-review-head {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
+    .med-reviews-list {
+        margin-top: 24px;
+        padding-top: 20px;
     }
 
-    .med-review-stars {
-        padding-right: 52px;
+    .med-reviews-list-head h3 {
+        font-size: 15px;
     }
 
-    .med-review-item > p {
+    .med-review-item {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .med-user-avatar {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 15px;
+    }
+
+    .med-review-comment {
+        margin-top: 12px;
+        padding: 11px 12px;
         font-size: 12px;
         line-height: 1.85;
-        padding: 11px 12px;
     }
 
     .med-no-reviews {
-        padding: 35px 15px;
+        padding: 34px 15px;
     }
 
     .med-no-reviews h3 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .med-no-reviews p {
@@ -3102,10 +3152,6 @@
         width: 100%;
     }
 
-    .med-review-stars {
-        padding-right: 0;
-    }
-
     .med-star-rating {
         gap: 1px;
     }
@@ -3124,11 +3170,15 @@
         width: 100%;
     }
 
-    .med-review-user h4 {
+    .med-review-item {
+        padding: 12px;
+    }
+
+    .med-review-user-info h4 {
         font-size: 12px;
     }
 
-    .med-review-item > p {
+    .med-review-comment {
         font-size: 11px;
     }
 
@@ -3401,7 +3451,7 @@ body.dark .med-share-button {
 }
 
 body.dark .med-favorite-button:hover,
-body.dark .med-favorite-button.active {
+body.dark .med-favorite-button.is-active {
     color: #ff7378;
     border-color: rgba(255,107,112,.25);
     background: rgba(229,72,77,.10);
@@ -3815,48 +3865,21 @@ body.dark .med-review-textarea:focus {
 }
 
 body.dark .med-review-item {
-    border-color: rgba(255,255,255,.07);
+    box-shadow: none;
+}
+
+body.dark .med-review-item:hover {
+    border-color: rgba(255,255,255,.12);
 }
 
 body.dark .med-user-avatar {
-    background: rgba(23,119,210,.13);
-    border-color: rgba(23,119,210,.18);
-    color: #68aff1;
-}
-
-body.dark .med-review-user h4 {
-    color: #dce5ee;
-}
-
-body.dark .med-review-user span {
-    color: #778597;
-}
-
-body.dark .med-review-item > p {
-    color: #9eacbc;
-    background: #141f2d;
-    border-color: rgba(255,255,255,.055);
-}
-
-body.dark .med-no-reviews {
-    background: #141f2d;
-    border-color: rgba(255,255,255,.12);
+    border-color: rgba(88,169,243,.2);
 }
 
 body.dark .med-no-reviews > i {
     background: #1b2736;
-    color: #f5b82e;
-
     box-shadow:
         0 6px 18px rgba(0,0,0,.18);
-}
-
-body.dark .med-no-reviews h3 {
-    color: #e1e9f1;
-}
-
-body.dark .med-no-reviews p {
-    color: #8d9bad;
 }
 
 
@@ -4302,52 +4325,6 @@ body.dark .med-patient-booking-submit {
     overflow-wrap: anywhere;
 }
 
-.med-patient-booking-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.med-patient-booking-field {
-    min-width: 0;
-    width: 100%;
-}
-
-.med-patient-booking-field input {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-@media (max-width: 480px) {
-    .med-patient-booking-fields {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .med-patient-booking-field input {
-        height: 44px;
-        padding: 0 10px;
-        font-size: 12px;
-    }
-}
-
-/* الشاشات الصغيرة جدًا */
-@media (max-width: 340px) {
-    .med-patient-booking-fields {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .med-patient-booking-field {
-        width: 100%;
-    }
-
-    .med-patient-booking-field input {
-        width: 100%;
-    }
-}
-
-
 .med-patient-booking-field label {
     display: flex;
     align-items: center;
@@ -4602,8 +4579,6 @@ body.med-booking-modal-open {
         line-height: 1.5;
     }
 
-
-
     .med-patient-booking-field:last-child {
         grid-column: auto;
     }
@@ -4738,7 +4713,6 @@ body.med-booking-modal-open {
     .med-patient-selected-slot strong {
         font-size: 10px;
     }
-
 
     .med-patient-booking-field label {
         margin-bottom: 4px;
@@ -4997,38 +4971,8 @@ body.med-booking-modal-open {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* =========================================================
    FINAL RESPONSIVE FIX
-   بدون التأثير على الشاشات الكبيرة
 ========================================================= */
 
 html,
@@ -5050,11 +4994,6 @@ body {
     min-width: 0;
 }
 
-
-/* =========================================================
-   DESKTOP
-========================================================= */
-
 @media (min-width: 701px) {
 
     .med-container {
@@ -5071,11 +5010,6 @@ body {
         flex-shrink: 0;
     }
 }
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
 
 @media (max-width: 700px) {
 
@@ -5131,11 +5065,6 @@ body {
     }
 }
 
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
 @media (max-width: 480px) {
 
     .med-container {
@@ -5148,11 +5077,6 @@ body {
         height: 245px;
     }
 }
-
-
-/* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
 
 @media (max-width: 360px) {
 
@@ -5168,24 +5092,9 @@ body {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* =========================================================
+   PATIENT BOOKING FIELDS GRID
+========================================================= */
 
 .med-patient-booking-fields {
     display: grid;
@@ -5216,7 +5125,6 @@ body {
     }
 }
 
-/* الشاشات الصغيرة جدًا */
 @media (max-width: 340px) {
     .med-patient-booking-fields {
         grid-template-columns: 1fr;
@@ -5233,29 +5141,190 @@ body {
 }
 
 
-/* =====================================================
-   Booked Slot - Dark Mode
-   ===================================================== */
+/* =================================================
+   Booked Slot
+================================================== */
+
+.med-slot-button.booked {
+    position: relative;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #f8f9fb 0%, #eef1f5 100%) !important;
+    border: 1px solid #d8dde5 !important;
+    color: #8a919d !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.med-slot-button.booked::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg,
+            transparent 0,
+            transparent 8px,
+            rgba(120, 128, 140, 0.055) 8px,
+            rgba(120, 128, 140, 0.055) 10px);
+    pointer-events: none;
+}
+
+.med-slot-button.booked::after {
+    content: "×";
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dc3545;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 3px 10px rgba(220, 53, 69, 0.28);
+    z-index: 2;
+}
+
+.med-slot-button.booked .med-slot-booked-label {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 7px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(220, 53, 69, 0.10);
+    color: #c92f3e;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.med-slot-button.booked .med-slot-booked-label::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.10);
+}
+
+.med-slot-button.booked:hover {
+    transform: none !important;
+    background: linear-gradient(135deg, #f8f9fb 0%, #eef1f5 100%) !important;
+}
+
+.med-slot-button.booked:disabled {
+    pointer-events: none;
+}
+
+
+/* =================================================
+   Expired Slot
+================================================== */
+
+.med-slot-button.expired {
+    position: relative;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #f4f5f7 0%, #e9ebef 100%) !important;
+    border: 1px solid #d2d6dc !important;
+    color: #9298a1 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.med-slot-button.expired::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg,
+            transparent 0,
+            transparent 8px,
+            rgba(120, 128, 140, 0.045) 8px,
+            rgba(120, 128, 140, 0.045) 10px);
+    pointer-events: none;
+}
+
+.med-slot-button.expired::after {
+    content: "✓";
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #8b929c;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 3px 10px rgba(100, 108, 120, 0.20);
+    z-index: 2;
+}
+
+.med-slot-button.expired .med-slot-expired-label {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 7px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(100, 108, 120, 0.10);
+    color: #737a84;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.med-slot-button.expired .med-slot-expired-label::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8b929c;
+    box-shadow: 0 0 0 3px rgba(139, 146, 156, 0.10);
+}
+
+.med-slot-button.expired:hover {
+    transform: none !important;
+    background: linear-gradient(135deg, #f4f5f7 0%, #e9ebef 100%) !important;
+}
+
+.med-slot-button.expired:disabled {
+    pointer-events: none;
+}
+
+
+/* =================================================
+   Dark Mode - Booked
+================================================== */
 
 body.dark .med-slot-button.booked {
-    background: linear-gradient(
-        135deg,
-        #252a32 0%,
-        #1d2229 100%
-    ) !important;
-
+    background: linear-gradient(135deg,
+            #252a32 0%,
+            #1d2229 100%) !important;
     border-color: #3a414b !important;
     color: #8f98a5 !important;
 }
 
 body.dark .med-slot-button.booked::before {
-    background: repeating-linear-gradient(
-        135deg,
-        transparent 0,
-        transparent 8px,
-        rgba(255, 255, 255, 0.025) 8px,
-        rgba(255, 255, 255, 0.025) 10px
-    );
+    background: repeating-linear-gradient(135deg,
+            transparent 0,
+            transparent 8px,
+            rgba(255, 255, 255, 0.025) 8px,
+            rgba(255, 255, 255, 0.025) 10px);
 }
 
 body.dark .med-slot-button.booked .med-slot-booked-label {
@@ -5269,159 +5338,30 @@ body.dark .med-slot-button.booked .med-slot-booked-label::before {
 }
 
 body.dark .med-slot-button.booked:hover {
-    background: linear-gradient(
-        135deg,
-        #252a32 0%,
-        #1d2229 100%
-    ) !important;
-}
-
-
-
-
-
-
-
-
-
-/* =================================================
-   Expired Slot
-================================================= */
-
-.med-slot-button.expired {
-    position: relative;
-    cursor: not-allowed !important;
-    opacity: 1 !important;
-    background: linear-gradient(
-        135deg,
-        #f4f5f7 0%,
-        #e9ebef 100%
-    ) !important;
-    border: 1px solid #d2d6dc !important;
-    color: #9298a1 !important;
-    box-shadow: none !important;
-    overflow: hidden;
-}
-
-.med-slot-button.expired::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: repeating-linear-gradient(
-        135deg,
-        transparent 0,
-        transparent 8px,
-        rgba(120, 128, 140, 0.045) 8px,
-        rgba(120, 128, 140, 0.045) 10px
-    );
-
-    pointer-events: none;
-}
-
-.med-slot-button.expired::after {
-    content: "✓";
-
-    position: absolute;
-    top: -9px;
-    left: -6px;
-
-    width: 28px;
-    height: 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: #8b929c;
-    color: #fff;
-
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1;
-
-    box-shadow: 0 3px 10px rgba(100, 108, 120, 0.20);
-
-    z-index: 2;
-}
-
-.med-slot-button.expired .med-slot-expired-label {
-    position: relative;
-    z-index: 3;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-
-    margin-right: 7px;
-    padding: 3px 7px;
-
-    border-radius: 999px;
-
-    background: rgba(100, 108, 120, 0.10);
-    color: #737a84;
-
-    font-size: 10px;
-    font-weight: 800;
-
-    white-space: nowrap;
-}
-
-.med-slot-button.expired .med-slot-expired-label::before {
-    content: "";
-
-    width: 5px;
-    height: 5px;
-
-    border-radius: 50%;
-
-    background: #8b929c;
-
-    box-shadow:
-        0 0 0 3px rgba(139, 146, 156, 0.10);
-}
-
-.med-slot-button.expired:hover {
-    transform: none !important;
-
-    background: linear-gradient(
-        135deg,
-        #f4f5f7 0%,
-        #e9ebef 100%
-    ) !important;
-}
-
-.med-slot-button.expired:disabled {
-    pointer-events: none;
+    background: linear-gradient(135deg,
+            #252a32 0%,
+            #1d2229 100%) !important;
 }
 
 
 /* =================================================
-   Dark Mode
-================================================= */
+   Dark Mode - Expired
+================================================== */
 
 body.dark .med-slot-button.expired {
-    background: linear-gradient(
-        135deg,
-        #252a32 0%,
-        #1e232a 100%
-    ) !important;
-
+    background: linear-gradient(135deg,
+            #252a32 0%,
+            #1e232a 100%) !important;
     border-color: #3a414b !important;
     color: #858d98 !important;
 }
 
 body.dark .med-slot-button.expired::before {
-    background: repeating-linear-gradient(
-        135deg,
-        transparent 0,
-        transparent 8px,
-        rgba(255, 255, 255, 0.022) 8px,
-        rgba(255, 255, 255, 0.022) 10px
-    );
+    background: repeating-linear-gradient(135deg,
+            transparent 0,
+            transparent 8px,
+            rgba(255, 255, 255, 0.022) 8px,
+            rgba(255, 255, 255, 0.022) 10px);
 }
 
 body.dark .med-slot-button.expired .med-slot-expired-label {
@@ -5431,286 +5371,45 @@ body.dark .med-slot-button.expired .med-slot-expired-label {
 
 body.dark .med-slot-button.expired .med-slot-expired-label::before {
     background: #969faa;
-
-    box-shadow:
-        0 0 0 3px rgba(150, 159, 170, 0.10);
+    box-shadow: 0 0 0 3px rgba(150, 159, 170, 0.10);
 }
 
 body.dark .med-slot-button.expired:hover {
-    background: linear-gradient(
-        135deg,
-        #252a32 0%,
-        #1e232a 100%
-    ) !important;
+    background: linear-gradient(135deg,
+            #252a32 0%,
+            #1e232a 100%) !important;
 }
 
-                /* =================================================
-                                       Booked Slot
-                                    ================================================== */
 
-                                .med-slot-button.booked {
-                                    position: relative;
-                                    cursor: not-allowed !important;
-                                    opacity: 1 !important;
-                                    background: linear-gradient(135deg, #f8f9fb 0%, #eef1f5 100%) !important;
-                                    border: 1px solid #d8dde5 !important;
-                                    color: #8a919d !important;
-                                    box-shadow: none !important;
-                                    overflow: hidden;
-                                }
+/* =================================================
+   Slots - Mobile
+================================================== */
 
-                                .med-slot-button.booked::before {
-                                    content: "";
-                                    position: absolute;
-                                    inset: 0;
-                                    background: repeating-linear-gradient(135deg,
-                                            transparent 0,
-                                            transparent 8px,
-                                            rgba(120, 128, 140, 0.055) 8px,
-                                            rgba(120, 128, 140, 0.055) 10px);
-                                    pointer-events: none;
-                                }
+@media (max-width: 480px) {
 
-                                .med-slot-button.booked::after {
-                                    content: "×";
-                                    position: absolute;
-                                    top: -9px;
-                                    left: -6px;
-                                    width: 28px;
-                                    height: 28px;
-                                    display: flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    border-radius: 50%;
-                                    background: #dc3545;
-                                    color: #fff;
-                                    font-size: 19px;
-                                    font-weight: 800;
-                                    line-height: 1;
-                                    box-shadow: 0 3px 10px rgba(220, 53, 69, 0.28);
-                                    z-index: 2;
-                                }
+    .med-slot-button.booked .med-slot-booked-label,
+    .med-slot-button.expired .med-slot-expired-label {
+        font-size: 9px;
+        padding: 2px 5px;
+        margin-right: 4px;
+    }
 
-                                .med-slot-button.booked .med-slot-booked-label {
-                                    position: relative;
-                                    z-index: 3;
-                                    display: inline-flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    gap: 4px;
-                                    margin-right: 7px;
-                                    padding: 3px 7px;
-                                    border-radius: 999px;
-                                    background: rgba(220, 53, 69, 0.10);
-                                    color: #c92f3e;
-                                    font-size: 10px;
-                                    font-weight: 800;
-                                    white-space: nowrap;
-                                }
+    .med-slot-button.booked::after,
+    .med-slot-button.expired::after {
+        width: 24px;
+        height: 24px;
+    }
 
-                                .med-slot-button.booked .med-slot-booked-label::before {
-                                    content: "";
-                                    width: 5px;
-                                    height: 5px;
-                                    border-radius: 50%;
-                                    background: #dc3545;
-                                    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.10);
-                                }
+    .med-slot-button.booked::after {
+        font-size: 17px;
+    }
 
-                                .med-slot-button.booked:hover {
-                                    transform: none !important;
-                                    background: linear-gradient(135deg, #f8f9fb 0%, #eef1f5 100%) !important;
-                                }
-
-                                .med-slot-button.booked:disabled {
-                                    pointer-events: none;
-                                }
+    .med-slot-button.expired::after {
+        font-size: 13px;
+    }
+}
 
 
-                                /* =================================================
-                                       Expired Slot
-                                    ================================================== */
-
-                                .med-slot-button.expired {
-                                    position: relative;
-                                    cursor: not-allowed !important;
-                                    opacity: 1 !important;
-                                    background: linear-gradient(135deg, #f4f5f7 0%, #e9ebef 100%) !important;
-                                    border: 1px solid #d2d6dc !important;
-                                    color: #9298a1 !important;
-                                    box-shadow: none !important;
-                                    overflow: hidden;
-                                }
-
-                                .med-slot-button.expired::before {
-                                    content: "";
-                                    position: absolute;
-                                    inset: 0;
-                                    background: repeating-linear-gradient(135deg,
-                                            transparent 0,
-                                            transparent 8px,
-                                            rgba(120, 128, 140, 0.045) 8px,
-                                            rgba(120, 128, 140, 0.045) 10px);
-                                    pointer-events: none;
-                                }
-
-                                .med-slot-button.expired::after {
-                                    content: "✓";
-                                    position: absolute;
-                                    top: -9px;
-                                    left: -6px;
-                                    width: 28px;
-                                    height: 28px;
-                                    display: flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    border-radius: 50%;
-                                    background: #8b929c;
-                                    color: #fff;
-                                    font-size: 15px;
-                                    font-weight: 800;
-                                    line-height: 1;
-                                    box-shadow: 0 3px 10px rgba(100, 108, 120, 0.20);
-                                    z-index: 2;
-                                }
-
-                                .med-slot-button.expired .med-slot-expired-label {
-                                    position: relative;
-                                    z-index: 3;
-                                    display: inline-flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    gap: 4px;
-                                    margin-right: 7px;
-                                    padding: 3px 7px;
-                                    border-radius: 999px;
-                                    background: rgba(100, 108, 120, 0.10);
-                                    color: #737a84;
-                                    font-size: 10px;
-                                    font-weight: 800;
-                                    white-space: nowrap;
-                                }
-
-                                .med-slot-button.expired .med-slot-expired-label::before {
-                                    content: "";
-                                    width: 5px;
-                                    height: 5px;
-                                    border-radius: 50%;
-                                    background: #8b929c;
-                                    box-shadow: 0 0 0 3px rgba(139, 146, 156, 0.10);
-                                }
-
-                                .med-slot-button.expired:hover {
-                                    transform: none !important;
-                                    background: linear-gradient(135deg, #f4f5f7 0%, #e9ebef 100%) !important;
-                                }
-
-                                .med-slot-button.expired:disabled {
-                                    pointer-events: none;
-                                }
-
-
-                                /* =================================================
-                                       Dark Mode - Booked
-                                    ================================================== */
-
-                                body.dark .med-slot-button.booked {
-                                    background: linear-gradient(135deg,
-                                            #252a32 0%,
-                                            #1d2229 100%) !important;
-                                    border-color: #3a414b !important;
-                                    color: #8f98a5 !important;
-                                }
-
-                                body.dark .med-slot-button.booked::before {
-                                    background: repeating-linear-gradient(135deg,
-                                            transparent 0,
-                                            transparent 8px,
-                                            rgba(255, 255, 255, 0.025) 8px,
-                                            rgba(255, 255, 255, 0.025) 10px);
-                                }
-
-                                body.dark .med-slot-button.booked .med-slot-booked-label {
-                                    background: rgba(220, 53, 69, 0.14);
-                                    color: #ff6876;
-                                }
-
-                                body.dark .med-slot-button.booked .med-slot-booked-label::before {
-                                    background: #ff4d5d;
-                                    box-shadow: 0 0 0 3px rgba(255, 77, 93, 0.10);
-                                }
-
-                                body.dark .med-slot-button.booked:hover {
-                                    background: linear-gradient(135deg,
-                                            #252a32 0%,
-                                            #1d2229 100%) !important;
-                                }
-
-
-                                /* =================================================
-                                       Dark Mode - Expired
-                                    ================================================== */
-
-                                body.dark .med-slot-button.expired {
-                                    background: linear-gradient(135deg,
-                                            #252a32 0%,
-                                            #1e232a 100%) !important;
-                                    border-color: #3a414b !important;
-                                    color: #858d98 !important;
-                                }
-
-                                body.dark .med-slot-button.expired::before {
-                                    background: repeating-linear-gradient(135deg,
-                                            transparent 0,
-                                            transparent 8px,
-                                            rgba(255, 255, 255, 0.022) 8px,
-                                            rgba(255, 255, 255, 0.022) 10px);
-                                }
-
-                                body.dark .med-slot-button.expired .med-slot-expired-label {
-                                    background: rgba(139, 146, 156, 0.14);
-                                    color: #a5adb8;
-                                }
-
-                                body.dark .med-slot-button.expired .med-slot-expired-label::before {
-                                    background: #969faa;
-                                    box-shadow: 0 0 0 3px rgba(150, 159, 170, 0.10);
-                                }
-
-                                body.dark .med-slot-button.expired:hover {
-                                    background: linear-gradient(135deg,
-                                            #252a32 0%,
-                                            #1e232a 100%) !important;
-                                }
-
-
-                                /* =================================================
-                                       Mobile
-                                    ================================================== */
-
-                                @media (max-width: 480px) {
-
-                                    .med-slot-button.booked .med-slot-booked-label,
-                                    .med-slot-button.expired .med-slot-expired-label {
-                                        font-size: 9px;
-                                        padding: 2px 5px;
-                                        margin-right: 4px;
-                                    }
-
-                                    .med-slot-button.booked::after,
-                                    .med-slot-button.expired::after {
-                                        width: 24px;
-                                        height: 24px;
-                                    }
-
-                                    .med-slot-button.booked::after {
-                                        font-size: 17px;
-                                    }
-
-                                    .med-slot-button.expired::after {
-                                        font-size: 13px;
-                                    }
-                                }
 /* ===== Hero Actions - Mobile Fix ===== */
 @media (max-width: 700px) {
 
@@ -5768,6 +5467,9 @@ body.dark .med-slot-button.expired:hover {
         font-size: 12px;
     }
 }
+
+
+/* ===== Doctor Image ===== */
 .med-profile-page .med-doctor-image-wrap .med-doctor-image {
     width: 100%;
     height: 100%;
@@ -5782,7 +5484,7 @@ body.dark .med-slot-button.expired:hover {
         max-width: 360px;
         height: auto;
         margin-inline: auto;
-        aspect-ratio: 7 / 8;   /* نفس شكل الصورة على الديسكتوب */
+        aspect-ratio: 7 / 8;
         overflow: hidden;
         border-radius: 20px;
     }
@@ -5791,6 +5493,7 @@ body.dark .med-slot-button.expired:hover {
         height: 100%;
     }
 }
+
 .med-profile-page .med-doctor-image-wrap {
     border-radius: 21px;
     overflow: hidden;
@@ -5813,6 +5516,74 @@ body.dark .med-slot-button.expired:hover {
     .med-profile-page .med-doctor-image-wrap {
         border-radius: 15px;
     }
-}.med-profile-page .med-doctor-image-wrap .med-doctor-image {
+}
+
+.med-profile-page .med-doctor-image-wrap .med-doctor-image {
     object-position: center top;
+}
+.job-details-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.job-details-title-area {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.job-details-hero-actions {
+    display: none;
+}
+
+.job-details-hero .med-share-button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--primary);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.job-details-hero .med-share-button:hover {
+    transform: translateY(-2px);
+    background: var(--primary-light);
+}
+/* صفحة البروفايل: الـ wrap هو اللي ليه الحجم */
+.med-doctor-image-wrap .med-doctor-image-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: inherit;
+}
+
+/* الصفحات التانية */
+.top-doctor .profile-avatar {
+    width: 120px;
+    height: 140px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.top-doctor .profile-avatar .med-doctor-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border-radius: inherit;
+}
+
+/* يمنع تصغير الأيقونة */
+.med-placeholder-icon span,
+.med-placeholder-icon i {
+    font-size: inherit;
+    color: inherit;
 }

@@ -8,6 +8,7 @@ use App\Services\PatientFileBackupService;
 use App\Services\PatientFileService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -24,6 +25,10 @@ class PatientFilesServiceTest extends TestCase
         Storage::fake('medical_files_backup');
         // بنختبر منطق الملفات بس من غير ما نحتاج factories للدكتور والمريض.
         Schema::disableForeignKeyConstraints();
+
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('PRAGMA defer_foreign_keys = ON');
+        }
     }
 
     protected function tearDown(): void
@@ -34,7 +39,7 @@ class PatientFilesServiceTest extends TestCase
 
     private function pdf(int $kb = 6): UploadedFile
     {
-        return UploadedFile::fake()->create('a.pdf', $kb, 'application/pdf');
+        return UploadedFile::fake()->createWithContent('a.pdf', str_repeat('x', $kb * 1024));
     }
 
     public function test_quota_blocks_upload_and_saves_nothing(): void

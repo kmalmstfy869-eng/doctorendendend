@@ -11,15 +11,15 @@ test('password can be updated', function () {
         ->from('/profile')
         ->put('/password', [
             'current_password' => 'password',
-            'password' => 'new-password',
-            'password_confirmation' => 'new-password',
+            'password' => 'Str0ng-Passw0rd-2026',
+            'password_confirmation' => 'Str0ng-Passw0rd-2026',
         ]);
 
     $response
         ->assertSessionHasNoErrors()
         ->assertRedirect('/profile');
 
-    $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+    $this->assertTrue(Hash::check('Str0ng-Passw0rd-2026', $user->refresh()->password));
 });
 
 test('correct password must be provided to update password', function () {
@@ -30,11 +30,15 @@ test('correct password must be provided to update password', function () {
         ->from('/profile')
         ->put('/password', [
             'current_password' => 'wrong-password',
-            'password' => 'new-password',
-            'password_confirmation' => 'new-password',
+            'password' => 'Str0ng-Passw0rd-2026',
+            'password_confirmation' => 'Str0ng-Passw0rd-2026',
         ]);
 
     $response
-        ->assertSessionHasErrorsIn('updatePassword', 'current_password')
-        ->assertRedirect('/profile');
+        ->assertSessionHasErrors('current_password')
+        ->assertRedirectContains('/profile');
+
+    $user->refresh();
+    $this->assertTrue(Hash::check('password', $user->password));
+    $this->assertFalse(Hash::check('new-password', $user->password));
 });

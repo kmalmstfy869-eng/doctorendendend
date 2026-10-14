@@ -23,9 +23,14 @@ class ClinicSlotsController extends Controller
 
         $requestedDate = $request->query('date');
 
-        $date = $requestedDate
-            ? Carbon::parse($requestedDate, $this->timezone)->startOfDay()
-            : Carbon::now($this->timezone)->startOfDay();
+        $date = Carbon::now($this->timezone)->startOfDay();
+        if (is_string($requestedDate) && $requestedDate !== '') {
+            try {
+                $date = Carbon::parse($requestedDate, $this->timezone)->startOfDay();
+            } catch (\Throwable) {
+                // invalid date: keep today
+            }
+        }
 
         $today = Carbon::now($this->timezone)->startOfDay();
 

@@ -18,7 +18,7 @@ class PrescriptionController extends Controller
     {
         $doctor = $this->doctor();
 
-        $search = trim((string) $request->query('search', ''));
+        $search = trim((is_string($request->query('search')) ? $request->query('search') : ''));
         $like = '%' . addcslashes($search, '%_\\') . '%';
 
         $prescriptions = Prescription::query()

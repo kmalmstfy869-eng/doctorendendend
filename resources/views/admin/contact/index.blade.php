@@ -3,7 +3,7 @@
 @section('title', 'لوحة التحكم | رسائل المستخدمين')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/admin/message.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/jobs.css') }}">
 @endpush
 
 @section('content')

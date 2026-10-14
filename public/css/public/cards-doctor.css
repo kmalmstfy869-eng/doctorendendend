@@ -1,14 +1,48 @@
-/* ===================================================================
-   Public site — Doctor card (listing + home)
-   Presentational only. No class/id/data-* renamed, no markup assumed
-   beyond what the Blade component already renders.
-   Fixes: unreadable micro type (7–9px), cramped rhythm, weak hierarchy,
-   and the phone/tablet grid.
-   Loaded after css/public/refine.css.
-   =================================================================== */
 
+html body .doctors-grid,
+html body *:has(> .doctor-card) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* min-width:0 stops long names from stretching a column */
+html body .doctors-grid > *,
+html body *:has(> .doctor-card) > * {
+    min-width: 0;
+}
+
+@media (max-width: 899px) {
+    html body .doctors-grid,
+    html body *:has(> .doctor-card) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 599px) {
+    html body .doctors-grid,
+    html body *:has(> .doctor-card) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+@media (max-width: 340px) {
+    html body .doctors-grid,
+    html body *:has(> .doctor-card) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ===================================================================
+   Card — base (tablet + desktop)
+   =================================================================== */
 .doctor-card {
     --dc-gap: 14px;
+    position: relative;
+    height: 100%;
     min-height: 0;
     border-radius: 20px;
     box-shadow: 0 1px 2px rgba(15, 40, 70, 0.04);
@@ -33,9 +67,56 @@
     letter-spacing: 0;
 }
 
-.doctor-card .doctor-favorite {
+/* ---------- Favorite (heart) ----------
+   The doubled class bumps specificity so older files can't hide it.
+   The <form> around the button has no class and takes no space,
+   because the button is absolutely positioned against .doctor-card. */
+.doctor-card.doctor-card .doctor-favorite {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: auto;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     min-width: 40px;
     min-height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 40, 70, 0.1);
+    background: var(--bg-surface, #fff);
+    color: var(--text-muted, #64748b);
+    box-shadow: 0 2px 8px rgba(15, 40, 70, 0.12);
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.doctor-card.doctor-card .doctor-favorite:hover {
+    transform: scale(1.08);
+}
+
+.doctor-card.doctor-card .doctor-favorite i {
+    display: block;
+    font-size: 17px;
+    line-height: 1;
+    color: inherit;
+}
+
+/* Font Awesome weights: regular = 400, solid = 900 */
+.doctor-card .doctor-favorite i.fa-regular {
+    font-weight: 400;
+}
+
+.doctor-card .doctor-favorite i.fa-solid {
+    font-weight: 900;
+}
+
+.doctor-card.doctor-card .doctor-favorite.is-active,
+.doctor-card.doctor-card .doctor-favorite.is-active i {
+    color: #ef4444;
 }
 
 /* ---------- Avatar ---------- */
@@ -47,6 +128,18 @@
     border-width: 4px;
     border-radius: 20px;
     box-shadow: 0 10px 24px rgba(11, 42, 69, 0.16);
+    overflow: hidden;
+    padding: 0;
+    background: #fff;
+}
+
+.doctor-card .doctor-image .med-doctor-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* focus on the face */
+    border-radius: inherit;
 }
 
 .doctor-card .image-unavailable i {
@@ -161,175 +254,294 @@
 }
 
 /* ===================================================================
-   Grid
+   Tablet, narrower cards (3 columns at 900-1099px are ~290px wide)
    =================================================================== */
-@media (max-width: 1100px) {
-    .doctors-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+@media (min-width: 900px) and (max-width: 1099px) {
+    .doctor-card .doctor-content {
+        padding-inline: 14px;
+    }
+
+    .doctor-card .doctor-button-card {
+        font-size: 13px;
     }
 }
 
-@media (max-width: 768px) {
-    .doctors-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
+/* ===================================================================
+   Phones (<= 599px): vertical card, two per row
+   Layout (RTL): photo block on top, then ALL text starts from the same
+   edge (the right side). Name and specialty reserve two lines so every
+   row of cards lines up: details and button sit at the bottom.
+   =================================================================== */
+@media (max-width: 599px) {
 
-    /* Mobile Compact Card: horizontal row layout */
     .doctor-card {
-        display: grid;
-        grid-template-columns: 84px minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        position: relative;
-        padding: 10px;
-        gap: 8px 12px;
-        border-radius: 14px;
-        min-height: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+        border-radius: 16px;
+        text-align: start;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
+    .doctor-card:hover {
+        transform: none;
+    }
+
+    /* Cover disappears but its children (premium badge) stay in the card */
     .doctor-card .doctor-cover {
-        display: none;
+        display: contents;
     }
 
-    .doctor-card .doctor-favorite {
+    /* Premium badge: icon-only pill over the photo, top start corner */
+    .doctor-card .subscription-badge {
         position: absolute;
-        top: 8px;
-        left: 8px;
-        right: auto;
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        min-height: 34px;
+        top: 14px;
+        right: 14px;
+        left: auto;
+        bottom: auto;
         z-index: 10;
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        font-size: 0; /* hides the text, keeps the crown */
+        gap: 0;
     }
 
+    .doctor-card .subscription-badge i {
+        font-size: 12px;
+    }
+
+    /* Heart: over the photo, top end corner */
+    .doctor-card.doctor-card .doctor-favorite {
+        top: 14px;
+        left: 14px;
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        min-height: 30px;
+    }
+
+    .doctor-card.doctor-card .doctor-favorite i {
+        font-size: 14px;
+    }
+
+    /* Photo block: full card width, fixed ratio so all cards match */
     .doctor-card .doctor-image {
         position: static;
-        width: 84px;
-        height: 84px;
-        min-width: 84px;
-        min-height: 84px;
-        border-width: 2px;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: 5 / 4;
+        margin: 0 0 10px;
+        border-width: 0;
         border-radius: 12px;
         box-shadow: none;
-        grid-column: 1;
-        grid-row: 1;
-        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .doctor-card .image-unavailable {
+        width: 100%;
+        height: 100%;
+        gap: 4px;
+    }
+
+    .doctor-card .image-unavailable i {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .doctor-card .image-unavailable span {
+        font-size: 10.5px;
+        line-height: 1.3;
     }
 
     .doctor-card .doctor-content {
-        padding: 0;
-        grid-column: 2;
-        grid-row: 1;
+        flex: 1 1 auto;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 3px;
+        align-items: stretch;
+        gap: 4px;
         min-width: 0;
+        padding: 0 2px 2px;
+        text-align: start;
     }
 
     .doctor-card .doctor-top {
         margin: 0;
-        padding-inline-end: 32px; /* space for favorite button */
+        padding: 0;
     }
 
+    /* Name: up to 2 lines, check badge stays beside the first line */
     .doctor-card .doctor-name-title {
-        font-size: 0.95rem;
-        line-height: 1.25;
-        margin: 0 0 2px 0;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
+        justify-content: flex-start;
         gap: 4px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.4;
     }
 
-    .doctor-card .doctor-name p {
-        font-size: 0.78rem;
-        color: var(--color-primary);
-        font-weight: 600;
-        margin: 0;
-        line-height: 1.3;
-        white-space: nowrap;
+    .doctor-card .doctor-name-title span {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        min-width: 0;
+        min-height: 2.8em;
         overflow: hidden;
-        text-overflow: ellipsis;
+        word-break: break-word;
+    }
+
+    .doctor-card .doctor-name-title .verified-badge {
+        flex-shrink: 0;
+        margin-top: 0.2em;
+        font-size: 13px;
+    }
+
+    /* Specialty: up to 2 lines, reserved height keeps cards aligned */
+    .doctor-card .doctor-name p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.6em;
+        margin: 0;
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--color-primary);
     }
 
     .doctor-card .rating-row {
-        margin: 2px 0 0;
-        font-size: 0.75rem;
+        justify-content: flex-start;
+        flex-wrap: wrap;
         gap: 4px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        font-size: 0.74rem;
     }
 
     .doctor-card .stars {
-        font-size: 0.7rem;
-        gap: 2px;
+        font-size: 0.68rem;
+        gap: 1px;
     }
 
-    .doctor-card .doctor-details {
-        margin: 2px 0 0;
+    .doctor-card .rating-number {
+        font-size: 0.74rem;
+    }
+
+    .doctor-card .rating-number small,
+    .doctor-card .doctor-services {
+        display: none;
+    }
+
+    /* "Rating not available": one quiet line, lock icon + short text,
+       same start edge and height as the rating row */
+    .doctor-card .limited-info {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        font-size: 0.75rem;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 5px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 0.7rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--text-subtle, #94a3b8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .doctor-card .limited-info i {
+        flex-shrink: 0;
+        width: auto;
+        height: auto;
+        font-size: 0.66rem;
+        color: inherit;
+    }
+
+    /* Area + experience: pushed down so they line up across cards */
+    .doctor-card .doctor-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: auto 0 0;
+        padding-top: 6px;
         color: var(--text-muted);
     }
 
     .doctor-card .doctor-detail {
-        font-size: 0.75rem;
-        gap: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        max-width: 100%;
+        font-size: 0.74rem;
+        line-height: 1.4;
     }
 
-    .doctor-card .doctor-services,
-    .doctor-card .limited-info {
-        display: none;
+    .doctor-card .doctor-detail i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        border-radius: 7px;
+        font-size: 11px;
     }
 
     .doctor-card .doctor-button-card {
-        grid-column: 1 / -1;
-        grid-row: 2;
         width: 100%;
-        min-height: 36px;
-        height: 36px;
-        margin-top: 4px;
-        padding: 4px 10px;
-        font-size: 0.82rem;
-        border-radius: 8px;
+        min-height: 38px;
+        height: auto;
+        margin-top: 10px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        font-size: 0.76rem;
+        line-height: 1.3;
+        text-align: center;
     }
 }
 
-@media (max-width: 360px) {
-    .doctor-card {
-        grid-template-columns: 70px minmax(0, 1fr);
-        padding: 8px;
-    }
+/* ===================================================================
+   Very small phones (<= 340px): one card per row, a bit more room
+   =================================================================== */
+@media (max-width: 340px) {
     .doctor-card .doctor-image {
-        width: 70px;
-        height: 70px;
-        min-width: 70px;
-        min-height: 70px;
+        aspect-ratio: 16 / 10;
     }
+
     .doctor-card .doctor-name-title {
-        font-size: 0.88rem;
+        font-size: 0.95rem;
+    }
+
+    .doctor-card .doctor-name p,
+    .doctor-card .doctor-detail {
+        font-size: 0.8rem;
     }
 }
-
-.doctor-card .doctor-image {
-    overflow: hidden;
-    padding: 0;
-    background: #fff;
+/* الكارت كله بقى لينك للملف الطبي */
+.doctor-card .doctor-button-card {
+    position: static;
 }
 
-.doctor-card .doctor-image .med-doctor-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top; /* يركّز على الوش بدل نص الصورة */
-    border-radius: inherit;
+.doctor-card .doctor-button-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.doctor-card {
+    cursor: pointer;
 }

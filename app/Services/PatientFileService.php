@@ -154,7 +154,7 @@ class PatientFileService
             abort(404);
         }
 
-        return $disk->response($file->stored_path, $file->original_name, [
+        return $disk->response($file->stored_path, $this->safeDownloadName($file), [
             'Content-Type' => $file->mime_type,
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, no-store, max-age=0',
@@ -211,6 +211,44 @@ class PatientFileService
                 }
             }
         });
+    }
+
+    public function handleDoctorDeleting(Doctor $doctor): void
+    {
+        $this->deleteDoctorImages($doctor);
+        $this->deleteDoctorPatientFiles($doctor);
+    }
+
+    private function deleteDoctorImages(Doctor $doctor): void
+    {
+        $images = array_merge([$doctor->doctor_image], (array) ($doctor->clinic_images ?? []));
+        $images = array_values(array_unique(array_filter($images, fn ($p) => is_string($p) && $p !== '')));
+        if (empty($images)) { return; }
+        DB::afterCommit(function () use ($images) {
+            foreach ($images as $image) {
+                try { Storage::disk('public')->delete($image); } catch (Throwable $e) { Log::error('failed deleting doctor image after doctor deletion', ['path' => $image]); }
+            }
+        });
+    }
+
+    private function deleteDoctorPatientFiles(Doctor $doctor): void
+    {
+        $paths = PatientFile::query()->where('doctor_id', $doctor->id)->pluck('stored_path')->all();
+        if (empty($paths)) { return; }
+        foreach (array_chunk($paths, 500) as $chunk) {
+            PatientFileBackup::query()->whereIn('source_path', $chunk)->whereNull('source_deleted_at')->update(['source_deleted_at' => now()]);
+        }
+        DB::afterCommit(function () use ($paths) {
+            foreach ($paths as $path) {
+                try { $this->disk()->delete($path); } catch (Throwable $e) { Log::error('failed deleting patient file after doctor deletion', ['path' => $path]); }
+            }
+        });
+    }
+    private function safeDownloadName(PatientFile $file): string
+    {
+        $name = trim(str_replace(['/', '\\', "\0", "\r", "\n"], '_', (string) $file->original_name));
+
+        return $name !== '' ? $name : 'file.' . (self::EXTENSIONS[$file->mime_type] ?? 'bin');
     }
 
     private function fail(string $field, string $message): ValidationException

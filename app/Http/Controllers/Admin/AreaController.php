@@ -131,6 +131,7 @@ class AreaController extends Controller
                 );
 
         } catch (\Throwable $e) {
+            report($e);
 
             return redirect()
                 ->back()

@@ -11,6 +11,30 @@
     box-sizing: border-box;
 }
 
+/* ── Category cards: vertical layout (icon on top, text centered) ─── */
+.category-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 0 !important;
+}
+
+.category-card h3,
+.category-card p {
+    width: 100%;
+    text-align: center !important;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.category-icon {
+    flex-shrink: 0;
+    margin-inline: auto;
+}
+
 /* ── Fix accordion: clean close (0px) & smooth full expansion ─────── */
 .faq-answer {
     max-height: 0 !important;

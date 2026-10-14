@@ -17,7 +17,7 @@ class VisitController extends Controller
     {
         $doctor = Auth::user()->doctor;
 
-        $search = trim((string) $request->query('search', ''));
+        $search = trim((is_string($request->query('search')) ? $request->query('search') : ''));
 
         $like = '%' . addcslashes($search, '%_\\') . '%';
 

@@ -9,9 +9,9 @@ class StoreJobRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // return Auth::check();
+        $user = Auth::user();
 
-        return true;
+        return $user !== null && $user->email_verified_at !== null;
     }
 
     public function rules(): array
@@ -77,6 +77,7 @@ class StoreJobRequest extends FormRequest
                 'required',
                 'string',
                 'min:20',
+                'max:5000',
             ],
 
             'vacancies' => [

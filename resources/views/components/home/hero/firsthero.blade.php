@@ -1,14 +1,4 @@
-@props([
-    'nav',
-    'title',
-    'title_continue',
-    'note1',
-    'anser1',
-    'note2',
-    'anser2',
-    'home' => false,
-    'areas' => null,
-])
+@props(['nav', 'title', 'title_continue', 'note1', 'anser1', 'note2', 'anser2', 'home' => false, 'areas' => null])
 
 
 <section class="home-hero">
@@ -63,7 +53,8 @@
 
                         <i class="fa-solid fa-magnifying-glass"></i>
 
-                        <input type="text" id="doctorSearchInput" name="q" placeholder="ابحث باسم الطبيب أو التخصص">
+                        <input type="text" id="doctorSearchInput" name="q"
+                            placeholder="ابحث باسم الطبيب أو التخصص">
 
                     </div>
 
@@ -193,19 +184,17 @@
 
 
                 </div>
-
-
             @else
-
-
                 {{-- Other Pages Buttons --}}
                 <div class="hero-buttons">
+                 <a href="{{ route('contact.index') }}" class="btn btn-outline">
+                        تواصل معنا
 
+                        <i class="fa-solid fa-headset"></i>
 
-                    <a
-                        href="{{ route('doctors.index') }}"
-                        class="btn btn-primary"
-                    >
+                    </a>
+
+                    <a href="{{ route('doctors.index') }}" class="btn btn-primary">
 
                         اكتشف الأطباء
 
@@ -214,17 +203,8 @@
                     </a>
 
 
-                    <span
-                        class="btn btn-outline"
-                        role="button"
-                        tabindex="0"
-                    >
 
-                        تواصل معنا
 
-                        <i class="fa-solid fa-headset"></i>
-
-                    </span>
 
 
                 </div>

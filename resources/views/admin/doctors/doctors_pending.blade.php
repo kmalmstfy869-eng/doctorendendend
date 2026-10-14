@@ -84,7 +84,7 @@
                 {{-- Search --}}
                 <div class="doctor-pending-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" data-live-search value="{{ request('search') }}"
+                    <input type="search" data-live-search value="{{ is_string(request('search')) ? request('search') : '' }}"
     placeholder="ابحث بالاسم أو الهاتف أو التخصص أو المنطقة أو الـ ID..." autocomplete="off">
                 </div>
 

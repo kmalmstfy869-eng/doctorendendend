@@ -100,6 +100,7 @@ class UpdateProfileRequest extends FormRequest
                 'image',
                 'mimes:jpg,jpeg,png',
                 'max:2048',
+                'dimensions:max_width=4000,max_height=4000',
             ],
 
             /*
@@ -131,6 +132,7 @@ class UpdateProfileRequest extends FormRequest
                 'image',
                 'mimes:jpg,jpeg,png',
                 'max:4096',
+                'dimensions:max_width=4000,max_height=4000',
             ],
 
             /*

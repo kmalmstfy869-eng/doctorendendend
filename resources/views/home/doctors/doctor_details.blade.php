@@ -116,16 +116,20 @@
                                 </button>
 
 
-                                @auth
+                                @php
+                                    $isFav = collect($favoriteIds ?? [])->contains($doctor->id);
+                                @endphp
 
-                                    <button type="button" class="med-favorite-button" id="medFavoriteButton"
-                                        aria-label="إضافة إلى المفضلة">
+                                <form method="POST" action="{{ route('favorites.toggle', $doctor->id) }}">
+                                    @csrf
 
-                                        <i class="fa-regular fa-heart"></i>
+                                    <button type="submit" class="med-favorite-button {{ $isFav ? 'is-active' : '' }}"
+                                        aria-label="المفضلة">
+
+                                        <i class="{{ $isFav ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
 
                                     </button>
-
-                                @endauth
+                                </form>
 
                             </div>
 
@@ -404,7 +408,9 @@
 
                             <div class="med-gallery">
                                 @foreach ($doctor?->clinic_images as $image)
-                                    <div class="med-gallery-image clinic-image-frame" data-gallery="clinic-{{ $doctor->id }}" data-image="{{ asset('storage/' . $image) }}">
+                                    <div class="med-gallery-image clinic-image-frame {{ $loop->first ? 'med-gallery-large' : '' }}"
+                                        data-gallery="clinic-{{ $doctor->id }}"
+                                        data-image="{{ asset('storage/' . $image) }}">
 
                                         <img src="{{ asset('storage/' . $image) }}" alt="صورة العيادة" loading="lazy">
 
@@ -786,82 +792,59 @@
 
 
                             {{-- Reviews List --}}
-                            @forelse ($ratings as $rating)
-                                <article class="med-review-item">
+                            <div class="med-reviews-list" id="reviews">
 
-                                    <div class="med-review-head">
+                                <div class="med-reviews-list-head">
+                                    <h3>آراء المرضى</h3>
+                                    <span class="med-reviews-count">{{ $ratings->total() }}</span>
+                                </div>
 
-                                        <div class="med-review-user">
+                                @forelse ($ratings as $rating)
+                                    <article class="med-review-item">
 
-                                            <div class="med-user-avatar">
+                                        <header class="med-review-head">
 
-                                                {{ mb_substr($rating?->user?->name ?? 'م', 0, 1) }}
+                                            <div class="med-review-user">
+
+                                                <div class="med-user-avatar">
+                                                    {{ mb_substr($rating?->user?->name ?? 'م', 0, 1) }}
+                                                </div>
+
+                                                <div class="med-review-user-info">
+                                                    <h4>{{ $rating?->user?->name ?? 'مستخدم' }}</h4>
+                                                    <time>{{ $rating?->created_at?->diffForHumans() }}</time>
+                                                </div>
 
                                             </div>
 
-                                            <div>
-
-                                                <h4>
-                                                    {{ $rating?->user?->name ?? 'مستخدم' }}
-                                                </h4>
-
-                                                <span>
-                                                    {{ $rating?->created_at?->diffForHumans() }}
-                                                </span>
-
+                                            <div class="med-review-stars">
+                                                @for ($i = 1; $i <= 5; $i++)
+                                                    <i class="{{ $i <= $rating?->rating ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                                @endfor
                                             </div>
 
-                                        </div>
+                                        </header>
 
+                                        @if (!empty($rating?->comment))
+                                            <p class="med-review-comment">{{ $rating?->comment }}</p>
+                                        @endif
 
-                                        <div class="med-review-stars">
-
-                                            @for ($i = 1; $i <= 5; $i++)
-                                                @if ($i <= $rating?->rating)
-                                                    <i class="fa-solid fa-star"></i>
-                                                @else
-                                                    <i class="fa-regular fa-star"></i>
-                                                @endif
-                                            @endfor
-
-                                        </div>
-
+                                    </article>
+                                @empty
+                                    <div class="med-no-reviews">
+                                        <i class="fa-regular fa-star"></i>
+                                        <h3>لا توجد تقييمات حتى الآن</h3>
+                                        <p>كن أول شخص يقيّم هذا الطبيب.</p>
                                     </div>
+                                @endforelse
 
+                                @if ($ratings?->hasPages())
+                                    <div class="med-reviews-pagination">
+                                        {{ $ratings->withQueryString()->fragment('reviews')->links('vendor.pagination.custom') }}
+                                    </div>
+                                @endif
 
-                                    @if (!empty($rating?->comment))
-                                        <p>
-                                            {{ $rating?->comment }}
-                                        </p>
-                                    @endif
-
-                                </article>
-
-                            @empty
-
-                                <div class="med-no-reviews">
-
-                                    <i class="fa-regular fa-star"></i>
-
-                                    <h3>
-                                        لا توجد تقييمات حتى الآن
-                                    </h3>
-
-                                    <p>
-                                        كن أول شخص يقيّم هذا الطبيب.
-                                    </p>
-
-                                </div>
-                            @endforelse
-
-
-                            @if ($ratings?->hasPages())
-                                <div class="med-reviews-pagination">
-
-                                    {{ $ratings->withQueryString()->fragment('reviews')->links('vendor.pagination.custom') }}
-
-                                </div>
-                            @endif
+                            </div>
 
                         </section>
                     @endif

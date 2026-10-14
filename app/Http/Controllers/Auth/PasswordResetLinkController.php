@@ -45,9 +45,7 @@ class PasswordResetLinkController extends Controller
                 ->with('error', 'تعذر إرسال الرسالة الآن، حاول بعد قليل.');
         }
 
-        return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        // Same answer whether or not the email exists (prevents user enumeration)
+        return back()->with('status', __(Password::RESET_LINK_SENT));
     }
 }

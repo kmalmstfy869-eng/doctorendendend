@@ -119,6 +119,7 @@ class RejectedDoctorsController extends Controller
                     );
 
             } catch (\Throwable $e) {
+            report($e);
 
                 return redirect()
                     ->back()

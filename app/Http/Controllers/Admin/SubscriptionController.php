@@ -34,7 +34,7 @@ class SubscriptionController extends Controller
 
     public function index(Request $request)
     {
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $state  = in_array($request->input('state'), ['active', 'soon', 'expired'], true)
             ? $request->input('state') : 'all';
 
@@ -85,7 +85,7 @@ class SubscriptionController extends Controller
     /** بحث لايف: الأطباء اللي مالهمش اشتراك مدفوع ساري */
     public function searchDoctors(Request $request)
     {
-        $q    = trim((string) $request->input('q', ''));
+        $q    = trim((is_string($request->input('q')) ? $request->input('q') : ''));
         $like = '%' . addcslashes($q, '%_\\') . '%';
 
         $doctors = Doctor::query()
@@ -125,6 +125,14 @@ class SubscriptionController extends Controller
 
             if ($existing && $existing->plan?->slug !== 'free' && $existing->is_running) {
                 $this->fail('subAdd', 'doctor_id', 'الطبيب ده عنده اشتراك ساري بالفعل، استخدم الترقية أو التجديد.');
+            }
+
+            $dupStore = $existing
+                && (int) $existing->plan_id === (int) $data['plan_id']
+                && $existing->start_date->toDateString() === Carbon::parse($data['start_date'])->toDateString()
+                && number_format((float) $existing->price, 2, '.', '') === number_format((float) $data['amount'], 2, '.', '');
+            if ($dupStore) {
+                $this->fail('subAdd', 'doctor_id', 'الاشتراك ده اتسجل قبل كده بنفس البيانات.');
             }
 
             $plan = Plan::findOrFail($data['plan_id']);
@@ -333,13 +341,17 @@ class SubscriptionController extends Controller
         $data = $request->validateWithBag('subRenew', [
             'plan_id'    => ['required', $this->paidPlanRule()],
             'start_date' => ['nullable', 'date', 'before_or_equal:today'],
-            'amount'     => ['required', 'numeric', 'min:0'],
+            'amount'     => ['required', 'numeric', 'min:0', 'max:1000000'],
+            'sub_token'  => ['required', 'string', 'max:128'],
             'note'       => ['nullable', 'string', 'max:500'],
         ], $this->messages(), $this->attributes());
 
         DB::transaction(function () use ($subscription, $data) {
             $sub    = Subscription::with(['doctor.user', 'plan'])->lockForUpdate()->findOrFail($subscription->id);
             $amount = (float) $data['amount'];
+            if (! hash_equals($this->token($sub), (string) $data['sub_token'])) {
+                $this->fail('subRenew', 'plan_id', 'بيانات الاشتراك اتغيرت أو العملية اتنفذت قبل كده، حدّث الصفحة وجرّب تاني.');
+            }
 
             if ($sub->is_running) {
                 $plan = $sub->plan;

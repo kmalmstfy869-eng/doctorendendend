@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* إطار موحد لصور العيادة يضمن عدم قصها (object-fit: contain) */
-.clinic-image-frame, .med-gallery-image {
+.clinic-image-frame:not(.med-gallery-image) {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -18,15 +18,14 @@
     cursor: pointer;
 }
 
-.clinic-image-frame img, .med-gallery-image img {
+.clinic-image-frame:not(.med-gallery-image) img {
     width: 100%;
     height: 100%;
     object-fit: contain !important;
     background-color: #0b112008;
     transition: transform 0.25s ease;
 }
-
-.clinic-image-frame:hover img, .med-gallery-image:hover img {
+.clinic-image-frame:not(.med-gallery-image):hover img {
     transform: scale(1.03);
 }
 

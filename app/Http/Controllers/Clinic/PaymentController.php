@@ -33,7 +33,7 @@ class PaymentController extends Controller
         $fromStr = $from->toDateString();
         $toStr = $to->toDateString();
 
-        $q = trim((string) $request->query('q', ''));
+        $q = is_string($request->query('q')) ? trim($request->query('q')) : '';
 
         $type = $request->query('type');
         $type = in_array($type, ['income', 'expense', 'due'], true) ? $type : null;
@@ -43,8 +43,8 @@ class PaymentController extends Controller
             ->fromSub($this->ledger($doctor->id, $fromStr, $toStr), 'ledger')
             ->when($q !== '', function ($query) use ($q) {
                 $query->where(function ($w) use ($q) {
-                    $w->where('patient_name', 'like', "%{$q}%")
-                        ->orWhere('title', 'like', "%{$q}%");
+                    $w->where('patient_name', 'like', '%' . addcslashes($q, '%_\\') . '%')
+                        ->orWhere('title', 'like', '%' . addcslashes($q, '%_\\') . '%');
                 });
             })
             ->when(
@@ -173,10 +173,10 @@ class PaymentController extends Controller
         return $bookings->unionAll($payments);
     }
 
-    private function safeDate(?string $value, Carbon $fallback): Carbon
+    private function safeDate(mixed $value, Carbon $fallback): Carbon
     {
         try {
-            return $value
+            return (is_string($value) && $value !== '')
                 ? Carbon::parse($value)->startOfDay()
                 : $fallback->copy()->startOfDay();
         } catch (\Throwable) {

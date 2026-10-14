@@ -1,7 +1,10 @@
-
 @extends('home.layout.app')
 
 @section('title', 'تفاصيل الوظيفة | دليل الأطباء')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
+@endpush
 
 @section('content')
 
@@ -83,13 +86,9 @@
 
                             </div>
 
-                        </div>
 
-
-                        <div class="job-details-hero-actions">
-
-                            <button type="button" class="med-share-button" id="medShareButton" aria-label="مشاركة الصفحة"
-                                title="مشاركة الصفحة">
+                            <button type="button" class="med-share-button" id="medShareButton"
+                                aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
 
                                 <i class="fa-solid fa-share-nodes"></i>
 
@@ -276,10 +275,8 @@
                             </h2>
 
 
-                            <p class="section-text">
-
-                                {{ $job->description }}
-
+                            <p class="med-about-text">
+                                {!! nl2br(e($job->description)) !!}
                             </p>
 
                         </section>
@@ -392,7 +389,7 @@
                         </p>
 
 
-                        <a href="https://wa.me/{{ $job->whatsapp }}" target="_blank" class="apply-btn">
+                        <a href="https://wa.me/{{ $job->whatsapp }}" target="_blank" rel="noopener noreferrer" class="apply-btn">
 
                             <i class="fa-brands fa-whatsapp"></i>
 
@@ -487,4 +484,3 @@
     </main>
 
 @endsection
-

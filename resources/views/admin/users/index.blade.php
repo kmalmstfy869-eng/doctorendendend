@@ -5,8 +5,13 @@
 @section('page-title', 'المستخدمون')
 
 @section('page-description', 'عرض وإدارة المستخدمين ومعرفة الوظائف التي قاموا بنشرها')
-
+@push('extra_style')
+    <link rel="stylesheet" href="{{ asset('css/admin/jobs.css') }}">
+@endpush
 @section('content')
+
+
+
 
     <div class="users-page">
 
@@ -14,20 +19,23 @@
              HEADER
         ====================================================== --}}
 
+        <div class="pg-head">
 
-        <div class="users-header">
+            <div class="pg-title">
 
-            <div class="users-title">
-
-                <div class="title-icon">
+                <div class="pg-title-icon">
                     <i class="fa-solid fa-users"></i>
                 </div>
 
-                <div>
+                <div class="pg-title-text">
 
-                    <h2>
+                    <small>
+                        إدارة المستخدمين
+                    </small>
+
+                    <h1>
                         المستخدمون
-                    </h2>
+                    </h1>
 
                     <p>
                         جميع المستخدمين المسجلين على المنصة
@@ -37,32 +45,71 @@
 
             </div>
 
+        </div>
 
-            <div class="users-count-card">
 
-                <div class="users-count-icon">
+        {{-- =====================================================
+             STAT CARDS
+        ====================================================== --}}
 
+        <div class="pg-stats">
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon primary">
                     <i class="fa-solid fa-users"></i>
-
                 </div>
 
-                <div class="users-count-data">
+                <div class="pg-stat-info">
+                    <span>إجمالي المستخدمين</span>
+                    <strong>{{ $totalUsersCount }}</strong>
+                </div>
 
-                    <span>
-                        إجمالي المستخدمين
-                    </span>
+            </div>
 
-                    <strong>
-                        {{ $users->total() }}
-                    </strong>
 
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon success">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>بريد موثّق</span>
+                    <strong>{{ $verifiedUsersCount }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon warning">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>بريد غير موثّق</span>
+                    <strong>{{ $unverifiedUsersCount }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="pg-stat">
+
+                <div class="pg-stat-icon primary">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+
+                <div class="pg-stat-info">
+                    <span>ناشرو الوظائف</span>
+                    <strong>{{ $publishersCount }}</strong>
                 </div>
 
             </div>
 
         </div>
-
-
 
 
         {{-- =====================================================
@@ -127,7 +174,7 @@
                                 {{-- ID --}}
 
                                 <td>
-                                  🧡  {{ $users->firstItem() + $loop->index }}
+                                   🧡 {{ $users->firstItem() + $loop->index }}
                                 </td>
 
 

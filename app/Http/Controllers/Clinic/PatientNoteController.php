@@ -49,6 +49,7 @@ class PatientNoteController extends Controller
             return back()->with('success', 'تم إضافة الملاحظة بنجاح.');
 
         } catch (\Throwable $e) {
+            report($e);
 
             return back()->with('error', 'حدث خطأ أثناء إضافة الملاحظة.');
         }
@@ -75,6 +76,7 @@ class PatientNoteController extends Controller
             return back()->with('success', 'تم حذف الملاحظة بنجاح.');
 
         } catch (\Throwable $e) {
+            report($e);
 
             return back()->with('error', 'حدث خطأ أثناء حذف الملاحظة.');
         }

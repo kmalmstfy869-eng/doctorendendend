@@ -17,7 +17,7 @@ class PatientRestoreController extends Controller
 {
     public function index(Request $request, PatientFileService $service)
     {
-        $search = trim((string) $request->input('search', ''));
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $scope = in_array($request->input('scope'), ['deleted', 'no_record'], true) ? $request->input('scope') : null;
         $like = $search !== '' ? '%' . addcslashes($search, '%_\\') . '%' : null;
 

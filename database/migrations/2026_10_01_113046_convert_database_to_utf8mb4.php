@@ -7,6 +7,9 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (! in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+            return;
+        }
         $db = DB::getDatabaseName();
 
         $skip = ['push_subscriptions', 'migrations'];

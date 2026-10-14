@@ -52,6 +52,6 @@ class NewPasswordController extends Controller
         return $status == Password::PASSWORD_RESET
                     ? redirect()->route('login')->with('success', 'تم تغيير كلمة المرور بنجاح، يمكنك تسجيل الدخول الآن.')
                     : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+                        ->withErrors(['email' => __(Password::INVALID_TOKEN)]);
     }
 }

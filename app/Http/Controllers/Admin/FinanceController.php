@@ -19,8 +19,8 @@ class FinanceController extends Controller
         $from = $this->dateOrNull($request->input('from')) ?? now()->startOfMonth()->toDateString();
         $to = $this->dateOrNull($request->input('to')) ?? now()->endOfMonth()->toDateString();
         $type = in_array($request->input('type'), ['income', 'expense'], true) ? $request->input('type') : null;
-        $category = array_key_exists((string) $request->input('category'), FinanceEntry::allCategories()) ? $request->input('category') : null;
-        $search = trim((string) $request->input('search', ''));
+        $category = (is_string($request->input('category')) && array_key_exists($request->input('category'), FinanceEntry::allCategories())) ? $request->input('category') : null;
+        $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
 
         $base = FinanceEntry::query()
             ->whereBetween('entry_date', [$from, $to])

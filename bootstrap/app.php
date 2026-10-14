@@ -28,6 +28,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
     ->withMiddleware(function (Middleware $middleware): void {
 
+        $middleware->trustHosts(
+            at: fn () => config('security.trusted_hosts') ?: ['(?!)'],
+            subdomains: false,
+        );
+
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->authenticateSessions();
         $middleware->alias([
 
             'is_admin' => admin::class,

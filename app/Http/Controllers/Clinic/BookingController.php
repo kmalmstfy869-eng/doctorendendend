@@ -109,14 +109,14 @@ class BookingController extends Controller
         $doctor = $user->clinicDoctor();
 
         $search = trim(
-            (string) $request->get('search', '')
+            (is_string($request->get('search')) ? $request->get('search') : '')
         );
 
         $patients = $doctor->patients()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                        ->orWhere('phone', 'like', "%{$search}%");
+                    $q->where('name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                        ->orWhere('phone', 'like', '%' . addcslashes($search, '%_\\') . '%');
                 });
             })
             ->orderBy('name')
@@ -675,11 +675,11 @@ class BookingController extends Controller
         $query = $doctor->bookings()->with('patient:id,phone');
 
         if ($request->filled('search')) {
-            $search = trim($request->search);
+            $search = is_string($request->search) ? trim($request->search) : '';
 
             $query->where(function ($q) use ($search) {
-                $q->where('patient_name', 'like', "%{$search}%")
-                    ->orWhere('patient_phone', 'like', "%{$search}%");
+                $q->where('patient_name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                    ->orWhere('patient_phone', 'like', '%' . addcslashes($search, '%_\\') . '%');
             });
         }
 

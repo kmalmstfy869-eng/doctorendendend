@@ -26,9 +26,9 @@ class DoctorReviewsController extends Controller
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
                     $query->whereHas('user', function ($query) use ($search) {
-                        $query->where('name', 'like', "%{$search}%");
+                        $query->where('name', 'like', '%' . addcslashes((string) $search, '%_\\') . '%');
                     })
-                    ->orWhere('comment', 'like', "%{$search}%");
+                    ->orWhere('comment', 'like', '%' . addcslashes((string) $search, '%_\\') . '%');
                 });
             })
             ->where('status', 'approved')

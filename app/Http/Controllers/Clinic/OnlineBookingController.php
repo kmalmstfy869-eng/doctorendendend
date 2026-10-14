@@ -37,7 +37,7 @@ class OnlineBookingController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        if (!$doctor->hasFeature('booking')) {
+        if ($doctor->status !== 'approved' || !$doctor->hasFeature('booking')) {
             return redirect()
                 ->back()
                 ->with(
@@ -79,7 +79,7 @@ class OnlineBookingController extends Controller
 
                 'appointment_date' => [
                     'required',
-                    'date',
+                    'date_format:Y-m-d',
                 ],
 
                 'start_time' => [
@@ -214,7 +214,7 @@ class OnlineBookingController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        if (!$slot) {
+        if (!$slot || !empty($slot['is_blocked'])) {
             return redirect()
                 ->back()
                 ->with(

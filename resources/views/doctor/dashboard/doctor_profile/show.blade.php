@@ -4,18 +4,59 @@
 
 @push('extra_style')
     <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home/extra_doctor_details.css') }}">
+
+
 @endpush
 
 @section('content')
+
+    @php
+        $doctorImageExists =
+            $doctor->hasFeature('subscription') &&
+            !empty($doctor?->doctor_image) &&
+            \Illuminate\Support\Facades\Storage::disk('public')->exists($doctor->doctor_image);
+
+        $existingClinicImages = collect($doctor?->clinic_images ?? [])
+            ->filter(fn($img) => \Illuminate\Support\Facades\Storage::disk('public')->exists($img))
+            ->values();
+
+        $mapEmbed = filled($doctor?->google_maps_url) ? \App\Support\SafeUrl::googleMapsEmbed($doctor->google_maps_url, (string) $doctor->address) : null;
+
+        $averageRating = $doctor?->rating?->avg('rating') ?? 0;
+
+        $ratingsTotal = method_exists($ratings, 'total') ? $ratings->total() : $ratings->count();
+
+        $sampleDay = now()->locale('ar')->translatedFormat('l d F');
+    @endphp
 
     <main class="med-profile-page">
 
         <div class="med-container">
 
-            {{-- =========================================================
-                DOCTOR HERO
-            ========================================================== --}}
+            {{-- Breadcrumb --}}
+            <div class="breadcrumb">
 
+                <span>
+                    الرئيسية
+                </span>
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+                <span>
+                    الاطباء
+                </span>
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+                <span>
+                    تفاصيل الطبيب
+                </span>
+
+            </div>
+
+
+            {{-- Doctor Hero --}}
             <section class="med-doctor-hero">
 
                 <div class="med-doctor-main">
@@ -23,22 +64,24 @@
                     {{-- Doctor Image --}}
                     <div class="med-doctor-image-wrap">
 
-                        @if (
-                            $doctor->hasFeature('subscription') &&
-                                !empty($doctor?->doctor_image) &&
-                                \Illuminate\Support\Facades\Storage::disk('public')->exists($doctor->doctor_image))
+                        @if ($doctorImageExists)
                             <img src="{{ asset('storage/' . $doctor->doctor_image) }}" alt="د.{{ $doctor_name }}"
                                 class="med-doctor-image">
 
                             <span class="med-verified-badge">
+
                                 <i class="fa-solid fa-circle-check"></i>
+
                                 طبيب موثوق
+
                             </span>
                         @else
                             <div class="med-doctor-image-placeholder">
 
                                 <div class="med-placeholder-icon">
+
                                     <i class="fa-solid fa-user-doctor"></i>
+
                                 </div>
 
                                 <strong>
@@ -69,7 +112,9 @@
                                 <h1 class="med-doctor-name">
 
                                     <span class="med-doctor-name-icon">
+
                                         <i class="fa-solid fa-user-doctor"></i>
+
                                     </span>
 
                                     <span>
@@ -85,12 +130,20 @@
                             </div>
 
 
-                            {{-- Buttons --}}
                             <div class="med-doctor-buttons">
 
                                 <button type="button" class="med-share-button med-view-only-action"
                                     aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
+
                                     <i class="fa-solid fa-share-nodes"></i>
+
+                                </button>
+
+                                <button type="button" class="med-favorite-button med-view-only-action"
+                                    aria-label="المفضلة" title="المفضلة">
+
+                                    <i class="fa-regular fa-heart"></i>
+
                                 </button>
 
                             </div>
@@ -106,7 +159,7 @@
 
                                     <i class="fa-solid fa-star"></i>
 
-                                    {{ number_format($doctor?->rating?->avg('rating') ?? 0, 1) }}
+                                    {{ number_format($averageRating, 1) }}
 
                                     <small>
                                         ({{ $doctor?->rating?->count() }} تقييم)
@@ -141,27 +194,32 @@
                         {{-- Actions --}}
                         <div class="med-doctor-actions">
 
-                            {{-- Phone --}}
-                            <a href="tel:{{ $doctor?->phone }}" class="med-primary-action  med-view-only-action">
+                            <a href="javascript:void(0)" class="med-primary-action med-view-only-action">
+
                                 <i class="fa-solid fa-phone"></i>
+
                                 اتصل بالعيادة
+
                             </a>
 
 
-                            {{-- WhatsApp --}}
-                            <a href="https://wa.me/{{ $doctor?->whahtsapp }}" target="_blank" rel="noopener"
-                                class="med-whatsapp-action  med-view-only-action">
+                            <a href="javascript:void(0)" class="med-whatsapp-action med-view-only-action">
+
                                 <i class="fa-brands fa-whatsapp"></i>
+
                                 تواصل عبر واتساب
+
                             </a>
 
 
-                            {{-- Booking --}}
                             @if ($doctor->hasFeature('booking'))
-                                <button type="button" class="med-book-now-action med-view-only-action">
+                                <a href="javascript:void(0)" class="med-book-now-action med-view-only-action">
+
                                     <i class="fa-regular fa-calendar-check"></i>
+
                                     احجز الآن
-                                </button>
+
+                                </a>
                             @endif
 
                         </div>
@@ -173,29 +231,21 @@
             </section>
 
 
-            {{-- =========================================================
-                PROFILE LAYOUT
-            ========================================================== --}}
 
             <div class="med-profile-layout">
-
-                {{-- =====================================================
-                    MAIN CONTENT
-                ====================================================== --}}
 
                 <div class="med-profile-content">
 
 
-                    {{-- =================================================
-                        About Doctor
-                    ================================================== --}}
-
+                    {{-- About Doctor --}}
                     <section class="med-content-card">
 
                         <div class="med-card-title">
 
                             <div class="med-card-title-icon">
+
                                 <i class="fa-solid fa-user-doctor"></i>
+
                             </div>
 
                             <div>
@@ -220,17 +270,17 @@
                     </section>
 
 
-                    {{-- =================================================
-                        Working Hours
-                    ================================================== --}}
 
+                    {{-- Working Hours --}}
                     @if (!empty($doctor?->working_hours))
                         <section class="med-content-card med-working-hours-card">
 
                             <div class="med-card-title">
 
                                 <div class="med-card-title-icon">
+
                                     <i class="fa-regular fa-clock"></i>
+
                                 </div>
 
                                 <div>
@@ -255,7 +305,9 @@
                             <div class="med-working-hours-box">
 
                                 <div class="med-working-hours-icon">
+
                                     <i class="fa-regular fa-calendar-days"></i>
+
                                 </div>
 
                                 <div class="med-working-hours-content">
@@ -276,18 +328,17 @@
                     @endif
 
 
-                    {{-- =================================================
-                        Services
-                    ================================================== --}}
 
+                    {{-- Services --}}
                     @if ($doctor->hasFeature('subscription') && !empty($doctor?->services))
-
                         <section class="med-content-card">
 
                             <div class="med-card-title">
 
                                 <div class="med-card-title-icon">
+
                                     <i class="fa-solid fa-stethoscope"></i>
+
                                 </div>
 
                                 <div>
@@ -315,7 +366,9 @@
                                     <div class="med-service-card">
 
                                         <div class="med-service-icon">
+
                                             <i class="fa-solid fa-heart-pulse"></i>
+
                                         </div>
 
                                         <div>
@@ -332,22 +385,20 @@
                             </div>
 
                         </section>
-
                     @endif
 
 
-                    {{-- =================================================
-                        Clinic Images
-                    ================================================== --}}
 
-                    @if ($doctor?->hasFeature('subscription') && !empty($doctor?->clinic_images))
-
+                    {{-- Clinic Images --}}
+                    @if ($doctor->hasFeature('subscription') && $existingClinicImages->isNotEmpty())
                         <section class="med-content-card">
 
                             <div class="med-card-title">
 
                                 <div class="med-card-title-icon">
+
                                     <i class="fa-solid fa-images"></i>
+
                                 </div>
 
                                 <div>
@@ -370,9 +421,9 @@
 
 
                             <div class="med-gallery">
-
-                                @foreach ($doctor?->clinic_images as $image)
-                                    <div class="med-gallery-image clinic-image-frame" data-gallery="clinic-{{ $doctor->id }}" data-image="{{ asset('storage/' . $image) }}">
+                                @foreach ($existingClinicImages as $image)
+                                    <div class="med-gallery-image med-view-only-action {{ $loop->first ? 'med-gallery-large' : '' }}"
+                                        data-image="{{ asset('storage/' . $image) }}">
 
                                         <img src="{{ asset('storage/' . $image) }}" alt="صورة العيادة" loading="lazy">
 
@@ -386,22 +437,20 @@
                             </div>
 
                         </section>
-
                     @endif
 
 
-                    {{-- =================================================
-                        Booking
-                    ================================================== --}}
 
+                    {{-- Booking --}}
                     @if ($doctor->hasFeature('booking'))
-
                         <section class="med-content-card med-booking-card" id="med-booking">
 
                             <div class="med-card-title">
 
                                 <div class="med-card-title-icon">
+
                                     <i class="fa-regular fa-calendar-check"></i>
+
                                 </div>
 
                                 <div>
@@ -437,7 +486,6 @@
 
                                 </div>
 
-
                                 <div class="med-booking-available">
 
                                     <i class="fa-solid fa-circle"></i>
@@ -449,9 +497,8 @@
                             </div>
 
 
-                            <div class="med-days-list">
 
-                                {{-- Day 1 --}}
+                            <div class="med-days-list">
 
                                 <div class="med-day-accordion active" data-day-index="0">
 
@@ -464,7 +511,7 @@
                                             </span>
 
                                             <strong>
-                                                السبت 22 أغسطس
+                                                {{ $sampleDay }}
                                             </strong>
 
                                         </div>
@@ -473,7 +520,7 @@
                                         <div class="med-day-header-meta">
 
                                             <span>
-                                                20 موعد متاح
+                                                20 موعد
                                             </span>
 
                                             <i class="fa-solid fa-chevron-down"></i>
@@ -485,10 +532,30 @@
 
                                     <div class="med-day-times">
 
-                                        @foreach (['04:00 م', '04:30 م', '05:00 م', '05:30 م', '06:00 م', '06:30 م', '07:00 م', '07:30 م', '08:00 م', '08:30 م', '09:00 م', '09:30 م', '10:00 م', '10:30 م', '11:00 م', '11:30 م', '12:00 ص', '12:30 ص', '01:00 ص', '01:30 ص'] as $time)
-                                            <button type="button" class="med-view-only-action"
-                                                data-time="{{ $time }}">
-                                                {{ $time }}
+                                        @foreach (['04:00 م', '04:30 م', '05:00 م', '05:30 م', '06:00 م', '06:30 م', '07:00 م', '07:30 م', '08:00 م', '08:30 م', '09:00 م', '09:30 م', '10:00 م', '10:30 م', '11:00 م', '11:30 م', '12:00 ص', '12:30 ص', '01:00 ص', '01:30 ص'] as $index => $time)
+                                            @php
+                                                $isExpired = $index < 2;
+                                                $isBooked = !$isExpired && $index === 3;
+                                            @endphp
+
+                                            <button type="button"
+                                                class="med-slot-button med-view-only-action {{ $isBooked ? 'booked' : '' }} {{ $isExpired ? 'expired' : '' }}"
+                                                aria-disabled="{{ $isBooked || $isExpired ? 'true' : 'false' }}">
+
+                                                <span class="med-slot-time">
+                                                    {{ $time }}
+                                                </span>
+
+                                                @if ($isBooked)
+                                                    <span class="med-slot-booked-label">
+                                                        محجوز
+                                                    </span>
+                                                @elseif ($isExpired)
+                                                    <span class="med-slot-expired-label">
+                                                        انتهى
+                                                    </span>
+                                                @endif
+
                                             </button>
                                         @endforeach
 
@@ -499,12 +566,16 @@
                             </div>
 
 
+
+                            {{-- Selected Appointment --}}
                             <div class="med-selected-appointment">
 
                                 <div class="med-selected-info">
 
                                     <div class="med-selected-icon">
+
                                         <i class="fa-regular fa-calendar-check"></i>
+
                                     </div>
 
                                     <div>
@@ -524,29 +595,30 @@
 
                                 <button type="button" class="med-confirm-button med-view-only-action"
                                     id="medConfirmBooking">
+
                                     تأكيد الحجز
+
                                     <i class="fa-solid fa-arrow-left"></i>
+
                                 </button>
 
                             </div>
 
                         </section>
-
                     @endif
 
 
-                    {{-- =================================================
-                        Reviews
-                    ================================================== --}}
 
+                    {{-- Reviews --}}
                     @if ($doctor->hasFeature('subscription') && !empty($doctor?->rating))
-
-                        <section class="med-content-card" id="reviews">
+                        <section class="med-content-card">
 
                             <div class="med-card-title">
 
                                 <div class="med-card-title-icon">
+
                                     <i class="fa-solid fa-star"></i>
+
                                 </div>
 
                                 <div>
@@ -566,11 +638,6 @@
                                 </div>
 
                             </div>
-
-
-                            @php
-                                $averageRating = $doctor?->rating->avg('rating') ?? 0;
-                            @endphp
 
 
                             <div class="med-review-summary">
@@ -603,30 +670,27 @@
                                 <div class="med-review-summary-text">
 
                                     @php
-
                                         $ratingText = match (true) {
                                             $averageRating >= 4 => 'تقييم ممتاز',
-
                                             $averageRating >= 3 => 'تقييم جيد جدًا',
-
                                             $averageRating >= 2 => 'تقييم جيد',
-
                                             $averageRating > 0 => 'تقييم ضعيف',
-
                                             default => 'لا يوجد تقييم',
                                         };
-
                                     @endphp
-
 
                                     <h3>
                                         {{ $ratingText }}
                                     </h3>
 
                                     <p>
+
                                         بناءً على
+
                                         {{ $doctor?->rating?->count() }}
+
                                         تقييم من المرضى.
+
                                     </p>
 
                                 </div>
@@ -634,9 +698,9 @@
                             </div>
 
 
-                            {{-- Review Form - View Only --}}
 
-                            <div class="med-review-form">
+                            {{-- Add Review (View Only) --}}
+                            <div id="medReviewForm">
 
                                 <div class="med-review-field">
 
@@ -650,7 +714,9 @@
                                         @for ($i = 1; $i <= 5; $i++)
                                             <button type="button" class="med-view-only-action"
                                                 data-rating="{{ $i }}" aria-label="{{ $i }} نجوم">
+
                                                 <i class="fa-solid fa-star"></i>
+
                                             </button>
                                         @endfor
 
@@ -670,98 +736,88 @@
                                         اكتب تجربتك
                                     </label>
 
+
                                     <textarea class="med-review-textarea med-view-only-action" placeholder="اكتب رأيك وتجربتك مع الطبيب..." readonly></textarea>
 
                                 </div>
 
 
                                 <button type="button" class="med-submit-review med-view-only-action">
+
                                     <i class="fa-solid fa-paper-plane"></i>
+
                                     إرسال التقييم
+
                                 </button>
 
                             </div>
 
 
+
                             {{-- Reviews List --}}
+                            <div class="med-reviews-list" id="reviews">
 
-                            @forelse ($ratings as $rating)
-                                <article class="med-review-item">
-
-                                    <div class="med-review-head">
-
-                                        <div class="med-review-user">
-
-                                            <div class="med-user-avatar">
-                                                {{ mb_substr($rating?->user?->name ?? 'م', 0, 1) }}
-                                            </div>
-
-                                            <div>
-
-                                                <h4>
-                                                    {{ $rating?->user?->name ?? 'مستخدم' }}
-                                                </h4>
-
-                                                <span>
-                                                    {{ $rating?->created_at?->diffForHumans() }}
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="med-review-stars">
-
-                                            @for ($i = 1; $i <= 5; $i++)
-                                                @if ($i <= $rating?->rating)
-                                                    <i class="fa-solid fa-star"></i>
-                                                @else
-                                                    <i class="fa-regular fa-star"></i>
-                                                @endif
-                                            @endfor
-
-                                        </div>
-
-                                    </div>
-
-
-                                    @if (!empty($rating?->comment))
-                                        <p>
-                                            {{ $rating?->comment }}
-                                        </p>
-                                    @endif
-
-                                </article>
-
-                            @empty
-
-                                <div class="med-no-reviews">
-
-                                    <i class="fa-regular fa-star"></i>
-
-                                    <h3>
-                                        لا توجد تقييمات حتى الآن
-                                    </h3>
-
-                                    <p>
-                                        كن أول شخص يقيّم هذا الطبيب.
-                                    </p>
-
+                                <div class="med-reviews-list-head">
+                                    <h3>آراء المرضى</h3>
+                                    <span class="med-reviews-count">{{ $ratingsTotal }}</span>
                                 </div>
-                            @endforelse
+
+                                @forelse ($ratings as $rating)
+                                    <article class="med-review-item">
+
+                                        <header class="med-review-head">
+
+                                            <div class="med-review-user">
+
+                                                <div class="med-user-avatar">
+                                                    {{ mb_substr($rating?->user?->name ?? 'م', 0, 1) }}
+                                                </div>
+
+                                                <div class="med-review-user-info">
+                                                    <h4>{{ $rating?->user?->name ?? 'مستخدم' }}</h4>
+                                                    <time>{{ $rating?->created_at?->diffForHumans() }}</time>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="med-review-stars">
+                                                @for ($i = 1; $i <= 5; $i++)
+                                                    <i
+                                                        class="{{ $i <= $rating?->rating ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                                @endfor
+                                            </div>
+
+                                        </header>
+
+                                        @if (!empty($rating?->comment))
+                                            <p class="med-review-comment">{{ $rating?->comment }}</p>
+                                        @endif
+
+                                    </article>
+                                @empty
+                                    <div class="med-no-reviews">
+                                        <i class="fa-regular fa-star"></i>
+                                        <h3>لا توجد تقييمات حتى الآن</h3>
+                                        <p>كن أول شخص يقيّم هذا الطبيب.</p>
+                                    </div>
+                                @endforelse
+
+                                @if (method_exists($ratings, 'hasPages') && $ratings->hasPages())
+                                    <div class="med-reviews-pagination">
+                                        {{ $ratings->withQueryString()->fragment('reviews')->links('vendor.pagination.custom') }}
+                                    </div>
+                                @endif
+
+                            </div>
 
                         </section>
-
                     @endif
 
                 </div>
 
 
-                {{-- =====================================================
-                    SIDEBAR
-                ====================================================== --}}
 
+                {{-- Sidebar --}}
                 <aside class="med-profile-sidebar">
 
 
@@ -771,7 +827,9 @@
                         <div class="med-sidebar-heading">
 
                             <div class="med-sidebar-icon">
+
                                 <i class="fa-solid fa-headset"></i>
+
                             </div>
 
                             <div>
@@ -789,10 +847,12 @@
                         </div>
 
 
-                        <a href="tel:{{ $doctor?->phone }}" class="med-sidebar-contact phone med-view-only-action">
+                        <a href="javascript:void(0)" class="med-sidebar-contact phone med-view-only-action">
 
                             <div>
+
                                 <i class="fa-solid fa-phone"></i>
+
                             </div>
 
                             <span>
@@ -812,8 +872,7 @@
                         </a>
 
 
-                        <button type="button" class="med-copy-number med-view-only-action"
-                            data-phone="{{ $doctor?->phone }}">
+                        <button type="button" class="med-copy-number med-view-only-action">
 
                             <i class="fa-regular fa-copy"></i>
 
@@ -822,11 +881,12 @@
                         </button>
 
 
-                        <a href="https://wa.me/{{ $doctor?->whahtsapp }}" target="_blank" rel="noopener"
-                            class="med-sidebar-contact whatsapp med-view-only-action">
+                        <a href="javascript:void(0)" class="med-sidebar-contact whatsapp med-view-only-action">
 
                             <div>
+
                                 <i class="fa-brands fa-whatsapp"></i>
+
                             </div>
 
                             <span>
@@ -848,13 +908,16 @@
                     </section>
 
 
+
                     {{-- Clinic --}}
                     <section class="med-sidebar-card" id="med-clinic">
 
                         <div class="med-sidebar-heading">
 
                             <div class="med-sidebar-icon">
+
                                 <i class="fa-solid fa-hospital"></i>
+
                             </div>
 
                             <div>
@@ -899,25 +962,19 @@
                         </div>
 
 
-                        @if (!empty($doctor?->google_maps_url) && $doctor?->hasFeature('subscription'))
+                        @if (!empty($mapEmbed) && $doctor->hasFeature('subscription'))
                             <div class="med-map-box">
-
-                                <iframe src="{{ $doctor?->google_maps_url }}" loading="lazy" allowfullscreen></iframe>
-
+                                <iframe src="{{ $mapEmbed }}" loading="lazy" allowfullscreen></iframe>
                             </div>
 
-
-                            <a href="{{ $doctor?->google_maps_url }}" target="_blank" rel="noopener"
-                                class="med-map-button med-view-only-action">
-
+                            <a href="javascript:void(0)" class="med-map-button med-view-only-action">
                                 <i class="fa-solid fa-location-arrow"></i>
-
                                 فتح الموقع على الخريطة
-
                             </a>
                         @endif
 
                     </section>
+
 
 
                     {{-- Price --}}
@@ -926,7 +983,6 @@
                         <span>
                             سعر الكشف
                         </span>
-
 
                         <strong>
 
@@ -938,16 +994,18 @@
 
                         </strong>
 
-
                         <p>
                             شامل الاستشارة الطبية
                         </p>
 
 
                         @if ($doctor->hasFeature('booking'))
-                            <a href="#med-booking" class="med-book-sidebar med-view-only-action">
+                            <a href="javascript:void(0)" class="med-book-sidebar med-view-only-action">
+
                                 احجز موعدك الآن
+
                                 <i class="fa-solid fa-arrow-left"></i>
+
                             </a>
                         @endif
 
@@ -962,18 +1020,52 @@
     </main>
 
 
-    {{-- ================================================================
-        IMAGE MODAL
-    ================================================================= --}}
-
+    {{-- Clinic Image Modal --}}
     <div class="med-image-modal" id="medImageModal">
 
         <button type="button" class="med-close-modal" id="medCloseModal">
+
             <i class="fa-solid fa-xmark"></i>
+
         </button>
+
 
         <img src="" alt="صورة العيادة" id="medModalImage">
 
     </div>
+
+
+    {{-- View Only Toast --}}
+    <div class="med-view-toast" id="medViewToast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>هذه الصفحة للعرض فقط</span>
+    </div>
+
+    <script>
+        (function() {
+            var toast = document.getElementById('medViewToast');
+            var timer = null;
+
+            function showToast() {
+                toast.classList.add('show');
+                clearTimeout(timer);
+                timer = setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 2200);
+            }
+
+            document.addEventListener('click', function(e) {
+                var target = e.target.closest('.med-view-only-action');
+
+                if (!target) {
+                    return;
+                }
+
+                e.preventDefault();
+                e.stopPropagation();
+                showToast();
+            }, true);
+        })();
+    </script>
 
 @endsection

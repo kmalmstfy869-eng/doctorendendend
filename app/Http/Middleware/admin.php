@@ -18,7 +18,7 @@ class admin
     {
         $user=Auth::user();
 
-        if($user->role=="admin"){
+        if($user && $user->role=="admin"){
 
             return $next($request);}
 

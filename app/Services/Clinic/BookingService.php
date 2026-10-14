@@ -121,13 +121,7 @@ class BookingService
 
                 if ($e->getCode() === '23000') {
 
-                    return redirect()
-                        ->back()
-                        ->with(
-                            'error',
-                            'هذا الموعد تم حجزه للتو، يرجى اختيار موعد آخر.'
-                        )
-                        ->withInput();
+                    throw \Illuminate\Validation\ValidationException::withMessages(['start_time' => 'هذا الموعد تم حجزه للتو، يرجى اختيار موعد آخر.']);
                 }
 
                 throw $e;

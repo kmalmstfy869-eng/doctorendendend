@@ -1387,3 +1387,86 @@ body.dark .count-text {
         height: 110px !important;
     }
 }
+        /* ===== Hero (تعديل الملف الطبي) ===== */
+        .subscription.pe-hero .sub-label {
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #d9d7ff;
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .subscription.pe-hero .sub-heading {
+            margin-top: 14px;
+        }
+
+        .subscription.pe-hero .sub-heading h2 {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1.4;
+            color: #fff;
+            letter-spacing: -.3px;
+        }
+
+        .subscription.pe-hero .pe-hero-desc {
+            max-width: 560px;
+            margin: 10px 0 0;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.95;
+            color: #c9cee0;
+        }
+
+        .subscription.pe-hero .subscription-side {
+            gap: 0;
+        }
+
+        .subscription.pe-hero .expire-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #a9b0c9;
+        }
+
+        .subscription.pe-hero .expire-date {
+            margin-top: 6px;
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.6;
+            color: #fff;
+        }
+
+        .subscription.pe-hero .upgrade-btn {
+            height: 46px;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        /* ===== Upgrade card (مختصر) ===== */
+        .upg-card .upg-title {
+            font-size: 21px;
+            line-height: 1.6;
+        }
+
+        .upg-card .upg-desc {
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.95;
+        }
+
+        @media (max-width: 700px) {
+            .subscription.pe-hero .sub-heading h2 {
+                font-size: 23px;
+            }
+
+            .subscription.pe-hero .pe-hero-desc {
+                font-size: 12.5px;
+                line-height: 1.9;
+            }
+
+            .subscription.pe-hero .expire-date {
+                font-size: 16px;
+            }
+        }

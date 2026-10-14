@@ -405,7 +405,7 @@ class DoctorProfileController extends Controller
                 ->withInput()
                 ->with(
                     'error',
-                    $e instanceof \RuntimeException
+                    $e instanceof \RuntimeException && ! $e instanceof \PDOException
                         ? $e->getMessage()
                         : 'حدث خطأ أثناء تحديث بيانات الملف الطبي. حاول مرة أخرى.'
                 );

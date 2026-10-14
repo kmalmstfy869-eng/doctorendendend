@@ -32,8 +32,8 @@
         Font Awesome
     ====================================================== --}}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
+
     {{-- Core & Design Tokens --}}
     <link rel="stylesheet" href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/core/reset.css') }}?v={{ @filemtime(public_path('css/core/reset.css')) ?: time() }}">
@@ -515,10 +515,12 @@
                 <div>
                     <h3 class="footer-col-title">للأطباء</h3>
                     <div class="footer-links">
+@guest
                         <a href="{{ route('doctor_join') }}">
                             <i class="fa-solid fa-angle-left"></i>
                             <span>انضم كطبيب</span>
                         </a>
+@endguest
                         <a href="{{ route('jobs.create') }}">
                             <i class="fa-solid fa-angle-left"></i>
                             <span>إضافة وظيفة</span>
@@ -563,7 +565,7 @@
     <script src="{{ asset('js/components/gallery.js') }}"></script>
     <script src="{{ asset('sw.js') }}"></script>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.16.2/dist/cdn.min.js" integrity="sha384-hTDKg8MgHALzleab34+W1b6UpW6tektVmHXleL5Ztz8x2WFIJeaJp6ixjNBjbrDY" crossorigin="anonymous"></script>
 
     {{-- =====================================================
          PAGE EXTRA JS

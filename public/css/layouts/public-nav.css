@@ -135,15 +135,33 @@ body.dark .public-mobile-nav {
     box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
     .public-nav-toggle {
         display: inline-flex;
     }
 }
 
-@media (min-width: 801px) {
+@media (min-width: 1025px) {
     .public-nav-overlay,
     .public-mobile-nav {
+        display: none !important;
+    }
+}
+@media (max-width: 1024px) {
+    .main-navigation,
+    .header-user,
+    .header-login-button,
+    .header-join-button {
+        display: none !important;
+    }
+
+    .public-nav-toggle {
+        display: inline-flex !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .public-nav-toggle {
         display: none !important;
     }
 }

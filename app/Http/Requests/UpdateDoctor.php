@@ -6,6 +6,26 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateDoctor extends FormRequest
 {
+    private function existingClinicImages(): array
+    {
+        $doctor = $this->route('doctor');
+
+        return $doctor instanceof \App\Models\Doctor ? (array) ($doctor->clinic_images ?? []) : [];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($v) {
+            $existing = $this->existingClinicImages();
+            $deleted = array_intersect(array_filter((array) $this->input('delete_clinic_images', []), 'is_string'), $existing);
+            $files = $this->file('clinic_images');
+            $new = is_array($files) ? count($files) : 0;
+            if (count($existing) - count($deleted) + $new > 3) {
+                $v->errors()->add('clinic_images', __('validation.max.array', ['attribute' => 'clinic_images', 'max' => 3]));
+            }
+        });
+    }
+
     /**
      * السماح بتنفيذ الطلب
      */
@@ -151,11 +171,36 @@ class UpdateDoctor extends FormRequest
             |
             */
 
+            'clinic_images' => [
+                'nullable',
+                'array',
+                'max:3',
+            ],
+
+            'clinic_images.*' => [
+                'image',
+                'mimes:jpg,jpeg,png',
+                'max:5120',
+                'dimensions:max_width=4000,max_height=4000',
+            ],
+
+            'delete_clinic_images' => [
+                'nullable',
+                'array',
+                'max:3',
+            ],
+
+            'delete_clinic_images.*' => [
+                'string',
+                \Illuminate\Validation\Rule::in($this->existingClinicImages()),
+            ],
+
             'doctor_image' => [
                 'nullable',
                 'image',
                 'mimes:jpg,jpeg,png',
                 'max:5120',
+                'dimensions:max_width=4000,max_height=4000',
             ],
         ];
     }

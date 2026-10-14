@@ -1327,28 +1327,26 @@
 .notifications-toggle {
     position: relative;
 
+    flex: 0 0 auto;
+
     width: 62px;
     height: 34px;
 
     padding: 0;
 
     border: 0;
-
     border-radius: 999px;
 
-    background: #d8e0e9;
+    background: transparent;
 
     cursor: pointer;
-
     outline: none;
 
-    box-shadow:
-        inset 0 1px 2px rgba(15,23,42,.10);
+    direction: ltr;
 
-    transition:
-        background .3s ease,
-        box-shadow .3s ease,
-        transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    transition: transform .2s ease;
 }
 
 .notifications-toggle:hover {
@@ -1361,20 +1359,36 @@
 
 .notifications-toggle:focus-visible {
     box-shadow:
-        0 0 0 4px rgba(23,105,209,.12);
+        0 0 0 4px rgba(23,105,209,.18);
+}
+
+.notifications-toggle[data-loading="true"] {
+    opacity: .6;
+    pointer-events: none;
 }
 
 
-/* ON */
-.notifications-toggle.is-active {
-    background: linear-gradient(
-        135deg,
-        #1769d1,
-        #3d8de8
-    );
+/* المسار */
+.notifications-toggle-track {
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: #cbd5e1;
 
     box-shadow:
-        0 7px 18px rgba(23,105,209,.22);
+        inset 0 1px 3px rgba(15,23,42,.18);
+
+    transition: background .3s ease;
+}
+
+.notifications-toggle.is-active .notifications-toggle-track {
+    background: linear-gradient(
+        135deg,
+        #1983df,
+        #116bc4
+    );
 }
 
 
@@ -1382,11 +1396,11 @@
 .notifications-toggle-thumb {
     position: absolute;
 
-    top: 4px;
-    right: 4px;
+    top: 3px;
+    left: 3px;
 
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
 
     display: flex;
     align-items: center;
@@ -1396,25 +1410,23 @@
 
     background: #fff;
 
-    color: var(--primary, #1769d1);
+    color: #94a3b8;
 
-    font-size: 10px;
+    font-size: 12px;
+    line-height: 1;
 
     box-shadow:
-        0 3px 9px rgba(15,23,42,.18);
+        0 3px 8px rgba(15,23,42,.22);
 
     transition:
-        right .3s cubic-bezier(.4,0,.2,1),
-        color .25s ease,
-        transform .3s ease;
+        transform .3s cubic-bezier(.4,0,.2,1),
+        color .3s ease;
 }
 
+.notifications-toggle.is-active .notifications-toggle-thumb {
+    transform: translateX(28px);
 
-/* OFF */
-.notifications-toggle:not(.is-active) .notifications-toggle-thumb {
-    right: 32px;
-
-    color: #7b8797;
+    color: var(--primary, #1769d1);
 }
 
 
@@ -1592,20 +1604,27 @@ body.dark .notifications-control-text h2 {
     color: #f8fafc;
 }
 
-body.dark .notifications-toggle {
+body.dark .notifications-toggle-track {
     background: #334155;
+
+    box-shadow:
+        inset 0 1px 3px rgba(0,0,0,.35);
 }
 
-body.dark .notifications-toggle.is-active {
+body.dark .notifications-toggle.is-active .notifications-toggle-track {
     background: linear-gradient(
         135deg,
-        #2563eb,
-        #3b82f6
+        #258de4,
+        #126bc2
     );
 }
 
 body.dark .notifications-toggle-thumb {
-    background: #f8fafc;
+    background: #e2e8f0;
+}
+
+body.dark .notifications-toggle.is-active .notifications-toggle-thumb {
+    color: #1677d2;
 }
 
 
@@ -1992,15 +2011,14 @@ body.dark .pending-email-content p {
     }
 
     .notifications-toggle-thumb {
-        width: 23px;
-        height: 23px;
+        width: 25px;
+        height: 25px;
 
-        top: 4px;
-        right: 4px;
+        font-size: 11px;
     }
 
-    .notifications-toggle:not(.is-active) .notifications-toggle-thumb {
-        right: 28px;
+    .notifications-toggle.is-active .notifications-toggle-thumb {
+        transform: translateX(24px);
     }
 }
 
@@ -2027,24 +2045,6 @@ body.dark .pending-email-content p {
 
     .notifications-control-text h2 {
         font-size: 12px;
-    }
-
-    .notifications-control-text p {
-        display: none;
-    }
-
-    .notifications-toggle {
-        width: 50px;
-        height: 29px;
-    }
-
-    .notifications-toggle-thumb {
-        width: 21px;
-        height: 21px;
-    }
-
-    .notifications-toggle:not(.is-active) .notifications-toggle-thumb {
-        right: 25px;
     }
 
     /* ---------- Favorites ---------- */
@@ -2103,5 +2103,29 @@ body.dark .pending-email-content p {
 
     .favorite-doctor-image {
         margin-top: 4px;
+    }
+}.profile-notifications-control-card .notifications-toggle {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.profile-notifications-control-card .notifications-toggle-thumb {
+    top: 3px !important;
+    left: 3px !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+}
+
+.profile-notifications-control-card .notifications-toggle.is-active .notifications-toggle-thumb {
+    transform: translateX(28px) !important;
+}
+
+@media (max-width: 550px) {
+    .profile-notifications-control-card .notifications-toggle.is-active .notifications-toggle-thumb {
+        transform: translateX(24px) !important;
     }
 }

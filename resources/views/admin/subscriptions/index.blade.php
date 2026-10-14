@@ -484,6 +484,7 @@
                 <form method="POST" :action="sub && sub.url_renew ? sub.url_renew : '#'"
                     class="dashboard-card ap-modal__panel sub-modal-wide" @submit="busy = true">
                     @csrf
+                    <input type="hidden" name="sub_token" :value="sub ? sub.token : ''">
                     <input type="hidden" name="sub_id" :value="sub ? sub.id : ''">
                     <input type="hidden" name="plan_id" :value="planId">
 
