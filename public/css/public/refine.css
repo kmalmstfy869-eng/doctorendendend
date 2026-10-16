@@ -321,11 +321,6 @@ main p {
 }
 
 @media (max-width: 360px) {
-    .specialties-grid {
-        grid-template-columns: 1fr !important;
-    }
-
-
     .site-logo-text h1 {
         font-size: 14px;
     }
