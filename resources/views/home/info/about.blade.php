@@ -1,6 +1,10 @@
 @extends('home.layout.app')
 
-@section('title', config('app.name') . ' | ابحث عن طبيبك')
+@section('title', config('app.name') . ' | ' . trans('seo.about_title', [], 'ar'))
+@section('meta_description', trans('seo.about_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('about')])
+@endpush
 
 @section('content')
 

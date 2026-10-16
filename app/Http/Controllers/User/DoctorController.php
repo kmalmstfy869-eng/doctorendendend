@@ -34,11 +34,11 @@ class DoctorController extends Controller
                 });
             })
             ->when(
-                is_numeric($request->query('area')),
+                (is_string($request->query('area')) && ctype_digit($request->query('area')) && strlen($request->query('area')) <= 10),
                 fn($query) => $query->where('doctors.area_id', $request->query('area'))
             )
             ->when(
-                is_numeric($request->query('specialty')),
+                (is_string($request->query('specialty')) && ctype_digit($request->query('specialty')) && strlen($request->query('specialty')) <= 10),
                 fn($query) => $query->where('doctors.specialty_id', $request->query('specialty'))
             )
             ->when(
@@ -70,9 +70,7 @@ class DoctorController extends Controller
         $doctor->loadMissing('user');
 
         if ($doctor->status !== 'approved' || $doctor->user?->role !== 'doctor') {
-            return redirect()
-                ->route('doctors.index')
-                ->with('error', 'هذا الدكتور حسابه مقفول مؤقتًا');
+            abort(404);
         }
 
         $doctor->load([

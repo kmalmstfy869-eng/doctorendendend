@@ -1,6 +1,17 @@
 @extends('home.layout.app')
 
 @section('title', config('app.name') . ' | الوظائف المتاحة')
+@php
+    $seoFiltered = request()->filled('q');
+    $seoBase = rtrim((string) config('app.url'), '/') . route('jobs.index', [], false);
+    $seoPageNo = method_exists($jobs, 'currentPage') ? $jobs->currentPage() : 1;
+@endphp
+@section('meta_description', trans('seo.jobs_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('jobs')])
+@endpush
+@section('canonical', (! $seoFiltered && $seoPageNo > 1) ? $seoBase . '?page=' . $seoPageNo : $seoBase)
+@section('robots', $seoFiltered ? 'noindex,follow' : 'index,follow')
 
 @section('content')
 

@@ -67,7 +67,7 @@ unset($__defined_vars, $__key, $__value); ?>
             \Illuminate\Support\Facades\Storage::disk('public')->exists($doctor->doctor_image)): ?>
         <div class="doctor-image">
 
-            <img src="<?php echo e(asset('storage/' . $doctor->doctor_image)); ?>" alt="د.<?php echo e($doctor->user->name); ?>"
+            <img src="<?php echo e(asset('storage/' . $doctor->doctor_image)); ?>" loading="lazy" decoding="async" alt="د.<?php echo e($doctor->user->name); ?>"
                 class="med-doctor-image">
 
         </div>

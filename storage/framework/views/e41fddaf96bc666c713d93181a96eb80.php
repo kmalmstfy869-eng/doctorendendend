@@ -1,4 +1,15 @@
 <?php $__env->startSection('title', config('app.name') . ' | جميع الأطباء'); ?>
+<?php
+    $seoFiltered = request()->filled('q') || request()->filled('area') || request()->filled('specialty') || request()->query('sort') === 'price';
+    $seoBase = rtrim((string) config('app.url'), '/') . route('doctors.index', [], false);
+    $seoPageNo = method_exists($doctors, 'currentPage') ? $doctors->currentPage() : 1;
+?>
+<?php $__env->startSection('meta_description', trans('seo.doctors_desc', ['app' => config('app.name')], 'ar')); ?>
+<?php $__env->startPush('jsonld'); ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('doctors')], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php $__env->stopPush(); ?>
+<?php $__env->startSection('canonical', (! $seoFiltered && $seoPageNo > 1) ? $seoBase . '?page=' . $seoPageNo : $seoBase); ?>
+<?php $__env->startSection('robots', $seoFiltered ? 'noindex,follow' : 'index,follow'); ?>
 <?php $__env->startSection('content'); ?>
 
     <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>

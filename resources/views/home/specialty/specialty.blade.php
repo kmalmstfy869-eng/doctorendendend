@@ -1,6 +1,10 @@
 @extends('home.layout.app')
 
  @section('title', config('app.name') . ' | كل التخصصات الطبية')
+@section('meta_description', trans('seo.specialties_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('specialties')])
+@endpush
 
 @section('content')
     <x-home.hero.secondhero title="التخصصات الطبية" address="ابحث حسب التخصص" contet1="كل التخصصات"

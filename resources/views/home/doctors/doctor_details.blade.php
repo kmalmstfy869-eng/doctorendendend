@@ -1,6 +1,12 @@
 @extends('home.layout.app')
 
-@section('title', config('app.name') . ' | تفاصيل الدكتور')
+@section('title', trans('seo.doctor_title', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar'))
+@section('meta_description', trans('seo.doctor_desc', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar'))
+@push('jsonld')
+@php $seoImg = $doctorImageExists ? \Illuminate\Support\Facades\Storage::disk('public')->url($doctor->doctor_image) : null; @endphp
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::doctor($doctor, $seoImg)])
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('doctors', [$doctor->user?->name ?? '', route('doctors.show', $doctor->id, false)])])
+@endpush
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
 @endpush

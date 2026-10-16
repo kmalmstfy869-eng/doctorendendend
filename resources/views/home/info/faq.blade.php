@@ -1,6 +1,10 @@
 @extends('home.layout.app')
 
 @section('title', config('app.name') . ' | الأسئلة الشائعة')
+@section('meta_description', trans('seo.faq_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('faq')])
+@endpush
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/public/faq.css') }}">
 @endpush

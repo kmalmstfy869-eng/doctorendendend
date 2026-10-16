@@ -1,5 +1,9 @@
 @extends('home.layout.app')
-@section('title', config('app.name') . ' | تفاصيل الوظيفة')
+@section('title', trans('seo.job_title', ['title' => $job->title, 'company' => $job->company_name ?? '', 'app' => config('app.name')], 'ar'))
+@section('meta_description', trans('seo.job_desc', ['title' => $job->title, 'company' => $job->company_name ?? '', 'location' => $job->location ?? '', 'app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('jobs', [$job->title, route('jobs.show', $job->id, false)])])
+@endpush
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
 @endpush

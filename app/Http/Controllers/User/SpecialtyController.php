@@ -37,10 +37,63 @@ class SpecialtyController extends Controller
         return view('home.specialty.specialty', compact('Specialties'));
     }
 
-    public function show(string $slug)
-    {
-        $specialty = Specialties::where('slug', $slug)->firstOrFail();
+public function show(Request $request, string $slug)
+{
+    $specialty = Specialties::where('slug', $slug)->firstOrFail();
 
-        return redirect()->route('doctors.index', ['specialty' => $specialty->id]);
+    $favoriteIds = $request->user()
+        ? $request->user()->favoriteDoctors()->pluck('doctors.id')->all()
+        : [];
+
+    $areas = Area::select('id', 'name')->orderBy('name')->get();
+
+    // ---- تنظيف المدخلات ----
+    $q = is_string($request->query('q')) ? trim(mb_substr($request->query('q'), 0, 60)) : '';
+
+    $rawArea = $request->query('area');
+    $areaId = (is_string($rawArea) && ctype_digit($rawArea) && $areas->contains('id', (int) $rawArea))
+        ? (int) $rawArea
+        : null;
+
+    $sort = $request->query('sort') === 'price' ? 'price' : 'default';
+
+    $rawPage = $request->query('page');
+    $page = (is_string($rawPage) && ctype_digit($rawPage) && (int) $rawPage > 0)
+        ? min((int) $rawPage, 10000)
+        : 1;
+
+    $doctors = \App\Models\Doctor::with(['user', 'area', 'specialty', 'rating', 'subscription.plan'])
+        ->orderByPlan()
+        ->active()
+        ->doctors()
+        ->where('doctors.specialty_id', $specialty->id)
+        ->when($areaId, fn ($query) => $query->where('doctors.area_id', $areaId))
+        ->when($q !== '', function ($query) use ($q) {
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $query->whereHas('user', fn ($u) => $u->where('name', 'like', $like));
+        })
+        ->when($sort === 'price', fn ($query) => $query->reorder()->orderBy('doctors.consultation_price', 'asc'))
+        ->paginate(12, ['*'], 'page', $page)
+        ->withQueryString();
+
+    if ($request->ajax()) {
+        return response()
+            ->json([
+                'html'  => view('home.doctors._grid', compact('doctors', 'favoriteIds'))->render(),
+                'count' => $doctors->total(),
+            ])
+            ->header('Vary', 'X-Requested-With')
+            ->header('Cache-Control', 'no-store');
     }
+
+    if ($doctors->currentPage() > 1 && $doctors->isEmpty()) {
+        abort(404);
+    }
+
+    $isFiltered = $q !== '' || $areaId !== null || $sort !== 'default';
+
+    return view('home.specialty.show', compact(
+        'specialty', 'doctors', 'areas', 'favoriteIds', 'areaId', 'q', 'sort', 'isFiltered'
+    ));
+}
 }

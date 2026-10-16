@@ -1,4 +1,10 @@
-<?php $__env->startSection('title', config('app.name') . ' | تفاصيل الدكتور'); ?>
+<?php $__env->startSection('title', trans('seo.doctor_title', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar')); ?>
+<?php $__env->startSection('meta_description', trans('seo.doctor_desc', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar')); ?>
+<?php $__env->startPush('jsonld'); ?>
+<?php $seoImg = $doctorImageExists ? \Illuminate\Support\Facades\Storage::disk('public')->url($doctor->doctor_image) : null; ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::doctor($doctor, $seoImg)], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('doctors', [$doctor->user?->name ?? '', route('doctors.show', $doctor->id, false)])], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php $__env->stopPush(); ?>
 <?php $__env->startPush('styles'); ?>
     <link rel="stylesheet" href="<?php echo e(asset('css/home/doctor_details.css')); ?>">
 <?php $__env->stopPush(); ?>

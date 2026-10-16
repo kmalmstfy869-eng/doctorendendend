@@ -96,6 +96,8 @@ Route::middleware([
 });
 
 
+Route::get('/robots.txt', [\App\Http\Controllers\User\SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [\App\Http\Controllers\User\SeoController::class, 'sitemap'])->name('sitemap');
 require __DIR__.'/admin.php';
 require __DIR__.'/doctor.php';
 require __DIR__.'/auth.php';

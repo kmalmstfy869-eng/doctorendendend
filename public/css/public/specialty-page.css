@@ -1,0 +1,136 @@
+/* Specialty page styles. All classes are prefixed spx- and loaded only by the specialty view.
+   Colors come from the shared site tokens so dark mode follows automatically. */
+
+.spx-filter-wrap {
+    margin-top: -42px;
+    position: relative;
+    z-index: 5;
+    padding-bottom: 10px;
+}
+
+.spx-filter-bar {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    background: var(--bg-surface, #fff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(15, 23, 42, 0.08));
+}
+
+.spx-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.spx-field i {
+    position: absolute;
+    inset-inline-start: 14px;
+    color: var(--color-primary, #0284c7);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.spx-field input,
+.spx-field select {
+    width: 100%;
+    height: 48px;
+    padding-block: 0;
+    padding-inline: 40px 14px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: var(--radius-md, 12px);
+    background: var(--bg-subtle, #f1f5f9);
+    color: var(--text-main, inherit);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.spx-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.spx-field input:focus,
+.spx-field select:focus {
+    border-color: var(--color-primary, #0284c7);
+    background: var(--bg-surface, #fff);
+    box-shadow: 0 0 0 3px var(--color-primary-border, #bae6fd);
+}
+
+.spx-clear {
+    height: 48px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: var(--radius-md, 12px);
+    background: transparent;
+    color: var(--text-main, inherit);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.spx-clear:hover {
+    background: var(--color-primary, #0284c7);
+    border-color: var(--color-primary, #0284c7);
+    color: #fff;
+}
+
+.spx-clear:focus-visible {
+    outline: 3px solid var(--color-primary-border, #bae6fd);
+    outline-offset: 2px;
+}
+
+.spx-count {
+    margin: 14px 4px 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.spx-count strong {
+    color: var(--color-primary, #0284c7);
+}
+
+#doctorsResults {
+    transition: opacity 0.2s ease;
+}
+
+@media (max-width: 900px) {
+    .spx-filter-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .spx-field--search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .spx-filter-wrap {
+        margin-top: -28px;
+    }
+
+    .spx-filter-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spx-field input,
+    .spx-field select,
+    .spx-clear,
+    #doctorsResults {
+        transition: none;
+    }
+}

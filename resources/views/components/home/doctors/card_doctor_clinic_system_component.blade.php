@@ -39,7 +39,7 @@
             \Illuminate\Support\Facades\Storage::disk('public')->exists($doctor->doctor_image))
         <div class="doctor-image">
 
-            <img src="{{ asset('storage/' . $doctor->doctor_image) }}" alt="د.{{ $doctor->user->name }}"
+            <img src="{{ asset('storage/' . $doctor->doctor_image) }}" loading="lazy" decoding="async" alt="د.{{ $doctor->user->name }}"
                 class="med-doctor-image">
 
         </div>

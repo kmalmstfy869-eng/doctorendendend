@@ -1,6 +1,10 @@
 @extends('home.layout.app')
 
 @section('title', config('app.name') . ' | تواصل معنا')
+@section('meta_description', trans('seo.contact_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('contact')])
+@endpush
 @section('content')
     <x-home.hero.secondhero title="تواصل معنا"address="فريق {{ config('app.name') }}"content1="فريق {{ config('app.name') }}" content_continuation="فريقنا"
         note="عندك استفسار، اقتراح، أو فكرة مشروع تحتاج تنفيذها؟ ابعت لنا رسالتك، وفريقنا هيتواصل معاك." />

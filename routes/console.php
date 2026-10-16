@@ -50,13 +50,13 @@ Schedule::call(function () {
 |--------------------------------------------------------------------------
 */
 // تشغيل النسخ الاحتياطي اليومي للملفات الجديدة أو المعدلة فقط.
-Schedule::command('patient-files:backup')
+Schedule::call(fn () => Artisan::call('patient-files:backup'))
     ->dailyAt('04:00')
     ->timezone('Africa/Cairo')
     ->name('backup-patient-files')
     ->withoutOverlapping();
 // مزامنة يومية لعمود المساحة المتبقية.
-Schedule::command('patient-files:sync-storage')->dailyAt('03:30')->timezone('Africa/Cairo')->name('sync-patient-files-storage');
+Schedule::call(fn () => Artisan::call('patient-files:sync-storage'))->dailyAt('03:30')->timezone('Africa/Cairo')->name('sync-patient-files-storage')->withoutOverlapping();
 
 
-Schedule::command('storage:expire-extra')->hourly();
+Schedule::call(fn () => Artisan::call('storage:expire-extra'))->hourly()->timezone('Africa/Cairo')->name('expire-extra-storage')->withoutOverlapping();

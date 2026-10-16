@@ -87,6 +87,23 @@ return [
             'throw' => true,
             'report' => false,
         ],
+
+        // Always-local twins of the two medical disks. They keep pointing at the local folders
+        // even after MEDICAL_FILES_DRIVER / MEDICAL_BACKUP_DRIVER are switched to s3,
+        // so patient-files:migrate-disk can use them as the source of the copy.
+        'medical_files_local' => [
+            'driver' => 'local',
+            'root' => env('MEDICAL_FILES_ROOT', storage_path('app/medical-files')),
+            'throw' => true,
+            'report' => false,
+        ],
+
+        'medical_files_backup_local' => [
+            'driver' => 'local',
+            'root' => env('MEDICAL_BACKUP_ROOT', storage_path('app/medical-files-backup')),
+            'throw' => true,
+            'report' => false,
+        ],
     ],
 
     /*

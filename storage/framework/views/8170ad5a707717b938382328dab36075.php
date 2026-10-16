@@ -1,4 +1,9 @@
 <?php $__env->startSection('title', config('app.name') . ' | ابحث عن طبيبك'); ?>
+<?php $__env->startSection('meta_description', trans('seo.home_desc', ['app' => config('app.name')], 'ar')); ?>
+<?php $__env->startPush('jsonld'); ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::website()], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::organization()], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php $__env->stopPush(); ?>
 
 
 <?php $__env->startSection('content'); ?>

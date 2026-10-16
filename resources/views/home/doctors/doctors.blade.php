@@ -1,6 +1,17 @@
 @extends('home.layout.app')
 
 @section('title', config('app.name') . ' | جميع الأطباء')
+@php
+    $seoFiltered = request()->filled('q') || request()->filled('area') || request()->filled('specialty') || request()->query('sort') === 'price';
+    $seoBase = rtrim((string) config('app.url'), '/') . route('doctors.index', [], false);
+    $seoPageNo = method_exists($doctors, 'currentPage') ? $doctors->currentPage() : 1;
+@endphp
+@section('meta_description', trans('seo.doctors_desc', ['app' => config('app.name')], 'ar'))
+@push('jsonld')
+@include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('doctors')])
+@endpush
+@section('canonical', (! $seoFiltered && $seoPageNo > 1) ? $seoBase . '?page=' . $seoPageNo : $seoBase)
+@section('robots', $seoFiltered ? 'noindex,follow' : 'index,follow')
 @section('content')
 
     <x-home.hero.secondhero title="جميع الأطباء" address="{{ config('app.name') }} المعتمد" contet1="ابحث عن الطبيب"

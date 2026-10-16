@@ -1,4 +1,8 @@
  <?php $__env->startSection('title', config('app.name') . ' | كل التخصصات الطبية'); ?>
+<?php $__env->startSection('meta_description', trans('seo.specialties_desc', ['app' => config('app.name')], 'ar')); ?>
+<?php $__env->startPush('jsonld'); ?>
+<?php echo $__env->make('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('specialties')], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php $__env->stopPush(); ?>
 
 <?php $__env->startSection('content'); ?>
     <?php if (isset($component)) { $__componentOriginal4638470e2252daaacf3a7056bec03606 = $component; } ?>

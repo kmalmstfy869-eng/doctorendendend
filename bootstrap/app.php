@@ -34,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->append(\App\Http\Middleware\NoIndexPrivate::class);
         $middleware->authenticateSessions();
         $middleware->alias([
 
