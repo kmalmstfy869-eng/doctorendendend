@@ -343,5 +343,5 @@
 @endsection
 
 @push('extra_java')
-    <script src="{{ asset('js/admin/finance.js') }}?v={{ filemtime(public_path('js/admin/finance.js')) }}"></script>
+    <script src="{{ asset('js/admin/finance.js') }}?v={{ @filemtime(public_path('js/admin/finance.js')) }}"></script>
 @endpush

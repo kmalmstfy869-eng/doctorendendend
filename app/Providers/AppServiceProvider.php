@@ -32,6 +32,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Short timeout for the pwned passwords check (core default is 30s, too long on shared hosting).
+        // Load the deferred validation provider first so this binding is not overridden by it later.
+        $this->app->make('validator');
+        $this->app->singleton(
+            \Illuminate\Contracts\Validation\UncompromisedVerifier::class,
+            fn ($app) => new \Illuminate\Validation\NotPwnedVerifier($app[\Illuminate\Http\Client\Factory::class], 3)
+        );
+
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
             return (new MailMessage)
                 ->subject('تأكيد البريد الإلكتروني')

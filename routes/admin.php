@@ -19,7 +19,7 @@ use App\Http\Controllers\Admin\SpecialtyController;
 use App\Http\Controllers\Admin\subscribedDoctorController;
 use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\UnsubscribedDoctorController;
-use App\Http\Controllers\Admin\userController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\User\ContactMessageController;
 use Illuminate\Support\Facades\Route;
 
@@ -129,9 +129,9 @@ Route::middleware(['auth', 'verified', 'throttle:admin-write', 'is_admin', 'redi
         | 6) المستخدمون والتواصل
         |--------------------------------------------------------------------------
         */
-        Route::get('/users', [userController::class, 'index'])->name('users');
-        Route::get('/user/jobs/{user}', [userController::class, 'jobs'])->name('user.jobs');
-        Route::delete('/users/{user}', [userController::class, 'destroy'])->name('users.destroy');
+        Route::get('/users', [UserController::class, 'index'])->name('users');
+        Route::get('/user/jobs/{user}', [UserController::class, 'jobs'])->name('user.jobs');
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
         Route::get('/notifications', [NotificationController::class, 'create'])->name('notifications');
         Route::post('/notifications', [NotificationController::class, 'store'])->name('notifications.store');
