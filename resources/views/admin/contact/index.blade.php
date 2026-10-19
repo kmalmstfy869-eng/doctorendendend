@@ -93,7 +93,7 @@
                                 <span class="review-label">الإجراءات</span>
                                 <div class="review-actions-buttons">
                                     <form action="{{ route('admin.contact.destroy', $message->id) }}" method="POST"
-                                        onsubmit="return confirm('هل أنت متأكد من حذف هذه الرسالة؟');">
+                                        data-confirm="هل أنت متأكد من حذف هذه الرسالة؟">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="review-action-btn delete" title="حذف">

@@ -272,7 +272,7 @@
                                             {{-- حذف --}}
                                             <form action="{{ route('admin.specialties.destroy', $specialty->id) }}"
                                                 method="POST"
-                                                onsubmit="return confirm('هل أنت متأكد من حذف هذا التخصص نهائيًا؟')">
+                                                data-confirm="هل أنت متأكد من حذف هذا التخصص نهائيًا؟">
 
                                                 @csrf
                                                 @method('DELETE')

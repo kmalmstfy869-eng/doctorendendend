@@ -44,7 +44,7 @@
 
                 <div class="ap-field">
                     <label>الدكتور</label>
-                    <select name="doctor_id" id="f-doctor" class="ap-input" onchange="this.form.submit()">
+                    <select name="doctor_id" id="f-doctor" class="ap-input" data-autosubmit>
                         <option value="">الكل</option>
                         @foreach ($doctors as $d)
                             <option value="{{ $d->id }}" @selected((int) request('doctor_id') === $d->id)>د. {{ $d->name }}</option>
@@ -55,7 +55,7 @@
                 @if ($view === 'current')
                     <div class="ap-field">
                         <label>حالة النسخ</label>
-                        <select name="status" id="f-status" class="ap-input" onchange="this.form.submit()">
+                        <select name="status" id="f-status" class="ap-input" data-autosubmit>
                             <option value="">الكل</option>
                             <option value="done" @selected(request('status') === 'done')>اتنسخ</option>
                             <option value="pending" @selected(request('status') === 'pending')>لسه ما اتنسخش</option>
@@ -66,7 +66,7 @@
 
                 <div class="ap-field">
                     <label>النوع</label>
-                    <select name="type" id="f-type" class="ap-input" onchange="this.form.submit()">
+                    <select name="type" id="f-type" class="ap-input" data-autosubmit>
                         <option value="">الكل</option>
                         <option value="pdf" @selected(request('type') === 'pdf')>PDF</option>
                         <option value="image" @selected(request('type') === 'image')>صورة</option>
@@ -75,12 +75,12 @@
 
                 <div class="ap-field">
                     <label>من ({{ $view === 'deleted' ? 'تاريخ الحذف' : 'تاريخ الرفع' }})</label>
-                    <input type="date" name="from" id="f-from" value="{{ is_string(request('from')) ? request('from') : '' }}" class="ap-input" onchange="this.form.submit()">
+                    <input type="date" name="from" id="f-from" value="{{ is_string(request('from')) ? request('from') : '' }}" class="ap-input" data-autosubmit>
                 </div>
 
                 <div class="ap-field">
                     <label>إلى</label>
-                    <input type="date" name="to" id="f-to" value="{{ is_string(request('to')) ? request('to') : '' }}" class="ap-input" onchange="this.form.submit()">
+                    <input type="date" name="to" id="f-to" value="{{ is_string(request('to')) ? request('to') : '' }}" class="ap-input" data-autosubmit>
                 </div>
 
                 <a href="{{ route('admin.storage.files', ['view' => $view]) }}" class="ap-btn ap-btn--ghost">مسح الفلاتر</a>

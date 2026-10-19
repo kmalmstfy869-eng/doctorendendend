@@ -21,7 +21,7 @@ class PatientStorageController extends Controller
     use ParsesDates;
 
     /* ------------------------------------------------------------------ */
-    /* نظرة عامة                                                           */
+    /* نظرة عامة */
     /* ------------------------------------------------------------------ */
 
     public function overview()
@@ -52,7 +52,7 @@ class PatientStorageController extends Controller
     }
 
     /* ------------------------------------------------------------------ */
-    /* الملفات والنسخ                                                      */
+    /* الملفات والنسخ */
     /* ------------------------------------------------------------------ */
 
     public function files(Request $request, PatientFileService $service)
@@ -64,7 +64,7 @@ class PatientStorageController extends Controller
         $type = in_array($request->input('type'), ['pdf', 'image'], true) ? $request->input('type') : null;
         $from = $this->dateOrNull($request->input('from'));
         $to = $this->dateOrNull($request->input('to'));
-        $like = $search !== '' ? '%' . addcslashes($search, '%_\\') . '%' : null;
+        $like = $search !== '' ? '%'.addcslashes($search, '%_\\').'%' : null;
 
         if ($view === 'deleted') {
             // نسخ احتياطية اتحذف أصلها من الـ Primary وماسكينها فترة الاحتفاظ.
@@ -144,7 +144,7 @@ class PatientStorageController extends Controller
     }
 
     /* ------------------------------------------------------------------ */
-    /* سجل التشغيلات                                                       */
+    /* سجل التشغيلات */
     /* ------------------------------------------------------------------ */
 
     public function runs(Request $request)
@@ -180,15 +180,13 @@ class PatientStorageController extends Controller
             $lock->release();
         }
 
-
-
         $msg = "الـ Backup خلص ({$run->status_label}): اتنسخ {$run->copied_count} ملف وفشل {$run->failed_count}.";
 
         return back()->with($run->status === 'success' ? 'success' : 'error', $msg);
     }
 
     /* ------------------------------------------------------------------ */
-    /* مساحات الأطباء                                                      */
+    /* مساحات الأطباء */
     /* ------------------------------------------------------------------ */
 
     public function quotas(Request $request)
@@ -200,7 +198,7 @@ class PatientStorageController extends Controller
         $q = $this->quotaQuery();
 
         if ($search !== '') {
-            $like = '%' . addcslashes($search, '%_\\') . '%';
+            $like = '%'.addcslashes($search, '%_\\').'%';
             $q->where(fn ($w) => $w->where('users.name', 'like', $like)->orWhere('users.email', 'like', $like));
         }
 
@@ -223,9 +221,8 @@ class PatientStorageController extends Controller
         ]);
     }
 
-
     /* ------------------------------------------------------------------ */
-    /* مساعدات                                                             */
+    /* مساعدات */
     /* ------------------------------------------------------------------ */
 
     // شرط "الملف له نسخة احتياطية".
@@ -254,12 +251,13 @@ class PatientStorageController extends Controller
     private function limitFilter($q, ?string $mode)
     {
         $quota = 'doctors.patient_files_quota_gb * 1073741824';
+        $used = '(select COALESCE(SUM(size), 0) from patient_files where patient_files.doctor_id = doctors.id)';
         $pct = max(1, (int) config('clinic.patient_files_near_limit_percent', 90)) / 100;
 
         return match ($mode) {
-            'full' => $q->havingRaw("used_bytes >= {$quota}"),
-            'near' => $q->havingRaw("used_bytes >= {$quota} * ? AND used_bytes < {$quota}", [$pct]),
-            'attention' => $q->havingRaw("used_bytes >= {$quota} * ?", [$pct]),
+            'full' => $q->whereRaw("{$used} >= {$quota}"),
+            'near' => $q->whereRaw("{$used} >= {$quota} * ? AND {$used} < {$quota}", [$pct]),
+            'attention' => $q->whereRaw("{$used} >= {$quota} * ?", [$pct]),
             default => $q,
         };
     }

@@ -57,7 +57,7 @@
                         <span><b>{{ $st->subs ?? 0 }}</b> مشترك</span>
                         <span><b>{{ rtrim(rtrim(number_format((float) ($st->gb ?? 0), 2, '.', ''), '0'), '.') ?: 0 }}</b> GB</span>
                         <button type="button" class="ap-btn ap-btn--primary ap-btn--sm"
-                            @click="$dispatch('ap-ext-add-open', { period: '{{ $p['key'] }}' })">
+                            data-period="{{ $p['key'] }}" @click="$dispatch('ap-ext-add-open', $el.dataset.period)">
                             <i class="fa-solid fa-plus"></i> اشتراك
                         </button>
                     </div>
@@ -200,14 +200,14 @@
                                             <div class="ext-actions">
                                                 @if ($run)
                                                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" data-ext="{{ $payload }}"
-                                                        @click="$dispatch('ap-ext-change-open', JSON.parse($el.dataset.ext))">
+                                                        @click="$dispatch('ap-ext-change-open', $el.dataset.ext)">
                                                         <i class="fa-solid fa-sliders"></i> تعديل
                                                     </button>
                                                 @endif
                                                 <button type="button"
                                                     class="ap-btn ap-btn--sm {{ $st === 'ok' ? 'ap-btn--ghost' : 'ap-btn--primary' }}"
                                                     data-ext="{{ $payload }}"
-                                                    @click="$dispatch('ap-ext-renew-open', JSON.parse($el.dataset.ext))">
+                                                    @click="$dispatch('ap-ext-renew-open', $el.dataset.ext)">
                                                     <i class="fa-solid fa-rotate"></i> تجديد
                                                 </button>
                                             </div>
@@ -223,14 +223,14 @@
         </div>
 
         {{-- ================= مودال: إضافة ================= --}}
-        <div x-data="apExtAdd()" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
+        <div x-data="apExtAdd" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
             data-search-url="{{ route('admin.storage.extra.doctors') }}"
             data-has-errors="{{ $errors->extAdd->any() ? '1' : '0' }}" data-old-doctor-id="{{ old('doctor_id') }}"
             data-old-doctor-name="{{ old('doctor_name') }}" data-old-period="{{ old('period') }}"
             data-old-units="{{ old('units') }}" data-old-start="{{ old('start_date') }}"
             data-old-amount="{{ old('amount') }}" @ap-ext-add-open.window="open($event.detail)">
             <template x-teleport="body">
-                <div class="ext-modal" x-show="show" x-cloak x-effect="document.body.style.overflow = show ? 'hidden' : ''"
+                <div class="ext-modal" x-show="show" x-cloak x-effect="syncBody()"
                     @click.self="show = false" @keydown.escape.window="show = false">
                     <form method="POST" action="{{ route('admin.storage.extra.store') }}" class="ext-panel"
                         @submit="busy = true">
@@ -251,13 +251,13 @@
                             <div class="ap-field">
                                 <label>الطبيب</label>
                                 <div class="ext-picked" x-show="doctor">
-                                    <span class="ext-avatar" x-text="doctor ? (doctor.name || '').charAt(0) : ''"></span>
+                                    <span class="ext-avatar" x-text="initialOf(doctor)"></span>
                                     <div class="ext-picked__info">
                                         <strong x-text="doctor ? 'د. ' + doctor.name : ''"></strong>
-                                        <small x-show="doctor && doctor.quota_gb !== undefined"
+                                        <small x-show="hasQuota"
                                             x-text="doctor ? ('مستهلك ' + doctor.used_gb + ' من ' + doctor.quota_gb + ' GB') : ''"></small>
                                     </div>
-                                    <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" @click="doctor = null; search()">تغيير</button>
+                                    <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" @click="clearDoctor()">تغيير</button>
                                 </div>
                                 <div x-show="!doctor" class="ext-search">
                                     <input type="text" class="ap-input" x-model="q" @input.debounce.300ms="search()"
@@ -265,7 +265,7 @@
                                     <div class="ext-search__list" x-show="results.length">
                                         <template x-for="d in results" :key="d.id">
                                             <button type="button" class="ext-search__item" @click="pick(d)">
-                                                <span class="ext-avatar" x-text="(d.name || '').charAt(0)"></span>
+                                                <span class="ext-avatar" x-text="initialOf(d)"></span>
                                                 <span>
                                                     <strong x-text="'د. ' + d.name"></strong>
                                                     <small x-text="d.used_gb + ' / ' + d.quota_gb + ' GB' + (d.phone ? ' • ' + d.phone : '')"></small>
@@ -290,11 +290,11 @@
                                 </div>
                             </div>
 
-                            <div class="ext-note" x-show="plan && amount !== '' && Math.abs(Number(amount) - catalog) > 0.009" x-cloak>
+                            <div class="ext-note" x-show="amountDiffers" x-cloak>
                                 <i class="fa-solid fa-scale-balanced"></i>
                                 <span>سعر الباقة <s x-text="money(catalog) + ' ج.م'"></s> · المدفوع <b x-text="money(amount) + ' ج.م'"></b></span>
-                                <em :class="Number(amount) < catalog ? 'is-good' : 'is-bad'"
-                                    x-text="Number(amount) < catalog ? ('خصم ' + money(catalog - Number(amount)) + ' ج.م') : ('زيادة ' + money(Number(amount) - catalog) + ' ج.م')"></em>
+                                <em :class="amountIsLower ? 'is-good' : 'is-bad'"
+                                    x-text="amountIsLower ? ('خصم ' + money(amountGap) + ' ج.م') : ('زيادة ' + money(amountGap) + ' ج.م')"></em>
                             </div>
 
                             <div class="ap-field">
@@ -320,13 +320,13 @@
         </div>
 
         {{-- ================= مودال: تعديل ================= --}}
-        <div x-data="apExtChange()" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
+        <div x-data="apExtChange" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
             data-has-errors="{{ $errors->extChange->any() ? '1' : '0' }}"
             data-reopen="{{ json_encode($reopenChange, JSON_UNESCAPED_UNICODE) }}" data-old-period="{{ old('period') }}"
             data-old-units="{{ old('units') }}" data-old-price="{{ old('new_price') }}"
             data-old-collected="{{ old('collected') }}" @ap-ext-change-open.window="open($event.detail)">
             <template x-teleport="body">
-                <div class="ext-modal" x-show="show" x-cloak x-effect="document.body.style.overflow = show ? 'hidden' : ''"
+                <div class="ext-modal" x-show="show" x-cloak x-effect="syncBody()"
                     @click.self="show = false" @keydown.escape.window="show = false">
                     <form method="POST" :action="sub ? sub.url_change : '#'" class="ext-panel" @submit="busy = true">
                         @csrf
@@ -405,13 +405,13 @@
         </div>
 
         {{-- ================= مودال: تجديد ================= --}}
-        <div x-data="apExtRenew()" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
+        <div x-data="apExtRenew" data-cfg="{{ json_encode($cfg) }}" data-today="{{ $today }}"
             data-has-errors="{{ $errors->extRenew->any() ? '1' : '0' }}"
             data-reopen="{{ json_encode($reopenRenew, JSON_UNESCAPED_UNICODE) }}" data-old-period="{{ old('period') }}"
             data-old-units="{{ old('units') }}" data-old-start="{{ old('start_date') }}"
             data-old-amount="{{ old('amount') }}" @ap-ext-renew-open.window="open($event.detail)">
             <template x-teleport="body">
-                <div class="ext-modal" x-show="show" x-cloak x-effect="document.body.style.overflow = show ? 'hidden' : ''"
+                <div class="ext-modal" x-show="show" x-cloak x-effect="syncBody()"
                     @click.self="show = false" @keydown.escape.window="show = false">
                     <form method="POST" :action="sub ? sub.url_renew : '#'" class="ext-panel" @submit="busy = true">
                         @csrf
@@ -448,11 +448,11 @@
                                     <div class="ap-field">
                                         <label>المبلغ المدفوع (ج.م) — يصبح السعر الثابت</label>
                                         <input type="number" name="amount" x-model="amount" step="0.01" min="0" class="ap-input" required>
-                                        <button type="button" class="ext-link" x-show="Math.abs(catalog - Number(amount)) > 0.009"
+                                        <button type="button" class="ext-link" x-show="catalogDiffers"
                                             @click="amount = catalog">استخدام سعر الباقة الحالي (<span x-text="money(catalog)"></span> ج.م)</button>
                                     </div>
 
-                                    <div class="ext-note" x-show="Math.abs(catalog - Number(amount || 0)) > 0.009" x-cloak>
+                                    <div class="ext-note" x-show="noteDiffers" x-cloak>
                                         <i class="fa-solid fa-scale-balanced"></i>
                                         <span>سعر الباقة الحالي <s x-text="money(catalog) + ' ج.م'"></s> · السعر الثابت الجديد <b x-text="money(amount || 0) + ' ج.م'"></b></span>
                                     </div>

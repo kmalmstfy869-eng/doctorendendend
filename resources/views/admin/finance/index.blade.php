@@ -243,7 +243,7 @@
                                                     ج.م</span></td>
                                             <td data-label="">
                                                 <form method="POST" action="{{ route('admin.finance.destroy', $e) }}"
-                                                    onsubmit="return confirm('حذف الحركة دي نهائيًا؟')">
+                                                    data-confirm="حذف الحركة دي نهائيًا؟">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="ap-btn ap-btn--danger ap-btn--sm"><i
@@ -263,7 +263,7 @@
 
             {{-- مودال إضافة حركة --}}
 
-            <div x-data="apFinance()" data-categories="{{ json_encode($categories) }}"
+            <div x-data="apFinance" data-categories="{{ json_encode($categories) }}"
                 data-old-type="{{ old('type', 'income') }}" data-old-category="{{ old('category') }}"
                 data-has-errors="{{ $errors->financeStore->any() ? '1' : '0' }}" @ap-fin-open.window="show = true"
                 x-cloak>
@@ -300,8 +300,8 @@
                             <div class="ap-field">
                                 <label>التصنيف</label>
                                 <select name="category" x-model="category" class="ap-input" required>
-                                    <template x-for="(label, key) in cats[type]" :key="key">
-                                        <option :value="key" x-text="label" :selected="key === category">
+                                    <template x-for="c in catList" :key="c.key">
+                                        <option :value="c.key" x-text="c.label" :selected="c.key === category">
                                         </option>
                                     </template>
                                 </select>

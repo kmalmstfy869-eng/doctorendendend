@@ -5,6 +5,7 @@ function apFinance() {
         type: 'income',
         cats: { income: {}, expense: {} },
         category: '',
+        get catList() { return Object.entries(this.cats[this.type] || {}).map((e) => ({ key: e[0], label: e[1] })); },
 
         init() {
             const el = this.$el;
@@ -114,3 +115,5 @@ document.addEventListener('DOMContentLoaded', function () {
         load(buildUrl(url.searchParams.get('page')));
     });
 });
+
+document.addEventListener('alpine:init', () => window.Alpine.data('apFinance', apFinance));

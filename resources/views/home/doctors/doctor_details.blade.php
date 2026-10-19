@@ -1280,7 +1280,7 @@
     {{-- Booking JavaScript (لازم جوه section عشان يظهر) --}}
     @if ($doctor->hasFeature('booking'))
         @push('scripts')
-            <script>
+            <script nonce="{{ request()->attributes->get('csp_nonce') }}">
                 window.medBookingData = {
                     hasOldBookingData: @json(old('patient_name') !== null ||
                             old('patient_phone') !== null ||

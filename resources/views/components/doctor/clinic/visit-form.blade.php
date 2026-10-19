@@ -182,216 +182,20 @@
     </style>
 @endonce
 
-<div x-data="{
-    open: @js($visitHasErrors),
-    isEdit: @js($startEdit),
-    visitId: @js($initialVisitId),
-
-    action: @js($initialAction),
-    createAction: @js($action),
-    updateTemplate: @js($updateTemplate),
-
-    createTitle: @js($createTitle),
-    editTitle: @js($editTitle),
-
-    patientLocked: @js($isPatientLocked),
-
-    pMode: @js($initialPatientMode),
-
-    showErrors: @js($visitHasErrors),
-    errors: @js($visitErrorMap),
-
-    initialPatient: @js($initialPatient),
-
-    f: @js($initialFields),
-
-    err(key) {
-        return this.showErrors ?
-            (this.errors[key] || '') :
-            '';
-    },
-
-    blankFields() {
-        return {
-            complaint: '',
-            symptoms: '',
-            diagnosis: '',
-            required_tests: '',
-            required_radiology: '',
-            notes: '',
-            next_visit_date: '',
-            patient_name: '',
-            patient_phone: '',
-        };
-    },
-
-    grow(el) {
-        el.style.height = 'auto';
-        el.style.height = el.scrollHeight + 2 + 'px';
-    },
-
-    growAll() {
-        if (!this.$refs.form) return;
-
-        this.$refs.form
-            .querySelectorAll('textarea.bq-visit-textarea')
-            .forEach((el) => this.grow(el));
-    },
-
-    setPatient(p) {
-        const box = this.$refs.form ?
-            this.$refs.form.querySelector('[data-patient-search]') :
-            null;
-
-        if (!box) return;
-
-        const idInput =
-            box.querySelector('[data-patient-search-id]');
-
-        const selected =
-            box.querySelector('[data-patient-search-selected]');
-
-        const picker =
-            box.querySelector('[data-patient-search-picker]');
-
-        const searchInput =
-            box.querySelector('[data-patient-search-input]');
-
-        const results =
-            box.querySelector('[data-patient-search-results]');
-
-        const nameEl =
-            box.querySelector('[data-patient-search-selected-name]');
-
-        const phoneEl =
-            box.querySelector('[data-patient-search-selected-phone]');
-
-        if (idInput) {
-            idInput.value = p ? p.id : '';
-        }
-
-        if (searchInput) {
-            searchInput.value = '';
-        }
-
-        if (results) {
-            results.innerHTML = '';
-            results.classList.add('hidden');
-        }
-
-        if (nameEl) {
-            nameEl.textContent = p ? (p.name || '') : '';
-        }
-
-        if (phoneEl) {
-            phoneEl.textContent =
-                p ?
-                (p.phone || 'لا يوجد رقم هاتف') :
-                '';
-        }
-
-        if (selected) {
-            selected.classList.toggle('hidden', !p);
-        }
-
-        if (picker) {
-            picker.classList.toggle('hidden', !!p);
-        }
-    },
-
-    switchPatientMode(mode) {
-        if (
-            this.patientLocked ||
-            this.isEdit ||
-            mode === this.pMode
-        ) {
-            return;
-        }
-
-        if (mode === 'external') {
-            this.setPatient(null);
-        }
-
-        this.pMode = mode;
-    },
-
-    openCreate() {
-        this.isEdit = false;
-        this.visitId = '';
-
-        this.action = this.createAction;
-
-        this.f = this.blankFields();
-
-        this.pMode = 'registered';
-
-        this.setPatient(null);
-
-        this.showErrors = false;
-
-        this.open = true;
-
-        this.$nextTick(() => {
-            this.growAll();
-        });
-    },
-
-    openEdit(v) {
-        const next = this.blankFields();
-
-        Object.keys(next).forEach((k) => {
-            if (
-                v[k] !== null &&
-                v[k] !== undefined &&
-                v[k] !== ''
-            ) {
-                next[k] = v[k];
-            }
-        });
-
-        this.isEdit = true;
-
-        this.visitId = v.id;
-
-        this.action =
-            this.updateTemplate.replace(
-                '__VISIT__',
-                v.id
-            );
-
-        this.f = next;
-
-        if (v.patient_id) {
-            this.pMode = 'registered';
-
-            this.setPatient({
-                id: v.patient_id,
-                name: v.patient_name,
-                phone: v.patient_phone
-            });
-        } else {
-            this.pMode = 'external';
-
-            this.setPatient(null);
-        }
-
-        this.showErrors = false;
-
-        this.open = true;
-
-        this.$nextTick(() => {
-            this.growAll();
-        });
-    },
-}" x-init="if (@js($visitHasErrors)) {
-    $nextTick(() => {
-        growAll();
-
-        if (initialPatient) {
-            setPatient(initialPatient);
-        }
-    })
-}">
+<div x-data="visitForm"
+    data-open="{{ $visitHasErrors ? '1' : '0' }}"
+    data-edit="{{ $startEdit ? '1' : '0' }}"
+    data-visit-id="{{ $initialVisitId }}"
+    data-action="{{ $initialAction }}"
+    data-create-action="{{ $action }}"
+    data-update-template="{{ $updateTemplate }}"
+    data-create-title="{{ $createTitle }}"
+    data-edit-title="{{ $editTitle }}"
+    data-locked="{{ $isPatientLocked ? '1' : '0' }}"
+    data-mode="{{ $initialPatientMode }}"
+    data-errors="{{ json_encode($visitErrorMap, JSON_UNESCAPED_UNICODE) }}"
+    data-initial-patient="{{ json_encode($initialPatient, JSON_UNESCAPED_UNICODE) }}"
+    data-fields="{{ json_encode($initialFields, JSON_UNESCAPED_UNICODE) }}">
 
     @if ($showTrigger)
         <button type="button" class="btn btn-default" @click="openCreate()">
@@ -655,7 +459,7 @@
                             </label>
 
                             <textarea name="{{ $field['name'] }}" rows="3" class="field-input bq-visit-textarea mt-2"
-                                placeholder="{{ $field['placeholder'] }}" x-model="f.{{ $field['name'] }}" @input="grow($el)">{{ $initialFields[$field['name']] }}</textarea>
+                                placeholder="{{ $field['placeholder'] }}" x-model="f.{{ $field['name'] }}" @input="growEvent">{{ $initialFields[$field['name']] }}</textarea>
 
                             <p class="bq-field-error mt-2" x-show="err('{{ $field['name'] }}')">
                                 <span x-text="err('{{ $field['name'] }}')"></span>

@@ -259,7 +259,7 @@
 @endsection
 
 @push('scripts')
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         document.addEventListener('DOMContentLoaded', function() {
             const cards      = document.querySelectorAll('.category-card');
             const categories = document.querySelectorAll('.faq-category');

@@ -26,90 +26,8 @@
     @endpush
 @endonce
 
-<div x-data="{
-        open: @js($hasErrors),
-        busy: false,
-        locked: @js($locked),
-        fileName: '',
-        clientError: '',
-        fileErr: @js($bag->first('file') ?? ''),
-        patientErr: @js($bag->first('patient_id') ?? ''),
-        maxMb: @js($maxMb),
-        maxBytes: @js($maxMb * 1024 * 1024),
-        allowed: ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'],
-        initialPatient: @js($oldPatient),
-
-        init() {
-            if (this.initialPatient) {
-                this.$nextTick(() => this.setPatient(this.initialPatient));
-            }
-        },
-
-        // فحص سريع في المتصفح للتسهيل بس. الفحص الحقيقي بيتم في السيرفر.
-        pick(e) {
-            const f = e.target.files[0];
-            this.clientError = '';
-            this.fileErr = '';
-            this.fileName = '';
-            if (!f) return;
-            if (f.size > this.maxBytes) {
-                this.clientError = 'حجم الملف أكبر من ' + this.maxMb + ' ميجا.';
-                e.target.value = '';
-                return;
-            }
-            if (!this.allowed.includes(f.type)) {
-                this.clientError = 'نوع الملف غير مسموح. المسموح: PDF, JPG, PNG, WEBP.';
-                e.target.value = '';
-                return;
-            }
-            this.fileName = f.name;
-        },
-
-        openModal() {
-            this.busy = false;
-            this.fileName = '';
-            this.clientError = '';
-            this.fileErr = '';
-            this.patientErr = '';
-            this.$refs.form.reset();
-            this.setPatient(null);
-            this.open = true;
-        },
-
-        submit(e) {
-            this.patientErr = '';
-            if (!this.locked) {
-                const id = this.$refs.form.querySelector('[data-patient-search-id]');
-                if (!id || !id.value) {
-                    e.preventDefault();
-                    this.patientErr = 'اختر المريض أولًا.';
-                    return;
-                }
-            }
-            if (!this.fileName) {
-                e.preventDefault();
-                this.clientError = 'اختر ملفًا أولًا.';
-                return;
-            }
-            this.busy = true;
-        },
-
-        // نفس فكرة rxSetPatient في فورم الروشتة: بنظبط عناصر البحث الجاهزة (patient_search.js).
-        setPatient(p) {
-            const box = this.$refs.form.querySelector('[data-patient-search]');
-            if (!box) return;
-            const q = (s) => box.querySelector(s);
-            if (q('[data-patient-search-id]')) q('[data-patient-search-id]').value = p ? p.id : '';
-            if (q('[data-patient-search-input]')) q('[data-patient-search-input]').value = '';
-            const results = q('[data-patient-search-results]');
-            if (results) { results.innerHTML = ''; results.classList.add('hidden'); }
-            if (q('[data-patient-search-selected-name]')) q('[data-patient-search-selected-name]').textContent = p ? (p.name || '') : '';
-            if (q('[data-patient-search-selected-phone]')) q('[data-patient-search-selected-phone]').textContent = p ? (p.phone || 'لا يوجد رقم هاتف') : '';
-            if (q('[data-patient-search-selected]')) q('[data-patient-search-selected]').classList.toggle('hidden', !p);
-            if (q('[data-patient-search-picker]')) q('[data-patient-search-picker]').classList.toggle('hidden', !!p);
-        },
-    }"
-    @pf-upload-open.window="openModal()">
+<div x-data="pfUpload" data-open="{{ $hasErrors ? '1' : '0' }}" data-locked="{{ $locked ? '1' : '0' }}" data-file-err="{{ $bag->first('file') ?? '' }}" data-patient-err="{{ $bag->first('patient_id') ?? '' }}" data-max-mb="{{ $maxMb }}" data-initial-patient="{{ json_encode($oldPatient, JSON_UNESCAPED_UNICODE) }}"
+    @pf-upload-open.window="openModal">
 
     <div x-cloak x-show="open" x-transition.opacity :class="{ 'open': open }" class="modal-overlay"
         @click.self="open = false" @keydown.escape.window="open = false">
@@ -130,7 +48,7 @@
             </div>
 
             <form x-ref="form" method="POST" action="{{ $action }}" enctype="multipart/form-data"
-                @submit="submit($event)">
+                @submit="submit">
                 @csrf
 
                 @if ($locked)
@@ -196,14 +114,14 @@
 
                     <label class="pf-drop">
                         <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
-                            @change="pick($event)">
+                            @change="pick">
                         <i data-lucide="paperclip" class="size-5"></i>
-                        <span class="pf-drop__text" x-text="fileName || 'اضغط لاختيار ملف'"></span>
+                        <span class="pf-drop__text" x-text="dropText"></span>
                         <span class="pf-drop__hint">PDF, JPG, PNG, WEBP — حتى {{ $maxMb }} ميجا</span>
                     </label>
 
-                    <p class="bq-field-error mt-2" x-show="clientError || fileErr">
-                        <span x-text="clientError || fileErr"></span>
+                    <p class="bq-field-error mt-2" x-show="hasErr">
+                        <span x-text="errText"></span>
                     </p>
                 </div>
 

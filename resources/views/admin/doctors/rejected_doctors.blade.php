@@ -237,7 +237,7 @@
                                         <form
                                             action="{{ route('admin.rejected_doctor.restore', $doctor->id) }}"
                                             method="POST"
-                                            onsubmit="return confirm('هل أنت متأكد من اعاده الدكتور وظهوره في الموقع؟')"
+                                            data-confirm="هل أنت متأكد من اعاده الدكتور وظهوره في الموقع؟"
                                         >
 
                                             @csrf
@@ -257,7 +257,7 @@
                                         <form
                                             action="{{ route('admin.rejected_doctors.destroy', $doctor->id) }}"
                                             method="POST"
-                                            onsubmit="return confirm('هل أنت متأكد من حذف هذا الطبيب نهائيا؟')"
+                                            data-confirm="هل أنت متأكد من حذف هذا الطبيب نهائيا؟"
                                         >
 
                                             @csrf

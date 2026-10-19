@@ -1,5 +1,6 @@
 (() => {
     'use strict';
+    const reg = (n, f) => document.addEventListener('alpine:init', () => window.Alpine.data(n, f));
 
     const parse = (v, fb) => { try { return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
     const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
@@ -26,10 +27,12 @@
         },
         setUnits(n) { this.units = this.clampUnits(n); this.onConfig(); },
         setPeriod(k) { this.period = k; this.onConfig(); },
+        syncBody() { document.body.style.overflow = this.show ? 'hidden' : ''; },
+        initialOf(d) { return d && d.name ? String(d.name).charAt(0) : ''; },
     });
 
     /* ---------------- إضافة ---------------- */
-    window.apExtAdd = () => ({
+    reg('apExtAdd', () => ({
         ...common(),
         show: false, busy: false,
         cfg: { plans: [], unit_gb: 25, max_units: 20, base_gb: 25 },
@@ -59,15 +62,21 @@
         get plan() { return this.planOf(this.period); },
         get catalog() { return this.plan ? round2(this.plan.price * this.units) : 0; },
         get end() { return this.plan ? addDays(this.start, this.plan.days) : ''; },
+        get hasQuota() { return !!this.doctor && this.doctor.quota_gb !== undefined; },
+        get amountDiffers() { return !!this.plan && this.amount !== '' && Math.abs(Number(this.amount) - this.catalog) > 0.009; },
+        get amountIsLower() { return Number(this.amount) < this.catalog; },
+        get amountGap() { return Math.abs(Number(this.amount) - this.catalog); },
 
         onConfig() { this.amount = this.catalog; },
         open(detail) {
+            if (typeof detail === 'string') detail = { period: detail };
             this.busy = false;
             if (detail && detail.period && this.planOf(detail.period)) { this.period = detail.period; this.onConfig(); }
             this.show = true;
             if (!this.doctor) this.search();
         },
         pick(d) { this.doctor = d; this.results = []; this.q = ''; this.searched = false; },
+        clearDoctor() { this.doctor = null; this.search(); },
 
         async search() {
             if (!this.searchUrl) return;
@@ -88,10 +97,10 @@
                 this.results = []; this.searched = true; this.loading = false;
             }
         },
-    });
+    }));
 
     /* ---------------- تعديل (الحساب النهائي على السيرفر، ده عرض فقط) ---------------- */
-    window.apExtChange = () => ({
+    reg('apExtChange', () => ({
         ...common(),
         show: false, busy: false,
         cfg: { plans: [], unit_gb: 25, max_units: 20, base_gb: 25 },
@@ -125,6 +134,8 @@
         onPrice() { this.collected = this.due; },
 
         open(s, old) {
+            if (typeof s === 'string') s = parse(s, null);
+            if (!s) return;
             this.sub = s; this.busy = false;
             this.period = (old && old.period) || s.period;
             this.units = this.clampUnits((old && old.units) || s.units);
@@ -133,10 +144,10 @@
             if (old && old.collected !== undefined && old.collected !== '') this.collected = Number(old.collected);
             this.show = true;
         },
-    });
+    }));
 
     /* ---------------- تجديد ---------------- */
-    window.apExtRenew = () => ({
+    reg('apExtRenew', () => ({
         ...common(),
         show: false, busy: false,
         cfg: { plans: [], unit_gb: 25, max_units: 20, base_gb: 25 },
@@ -159,6 +170,8 @@
             const u = this.sub.running ? this.sub.units : this.units;
             return p ? round2(p.price * u) : 0;
         },
+        get catalogDiffers() { return Math.abs(this.catalog - Number(this.amount)) > 0.009; },
+        get noteDiffers() { return Math.abs(this.catalog - Number(this.amount || 0)) > 0.009; },
         get days() {
             const p = this.sub && this.sub.running ? this.planOf(this.sub.period) : this.plan;
             return p ? p.days : 0;
@@ -176,6 +189,8 @@
         },
 
         open(s, old) {
+            if (typeof s === 'string') s = parse(s, null);
+            if (!s) return;
             this.sub = s; this.busy = false;
             this.period = (old && old.period) || s.period;
             this.units = this.clampUnits((old && old.units) || s.units);
@@ -183,7 +198,7 @@
             this.amount = (old && old.amount !== undefined && old.amount !== '') ? old.amount : s.price;
             this.show = true;
         },
-    });
+    }));
 
     /* ---------------- بحث لايف + تبويبات + ترقيم ---------------- */
     const boot = () => {

@@ -301,7 +301,7 @@
 
                                             {{-- حذف --}}
                                             <form action="{{ route('admin.doctor.destroy', $doctor->id) }}" method="POST"
-                                                onsubmit="return confirm('هل أنت متأكد من حذف هذا الطبيب؟')">
+                                                data-confirm="هل أنت متأكد من حذف هذا الطبيب؟">
 
                                                 @csrf
 

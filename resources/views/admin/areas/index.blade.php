@@ -272,7 +272,7 @@
 
                                             {{-- حذف --}}
                                             <form action="{{ route('admin.areas.destroy', $area->id) }}" method="POST"
-                                                onsubmit="return confirm('هل أنت متأكد من حذف هذه المنطقة نهائيًا؟')">
+                                                data-confirm="هل أنت متأكد من حذف هذه المنطقة نهائيًا؟">
 
                                                 @csrf
                                                 @method('DELETE')

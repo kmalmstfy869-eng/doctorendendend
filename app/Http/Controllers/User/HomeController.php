@@ -3,11 +3,9 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\Area;
-use App\Models\Doctor;
 use App\Models\SiteVisitStat;
-use App\Models\Specialties;
 use App\Services\SiteVisitTracker;
+use App\Support\PublicData;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,26 +17,15 @@ class HomeController extends Controller
         $favoriteIds = $request->user()
             ? $request->user()->favoriteDoctors()->pluck('doctors.id')->all()
             : [];
-        $specialties = Specialties::orderBy('sort_order')->take(8)->get();
+        $specialties = PublicData::specialties()->take(4);
 
-        $areas = Area::select('id', 'name')->get();
+        $areas = PublicData::areas();
 
-        $doctors = Doctor::with([
-            'user',
-            'area',
-            'specialty',
-            'rating',
-            'subscription.plan',
-        ])
-            ->active()
-            ->doctors()
-            ->orderByPlan()
-            ->take(4)
-            ->get();
+        $doctors = PublicData::homeDoctors();
 
         return view(
             'home.index',
-            compact('specialties', 'doctors', 'areas','favoriteIds')
+            compact('specialties', 'doctors', 'areas', 'favoriteIds')
         );
     }
 

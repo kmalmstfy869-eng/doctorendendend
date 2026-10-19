@@ -135,7 +135,7 @@
                             @if ($doctor->doctor_image)
                                 <form method="POST" action="{{ route('admin.doctor.deleteImage', $doctor) }}"
                                     class="delete-profile-image-form"
-                                    onsubmit="return confirm('هل أنت متأكد من حذف صورة الطبيب؟')">
+                                    data-confirm="هل أنت متأكد من حذف صورة الطبيب؟">
 
                                     @csrf
 
@@ -1244,7 +1244,7 @@
                         @if ($isCurrentlySubscribed)
                             <form method="POST" action="{{ route('admin.doctor.cancelSubscription', $doctor) }}"
                                 class="cancel-subscription-form"
-                                onsubmit="return confirm('هل أنت متأكد من إلغاء اشتراك الطبيب؟')">
+                                data-confirm="هل أنت متأكد من إلغاء اشتراك الطبيب؟">
 
                                 @csrf
 

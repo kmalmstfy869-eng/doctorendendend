@@ -655,7 +655,7 @@
                                                         <form
                                                             method="POST"
                                                             action="{{ route('clinic.payments.destroy', $row->row_id) }}"
-                                                            onsubmit="return confirm('حذف هذا السجل؟')"
+                                                            data-confirm="حذف هذا السجل؟"
                                                         >
 
                                                             @csrf
@@ -931,7 +931,7 @@
                                     <form
                                         method="POST"
                                         action="{{ route('clinic.payments.destroy', $row->row_id) }}"
-                                        onsubmit="return confirm('حذف هذا السجل؟')"
+                                        data-confirm="حذف هذا السجل؟"
                                     >
 
                                         @csrf
@@ -1201,7 +1201,7 @@
     <script src="{{ asset('js/clinic/patient_search.js') }}"></script>
 
     {{-- مودال تعديل الدفع بيحتاج نفس الإعدادات المستخدمة في صفحة الحجوزات --}}
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         window.BookingPageConfig = window.BookingPageConfig || {
             csrfToken: @json(csrf_token()),
             bookingsBaseUrl: @json(url('/clinic/bookings')),

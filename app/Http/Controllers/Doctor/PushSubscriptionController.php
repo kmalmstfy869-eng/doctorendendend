@@ -16,10 +16,7 @@ class PushSubscriptionController extends Controller
     public function status(Request $request)
     {
         $data = $request->validate([
-            'endpoint' => [
-                'required',
-                'string',
-            ],
+            'endpoint' => ['required', 'string', 'url:https', 'max:1024'],
         ]);
 
         $subscription = $request->user()
@@ -63,25 +60,21 @@ class PushSubscriptionController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'endpoint' => [
-                'required',
-                'string',
-            ],
+            'endpoint' => ['required', 'string', 'url:https', 'max:1024'],
 
             'keys.p256dh' => [
                 'required',
                 'string',
+                'max:255',
             ],
 
             'keys.auth' => [
                 'required',
                 'string',
+                'max:255',
             ],
 
-            'contentEncoding' => [
-                'nullable',
-                'string',
-            ],
+            'contentEncoding' => ['nullable', 'in:aes128gcm,aesgcm'],
         ]);
 
         $user = $request->user();
@@ -93,64 +86,15 @@ class PushSubscriptionController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $subscription = $user
-            ->pushSubscriptions()
-            ->where('endpoint', $data['endpoint'])
-            ->first();
+        $subscription = $user->updatePushSubscription(
+            $data['endpoint'],
+            $data['keys']['p256dh'],
+            $data['keys']['auth'],
+            $data['contentEncoding'] ?? null
+        );
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | الجهاز موجود
-        |--------------------------------------------------------------------------
-        */
-
-        if ($subscription) {
-
-            $subscription->public_key =
-                $data['keys']['p256dh'];
-
-            $subscription->auth_token =
-                $data['keys']['auth'];
-
-            $subscription->content_encoding =
-                $data['contentEncoding'] ?? null;
-
-            $subscription->is_active = true;
-
-            $subscription->save();
-
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | الجهاز غير موجود
-        |--------------------------------------------------------------------------
-        */
-
-        else {
-
-            $subscription =
-                $user->pushSubscriptions()->create([
-
-                    'endpoint' =>
-                        $data['endpoint'],
-
-                    'public_key' =>
-                        $data['keys']['p256dh'],
-
-                    'auth_token' =>
-                        $data['keys']['auth'],
-
-                    'content_encoding' =>
-                        $data['contentEncoding'] ?? null,
-
-                    'is_active' =>
-                        true,
-
-                ]);
-        }
-
+        $subscription->is_active = true;
+        $subscription->save();
 
         return response()->json([
             'success' => true,
@@ -170,10 +114,7 @@ class PushSubscriptionController extends Controller
     public function disable(Request $request)
     {
         $data = $request->validate([
-            'endpoint' => [
-                'required',
-                'string',
-            ],
+            'endpoint' => ['required', 'string', 'url:https', 'max:1024'],
         ]);
 
 

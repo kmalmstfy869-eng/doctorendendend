@@ -195,14 +195,14 @@
                                                 @if ($canUpgrade)
                                                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm"
                                                         data-sub="{{ $payload }}"
-                                                        @click="$dispatch('ap-sub-change-open', JSON.parse($el.dataset.sub))">
+                                                        @click="$dispatch('ap-sub-change-open', $el.dataset.sub)">
                                                         <i class="fa-solid fa-arrow-up-right-dots"></i> ترقية الباقة
                                                     </button>
                                                 @endif
                                                 <button type="button"
                                                     class="ap-btn ap-btn--sm {{ $st === 'ok' ? 'ap-btn--ghost' : 'ap-btn--primary' }}"
                                                     data-sub="{{ $payload }}"
-                                                    @click="$dispatch('ap-sub-renew-open', JSON.parse($el.dataset.sub))">
+                                                    @click="$dispatch('ap-sub-renew-open', $el.dataset.sub)">
                                                     <i class="fa-solid fa-rotate"></i> تجديد
                                                 </button>
                                             </div>
@@ -218,7 +218,7 @@
         </div>
 
         {{-- =================== مودال: إضافة اشتراك =================== --}}
-        <div x-data="apSubAdd()" data-plans="{{ json_encode($plans) }}"
+        <div x-data="apSubAdd" data-plans="{{ json_encode($plans) }}"
             data-search-url="{{ route('admin.subscriptions.doctors') }}" data-today="{{ $today }}"
             data-has-errors="{{ $errors->subAdd->any() ? '1' : '0' }}" data-old-doctor-id="{{ old('doctor_id') }}"
             data-old-doctor-name="{{ old('doctor_name') }}" data-old-plan="{{ old('plan_id') }}"
@@ -248,10 +248,10 @@
                             <label>الطبيب</label>
 
                             <div class="sub-picked" x-show="doctor">
-                                <span class="sub-avatar" x-text="doctor ? (doctor.name || '').charAt(0) : ''"></span>
+                                <span class="sub-avatar" x-text="doctor ? initial(doctor.name) : ''"></span>
                                 <strong x-text="doctor ? 'د. ' + doctor.name : ''"></strong>
                                 <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm"
-                                    @click="doctor = null; search()">تغيير</button>
+                                    @click="clearDoctor()">تغيير</button>
                             </div>
 
                             <div x-show="!doctor" class="sub-search">
@@ -261,10 +261,10 @@
                                 <div class="sub-search__list" x-show="results.length">
                                     <template x-for="d in results" :key="d.id">
                                         <button type="button" class="sub-search__item" @click="pick(d)">
-                                            <span class="sub-avatar" x-text="(d.name || '').charAt(0)"></span>
+                                            <span class="sub-avatar" x-text="initial(d.name)"></span>
                                             <span>
                                                 <strong x-text="'د. ' + d.name"></strong>
-                                                <small x-text="[d.specialty, d.phone].filter(Boolean).join(' • ')"></small>
+                                                <small x-text="metaLabel(d)"></small>
                                             </span>
                                         </button>
                                     </template>
@@ -279,15 +279,15 @@
                             <div class="plan-grid">
                                 <template x-for="p in plans" :key="p.id">
                                     <button type="button" class="plan-card"
-                                        :class="{ 'is-selected': String(p.id) === String(planId) }"
-                                        @click="planId = String(p.id); onPlan()">
+                                        :class="{ 'is-selected': str(p.id) === str(planId) }"
+                                        @click="pickPlan(p)">
                                         <span class="plan-card__check"><i class="fa-solid fa-check"></i></span>
                                         <span class="plan-card__name" x-text="p.name"></span>
                                         <span class="plan-card__dur"><i class="fa-regular fa-calendar"></i> <span
                                                 x-text="dur(p.duration)"></span></span>
                                         <span class="plan-card__price"><b x-text="money(p.price)"></b> <small>ج.م</small></span>
                                         <span class="plan-card__per"
-                                            x-text="'≈ ' + money(p.price / Math.max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
+                                            x-text="'≈ ' + money(p.price / max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
                                     </button>
                                 </template>
                             </div>
@@ -305,7 +305,7 @@
 
                         {{-- تنبيه اختلاف السعر --}}
                         <div class="sub-paynote" style="grid-column:1/-1"
-                            x-show="plan && amount !== '' && amount !== null && Math.abs(Number(amount) - Number(plan.price)) > 0.009"
+                            x-show="plan && amount !== '' && amount !== null && abs(num(amount) - num(plan.price)) > 0.009"
                             x-transition x-cloak>
                             <div class="sub-paynote__icon"><i class="fa-solid fa-scale-balanced"></i></div>
                             <div class="sub-paynote__body">
@@ -316,10 +316,10 @@
                                 </div>
                             </div>
                             <span class="sub-paynote__tag"
-                                :class="plan && Number(amount) < Number(plan.price) ? 'is-disc' : 'is-extra'"
-                                x-text="plan ? (Number(amount) < Number(plan.price)
-                                    ? 'خصم ' + money(Number(plan.price) - Number(amount)) + ' ج.م'
-                                    : 'زيادة ' + money(Number(amount) - Number(plan.price)) + ' ج.م') : ''"></span>
+                                :class="plan && num(amount) < num(plan.price) ? 'is-disc' : 'is-extra'"
+                                x-text="plan ? (num(amount) < num(plan.price)
+                                    ? 'خصم ' + money(num(plan.price) - num(amount)) + ' ج.م'
+                                    : 'زيادة ' + money(num(amount) - num(plan.price)) + ' ج.م') : ''"></span>
                         </div>
 
                         <div class="ap-field" style="grid-column:1/-1">
@@ -347,7 +347,7 @@
         </div>
 
         {{-- =================== مودال: ترقية الباقة =================== --}}
-        <div x-data="apSubChange()" data-plans="{{ json_encode($plans) }}" data-today="{{ $today }}"
+        <div x-data="apSubChange" data-plans="{{ json_encode($plans) }}" data-today="{{ $today }}"
             data-has-errors="{{ $errors->subChange->any() ? '1' : '0' }}"
             data-reopen="{{ json_encode($reopenChange, JSON_UNESCAPED_UNICODE) }}" data-old-plan="{{ old('plan_id') }}"
             @ap-sub-change-open.window="open($event.detail)" x-cloak>
@@ -380,7 +380,7 @@
                             </div>
 
                             {{-- لو الباقة الحالية مدفوعة بسعر مختلف --}}
-                            <div class="sub-paynote is-soft" x-show="Math.abs(Number(sub.paid) - Number(sub.plan_price)) > 0.009" x-cloak>
+                            <div class="sub-paynote is-soft" x-show="abs(num(sub.paid) - num(sub.plan_price)) > 0.009" x-cloak>
                                 <div class="sub-paynote__icon"><i class="fa-solid fa-circle-info"></i></div>
                                 <div class="sub-paynote__body">
                                     <strong>الباقة الحالية مدفوعة بسعر مختلف عن سعرها الأصلي</strong>
@@ -398,13 +398,13 @@
                                         <template x-for="p in plans" :key="p.id">
                                             <button type="button" class="plan-card plan-card--tiered"
                                                 :class="{
-                                                    'is-selected': String(p.id) === String(planId),
+                                                    'is-selected': str(p.id) === str(planId),
                                                     'is-current': isCurrent(p),
                                                     'is-lower': isLower(p),
                                                     'is-up': isUp(p)
                                                 }"
                                                 :disabled="!isUp(p)"
-                                                @click="if (isUp(p)) { planId = String(p.id); onPlan(); }">
+                                                @click="choose(p)">
                                                 <span class="plan-card__check"><i class="fa-solid fa-check"></i></span>
 
                                                 {{-- شريط الحالة: مساحة مستقلة أعلى البطاقة (مش فوق المحتوى) --}}
@@ -425,7 +425,7 @@
                                                     <span class="plan-card__price"><b x-text="money(p.price)"></b>
                                                         <small>ج.م</small></span>
                                                     <span class="plan-card__per"
-                                                        x-text="'≈ ' + money(p.price / Math.max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
+                                                        x-text="'≈ ' + money(p.price / max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
                                                 </span>
 
                                                 <span class="plan-card__reason" x-show="isLower(p)" x-text="lockReason(p)"></span>
@@ -475,7 +475,7 @@
         </div>
 
         {{-- =================== مودال: تجديد =================== --}}
-        <div x-data="apSubRenew()" data-plans="{{ json_encode($plans) }}" data-today="{{ $today }}"
+        <div x-data="apSubRenew" data-plans="{{ json_encode($plans) }}" data-today="{{ $today }}"
             data-has-errors="{{ $errors->subRenew->any() ? '1' : '0' }}"
             data-reopen="{{ json_encode($reopenRenew, JSON_UNESCAPED_UNICODE) }}" data-old-plan="{{ old('plan_id') }}"
             data-old-start="{{ old('start_date') }}" data-old-amount="{{ old('amount') }}"
@@ -515,8 +515,8 @@
                                     <div class="plan-grid">
                                         <template x-for="p in plans" :key="p.id">
                                             <button type="button" class="plan-card"
-                                                :class="{ 'is-selected': String(p.id) === String(planId) }"
-                                                @click="planId = String(p.id); onPlan()">
+                                                :class="{ 'is-selected': str(p.id) === str(planId) }"
+                                                @click="pickPlan(p)">
                                                 <span class="plan-card__check"><i class="fa-solid fa-check"></i></span>
                                                 <span class="plan-card__name" x-text="p.name"></span>
                                                 <span class="plan-card__dur"><i class="fa-regular fa-calendar"></i> <span
@@ -524,7 +524,7 @@
                                                 <span class="plan-card__price"><b x-text="money(p.price)"></b>
                                                     <small>ج.م</small></span>
                                                 <span class="plan-card__per"
-                                                    x-text="'≈ ' + money(p.price / Math.max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
+                                                    x-text="'≈ ' + money(p.price / max(1, p.duration / 30)) + ' ج.م / شهر'"></span>
                                             </button>
                                         </template>
                                     </div>
@@ -542,7 +542,7 @@
 
                                 {{-- تنبيه اختلاف السعر --}}
                                 <div class="sub-paynote" style="grid-column:1/-1"
-                                    x-show="plan && amount !== '' && amount !== null && Math.abs(Number(amount) - Number(plan.price)) > 0.009"
+                                    x-show="plan && amount !== '' && amount !== null && abs(num(amount) - num(plan.price)) > 0.009"
                                     x-transition x-cloak>
                                     <div class="sub-paynote__icon"><i class="fa-solid fa-scale-balanced"></i></div>
                                     <div class="sub-paynote__body">
@@ -553,10 +553,10 @@
                                         </div>
                                     </div>
                                     <span class="sub-paynote__tag"
-                                        :class="plan && Number(amount) < Number(plan.price) ? 'is-disc' : 'is-extra'"
-                                        x-text="plan ? (Number(amount) < Number(plan.price)
-                                            ? 'خصم ' + money(Number(plan.price) - Number(amount)) + ' ج.م'
-                                            : 'زيادة ' + money(Number(amount) - Number(plan.price)) + ' ج.م') : ''"></span>
+                                        :class="plan && num(amount) < num(plan.price) ? 'is-disc' : 'is-extra'"
+                                        x-text="plan ? (num(amount) < num(plan.price)
+                                            ? 'خصم ' + money(num(plan.price) - num(amount)) + ' ج.م'
+                                            : 'زيادة ' + money(num(amount) - num(plan.price)) + ' ج.م') : ''"></span>
                                 </div>
 
                                 <div class="ap-field" style="grid-column:1/-1">

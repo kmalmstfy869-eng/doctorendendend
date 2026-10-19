@@ -50,7 +50,7 @@
                     {{-- الصورة تتفتح في Viewer، والـ PDF في تبويب جديد (أأمن وأضمن على الموبايل) --}}
                     @if ($file->is_image)
                         <button type="button" class="btn btn-default btn-sm"
-                            @click="$dispatch('pf-view', @js(['name' => $file->original_name, 'url' => $viewUrl, 'download' => $downloadUrl]))">
+                            data-file="{{ json_encode(['name' => $file->original_name, 'url' => $viewUrl, 'download' => $downloadUrl], JSON_UNESCAPED_UNICODE) }}" @click="$dispatch('pf-view', $el.dataset.file)">
                             <i data-lucide="eye" class="size-4"></i>
                             عرض
                         </button>
@@ -68,7 +68,7 @@
                     </a>
 
                     <form method="POST" action="{{ route('clinic.files.destroy', $file) }}"
-                        onsubmit="return confirm('حذف هذا الملف نهائيًا؟')">
+                        data-confirm="حذف هذا الملف نهائيًا؟">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-outline btn-sm">

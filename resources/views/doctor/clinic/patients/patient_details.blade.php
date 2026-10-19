@@ -697,7 +697,7 @@
                                                 <div class="bq-no-print flex shrink-0 flex-wrap items-center gap-2">
 
                                                     <button type="button" class="btn btn-default btn-sm"
-                                                        @click="openEdit(@js($visitPayload))">
+                                                        data-edit-payload="{{ json_encode($visitPayload, JSON_UNESCAPED_UNICODE) }}" @click="openEdit($el.dataset.editPayload)">
 
                                                         <i data-lucide="pencil" class="size-4"></i>
 
@@ -718,7 +718,7 @@
 
 
                                                     <form method="POST" action="{{ route('clinic.visit.destroy', $visit) }}"
-                                                        onsubmit="return confirm('حذف هذه الزياره نهائيًا؟')">
+                                                        data-confirm="حذف هذه الزياره نهائيًا؟">
 
                                                         @csrf
                                                         @method('DELETE')
@@ -1013,7 +1013,7 @@
                                                 <div class="bq-no-print flex flex-wrap items-center gap-2">
 
                                                     <button type="button" class="btn btn-default btn-sm"
-                                                        @click="$dispatch('bq-rx-edit', @js($rxPayload))">
+                                                        data-edit-payload="{{ json_encode($rxPayload, JSON_UNESCAPED_UNICODE) }}" @click="$dispatch('bq-rx-edit', $el.dataset.editPayload)">
 
                                                         <i data-lucide="pencil" class="size-4"></i>
 
@@ -1034,7 +1034,7 @@
 
                                                     <form method="POST"
                                                         action="{{ route('clinic.prescriptions.destroy', $rx) }}"
-                                                        onsubmit="return confirm('حذف هذه الروشتة نهائيًا؟')">
+                                                        data-confirm="حذف هذه الروشتة نهائيًا؟">
 
                                                         @csrf
                                                         @method('DELETE')
@@ -1352,7 +1352,7 @@
                                                     {{-- حذف الحجز --}}
                                                     <form method="POST"
                                                         action="{{ route('clinic.bookings.destroy', $booking) }}"
-                                                        onsubmit="return confirm('حذف هذا الحجز نهائيًا؟')">
+                                                        data-confirm="حذف هذا الحجز نهائيًا؟">
 
                                                         @csrf
                                                         @method('DELETE')
@@ -1530,7 +1530,7 @@
 
                                                     <form method="POST"
                                                         action="{{ route('clinic.payments.destroy', $row->row_id) }}"
-                                                        onsubmit="return confirm('حذف هذا السجل؟')">
+                                                        data-confirm="حذف هذا السجل؟">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-icon btn-destructive"
@@ -1653,7 +1653,7 @@
 
                                                     <form action="{{ route('clinic.patient.notes.destroy', $note) }}"
                                                         method="POST"
-                                                        onsubmit="return confirm('هل أنت متأكد من حذف هذه الملاحظة؟');">
+                                                        data-confirm="هل أنت متأكد من حذف هذه الملاحظة؟">
                                                         @csrf
                                                         @method('DELETE')
 
@@ -1741,7 +1741,7 @@
         <script src="{{ asset('js/clinic/clinic-payments.js') }}"></script>
 
 
-        <script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             document.addEventListener('DOMContentLoaded', function() {
 
                 /*

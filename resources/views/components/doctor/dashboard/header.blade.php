@@ -6,7 +6,7 @@
 
     <div class="header-info">
 
-        <button class="mobile-menu" type="button" onclick="openSidebar()" aria-label="فتح القائمة">
+        <button class="mobile-menu" type="button" data-action="openSidebar" aria-label="فتح القائمة">
 
             <i class="fa-solid fa-bars"></i>
 
@@ -39,7 +39,7 @@
 
         {{-- DARK MODE --}}
 
-        <button class="top-btn" type="button" id="themeButton" onclick="toggleDark()" title="الوضع الليلي"
+        <button class="top-btn" type="button" id="themeButton" data-action="toggleDark" title="الوضع الليلي"
             aria-label="تغيير الوضع">
 
             ☾

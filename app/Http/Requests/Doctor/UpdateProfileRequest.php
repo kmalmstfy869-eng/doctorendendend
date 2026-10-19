@@ -70,6 +70,7 @@ class UpdateProfileRequest extends FormRequest
             'google_maps_url' => [
                 'nullable',
                 'string',
+                'url',
                 'max:1000',
             ],
 
@@ -197,6 +198,8 @@ class UpdateProfileRequest extends FormRequest
             'working_hours.max' => 'مواعيد العمل يجب ألا تتجاوز 255 حرفًا.',
 
             'google_maps_url.string' => 'رابط Google Maps يجب أن يكون نصًا.',
+
+            'google_maps_url.url' => 'رابط Google Maps غير صحيح.',
             'google_maps_url.max' => 'رابط Google Maps يجب ألا يتجاوز 1000 حرف.',
 
             /*
@@ -213,7 +216,6 @@ class UpdateProfileRequest extends FormRequest
             | الخدمات
             |--------------------------------------------------------------------------
             */
-
 
             'services.json' => 'بيانات الخدمات غير صحيحة.',
 

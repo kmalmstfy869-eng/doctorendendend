@@ -415,7 +415,7 @@
 
                                 <form action="{{ route('admin.ratings.destroy', $review->id) }}"
                                     method="POST"
-                                    onsubmit="return confirm('هل أنت متأكد من حذف هذا التقييم؟');">
+                                    data-confirm="هل أنت متأكد من حذف هذا التقييم؟">
 
                                     @csrf
 

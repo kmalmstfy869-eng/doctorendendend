@@ -61,7 +61,7 @@
 
                         @if ($notification->is_read)
                             <button type="button" class="notification-read"
-                                onclick="event.preventDefault(); event.stopPropagation(); showToast('تم تعليم الإشعار كمقروء')"
+                                data-action="showToast" data-arg="تم تعليم الإشعار كمقروء" data-stop
                                 title="تعليم كمقروء">
                                 ✓
                             </button>

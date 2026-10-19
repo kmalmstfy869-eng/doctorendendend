@@ -66,7 +66,7 @@
 
     @push('extra_java')
         <script src="{{ asset('js/clinic/live_search.js') }}"></script>
-        <script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             document.addEventListener('DOMContentLoaded', function() {
                 if (window.lucide) {
                     window.lucide.createIcons();

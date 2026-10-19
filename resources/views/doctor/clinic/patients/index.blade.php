@@ -140,7 +140,7 @@
                                     @unless ((bool) Auth::user()?->doctorAssistant)
                                         <form method="POST" action="{{ route('clinic.patient.destroy', $patient) }}"
                                             class="inline"
-                                            onsubmit="return confirm('هل أنت متأكد من حذف ملف المريض؟ سيتم حذف بياناته المرتبطة بالعيادة أيضًا .');">
+                                            data-confirm="هل أنت متأكد من حذف ملف المريض؟ سيتم حذف بياناته المرتبطة بالعيادة أيضًا .">
 
                                             @csrf
                                             @method('DELETE')
@@ -351,7 +351,7 @@
     </main>
 
     @push('extra_java')
-        <script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             window.PatientsPageConfig = {
                 openModal: @json($openModal),
             };

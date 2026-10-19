@@ -268,7 +268,7 @@
         </div>
     </div>
 
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         (function() {
             var form = document.getElementById('closeSlotsForm');
             var bulkBtn = document.getElementById('bulkCloseBtn');

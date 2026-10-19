@@ -50,7 +50,7 @@
                         <div class="bq-no-print flex flex-wrap items-center gap-2">
 
                             <button type="button" class="btn btn-default btn-sm"
-                                @click="$dispatch('bq-rx-edit', @js($rx->editPayload()))">
+                                data-edit-payload="{{ json_encode($rx->editPayload(), JSON_UNESCAPED_UNICODE) }}" @click="$dispatch('bq-rx-edit', $el.dataset.editPayload)">
                                 <i data-lucide="pencil" class="size-4"></i>
                                 تعديل الروشتة
                             </button>
@@ -62,7 +62,7 @@
                             </button>
 
                             <form method="POST" action="{{ route('clinic.prescriptions.destroy', $rx) }}"
-                                onsubmit="return confirm('حذف هذه الروشتة نهائيًا؟')">
+                                data-confirm="حذف هذه الروشتة نهائيًا؟">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-outline btn-sm">

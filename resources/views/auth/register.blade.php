@@ -283,7 +283,7 @@
 
                                     <input type="email" id="registerEmail" name="email" value="{{ old('email') }}"
                                         placeholder="example@email.com" autocomplete="username" required
-                                        oninput="this.value = this.value.toLowerCase()">
+                                        data-lowercase>
 
                                 </div>
 

@@ -26,7 +26,7 @@
         <form method="GET" class="ap-filters">
             <div class="ap-field">
                 <label>الحالة</label>
-                <select name="status" class="ap-input" onchange="this.form.submit()">
+                <select name="status" class="ap-input" data-autosubmit>
                     <option value="">الكل</option>
                     <option value="success" @selected($status === 'success')>ناجح</option>
                     <option value="partial" @selected($status === 'partial')>جزئي</option>
@@ -36,11 +36,11 @@
             </div>
             <div class="ap-field">
                 <label>من</label>
-                <input type="date" name="from" value="{{ $from }}" class="ap-input" onchange="this.form.submit()">
+                <input type="date" name="from" value="{{ $from }}" class="ap-input" data-autosubmit>
             </div>
             <div class="ap-field">
                 <label>إلى</label>
-                <input type="date" name="to" value="{{ $to }}" class="ap-input" onchange="this.form.submit()">
+                <input type="date" name="to" value="{{ $to }}" class="ap-input" data-autosubmit>
             </div>
             <a href="{{ route('admin.storage.runs') }}" class="ap-btn ap-btn--ghost">مسح الفلاتر</a>
         </form>

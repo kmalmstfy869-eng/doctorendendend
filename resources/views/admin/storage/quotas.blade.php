@@ -41,7 +41,7 @@
             </div>
             <div class="ap-field">
                 <label>الاستهلاك</label>
-                <select name="limit" id="f-limit" class="ap-input" onchange="this.form.submit()">
+                <select name="limit" id="f-limit" class="ap-input" data-autosubmit>
                     <option value="">الكل</option>
                     <option value="attention" @selected($limit === 'attention')>قرب من الحد أو ممتلئ</option>
                     <option value="near" @selected($limit === 'near')>قرب من الحد</option>
@@ -50,7 +50,7 @@
             </div>
             <div class="ap-field">
                 <label>الترتيب</label>
-                <select name="sort" id="f-sort" class="ap-input" onchange="this.form.submit()">
+                <select name="sort" id="f-sort" class="ap-input" data-autosubmit>
                     <option value="percent" @selected($sort === 'percent')>نسبة الاستهلاك</option>
                     <option value="used" @selected($sort === 'used')>المساحة المستخدمة</option>
                     <option value="name" @selected($sort === 'name')>الاسم</option>

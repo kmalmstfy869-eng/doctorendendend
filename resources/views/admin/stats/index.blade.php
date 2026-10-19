@@ -91,7 +91,7 @@
                     <span><i style="background:#0ea5e9"></i>الزوار الفريدون</span>
                 </div>
                 <div class="as-chart"><canvas id="asChart"></canvas></div>
-                <script type="application/json" id="asChartData">@json($chart)</script>
+                <script nonce="{{ request()->attributes->get('csp_nonce') }}" type="application/json" id="asChartData">@json($chart)</script>
             </div>
 
             <div class="dashboard-card as-panel">

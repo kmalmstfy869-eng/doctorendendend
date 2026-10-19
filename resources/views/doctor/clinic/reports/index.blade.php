@@ -31,7 +31,7 @@
 
             <form method="GET" class="flex flex-wrap items-center gap-2">
 
-                <select name="period" class="field-select w-full sm:w-40" onchange="this.form.submit()">
+                <select name="period" class="field-select w-full sm:w-40" data-autosubmit>
 
                     <option value="month" @selected($period === 'month')>
                         هذا الشهر

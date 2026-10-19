@@ -289,330 +289,22 @@
 @endonce
 
 <div
-    x-data="{
-        rxOpen: @js($hasErrors),
-        rxShowErrors: @js($hasErrors),
-        rxErrors: @js($errorMap),
-
-        rxBusy: false,
-
-        rxLocked: @js($isPatientLocked),
-
-        rxEdit: @js($initialEditing),
-        rxId: @js($initialId),
-
-        rxAction: @js($initialAction),
-        rxCreateAction: @js($createAction),
-        rxUpdateTemplate: @js($updateTemplate),
-
-        rxMode: @js($initialMode),
-
-        rxInitialPatient: @js($initialPatient),
-
-        rxSeq: 0,
-
-        rxF: @js($initialFields),
-
-        rxMeds: [],
-
-        rxInitMeds: @js($initialMeds),
-
-        rxInit() {
-            this.rxMeds =
-                this.rxInitMeds.map(
-                    (m) => this.rxMakeMed(m)
-                );
-
-            if (this.rxOpen) {
-                this.$nextTick(() => {
-                    this.rxGrowAll();
-
-                    if (this.rxInitialPatient) {
-                        this.rxSetPatient(this.rxInitialPatient);
-                    }
-                });
-            }
-        },
-
-        rxMakeMed(m) {
-            this.rxSeq++;
-
-            return {
-                _k: this.rxSeq,
-
-                name: m.name || '',
-                dose: m.dose || '',
-                frequency: m.frequency || '',
-                duration: m.duration || '',
-                timing: m.timing || '',
-                notes: m.notes || '',
-            };
-        },
-
-        rxBlankFields() {
-            return {
-                next_visit_date: '',
-                notes: '',
-                patient_name: '',
-                patient_phone: '',
-            };
-        },
-
-        rxErr(key) {
-            return this.rxShowErrors
-                ? (this.rxErrors[key] || '')
-                : '';
-        },
-
-        rxGrow(el) {
-            el.style.height = 'auto';
-            el.style.height =
-                el.scrollHeight + 2 + 'px';
-        },
-
-        rxGrowAll() {
-            if (!this.$refs.rxForm) {
-                return;
-            }
-
-            this.$refs.rxForm
-                .querySelectorAll(
-                    'textarea.bq-rx-textarea'
-                )
-                .forEach((el) => this.rxGrow(el));
-        },
-
-        rxSetPatient(p) {
-            const box =
-                this.$refs.rxForm
-                    ? this.$refs.rxForm.querySelector(
-                        '[data-patient-search]'
-                    )
-                    : null;
-
-            if (!box) {
-                return;
-            }
-
-            const idInput =
-                box.querySelector(
-                    '[data-patient-search-id]'
-                );
-
-            const selected =
-                box.querySelector(
-                    '[data-patient-search-selected]'
-                );
-
-            const picker =
-                box.querySelector(
-                    '[data-patient-search-picker]'
-                );
-
-            const searchInput =
-                box.querySelector(
-                    '[data-patient-search-input]'
-                );
-
-            const results =
-                box.querySelector(
-                    '[data-patient-search-results]'
-                );
-
-            const nameEl =
-                box.querySelector(
-                    '[data-patient-search-selected-name]'
-                );
-
-            const phoneEl =
-                box.querySelector(
-                    '[data-patient-search-selected-phone]'
-                );
-
-            if (idInput) {
-                idInput.value = p ? p.id : '';
-            }
-
-            if (searchInput) {
-                searchInput.value = '';
-            }
-
-            if (results) {
-                results.innerHTML = '';
-                results.classList.add('hidden');
-            }
-
-            if (nameEl) {
-                nameEl.textContent =
-                    p ? (p.name || '') : '';
-            }
-
-            if (phoneEl) {
-                phoneEl.textContent =
-                    p
-                        ? (p.phone || 'لا يوجد رقم هاتف')
-                        : '';
-            }
-
-            if (selected) {
-                selected.classList.toggle(
-                    'hidden',
-                    !p
-                );
-            }
-
-            if (picker) {
-                picker.classList.toggle(
-                    'hidden',
-                    !!p
-                );
-            }
-        },
-
-        rxSwitchMode(mode) {
-            if (
-                this.rxLocked ||
-                this.rxEdit ||
-                mode === this.rxMode
-            ) {
-                return;
-            }
-
-            if (mode === 'external') {
-                this.rxSetPatient(null);
-            }
-
-            this.rxMode = mode;
-        },
-
-        addMedication() {
-            if (this.rxMeds.length >= 30) {
-                return;
-            }
-
-            this.rxMeds.push(
-                this.rxMakeMed({})
-            );
-
-            this.$nextTick(() => {
-                const inputs =
-                    this.$refs.rxForm.querySelectorAll(
-                        '[data-rx-med-name]'
-                    );
-
-                if (inputs.length) {
-                    inputs[
-                        inputs.length - 1
-                    ].focus();
-                }
-            });
-        },
-
-        removeMedication(i) {
-            if (this.rxMeds.length > 1) {
-                this.rxMeds.splice(i, 1);
-            }
-        },
-
-        openCreatePrescription() {
-            this.rxEdit = false;
-            this.rxId = '';
-
-            this.rxAction =
-                this.rxCreateAction;
-
-            this.rxF =
-                this.rxBlankFields();
-
-            this.rxMeds = [
-                this.rxMakeMed({})
-            ];
-
-            this.rxShowErrors = false;
-            this.rxBusy = false;
-
-            this.rxMode = 'registered';
-
-            this.rxSetPatient(null);
-
-            this.rxOpen = true;
-
-            this.$nextTick(() => {
-                this.rxGrowAll();
-            });
-        },
-
-        openEditPrescription(p) {
-            const f =
-                this.rxBlankFields();
-
-            [
-                'next_visit_date',
-                'notes',
-                'patient_name',
-                'patient_phone'
-            ].forEach((k) => {
-                if (
-                    p[k] !== null &&
-                    p[k] !== undefined &&
-                    p[k] !== ''
-                ) {
-                    f[k] = p[k];
-                }
-            });
-
-            this.rxEdit = true;
-
-            this.rxId = p.id;
-
-            this.rxAction =
-                this.rxUpdateTemplate.replace(
-                    '__ID__',
-                    p.id
-                );
-
-            this.rxF = f;
-
-            this.rxMeds =
-                (
-                    Array.isArray(p.medications) &&
-                    p.medications.length
-                )
-                    ? p.medications
-                    : [{}];
-
-            this.rxMeds =
-                this.rxMeds.map(
-                    (m) => this.rxMakeMed(m)
-                );
-
-            this.rxShowErrors = false;
-            this.rxBusy = false;
-
-            if (p.patient_id) {
-                this.rxMode = 'registered';
-
-                this.rxSetPatient({
-                    id: p.patient_id,
-                    name: p.patient_name,
-                    phone: p.patient_phone
-                });
-            } else {
-                this.rxMode = 'external';
-
-                this.rxSetPatient(null);
-            }
-
-            this.rxOpen = true;
-
-            this.$nextTick(() => {
-                this.rxGrowAll();
-            });
-        },
-    }"
-    x-init="rxInit()"
-    @bq-rx-create.window="openCreatePrescription()"
-    @bq-rx-edit.window="openEditPrescription($event.detail)"
+    x-data="prescriptionForm"
+    data-open="{{ $hasErrors ? '1' : '0' }}"
+    data-show-errors="{{ $hasErrors ? '1' : '0' }}"
+    data-locked="{{ $isPatientLocked ? '1' : '0' }}"
+    data-edit="{{ $initialEditing ? '1' : '0' }}"
+    data-id="{{ $initialId }}"
+    data-action="{{ $initialAction }}"
+    data-create-action="{{ $createAction }}"
+    data-update-template="{{ $updateTemplate }}"
+    data-mode="{{ $initialMode }}"
+    data-errors="{{ json_encode($errorMap, JSON_UNESCAPED_UNICODE) }}"
+    data-initial-patient="{{ json_encode($initialPatient, JSON_UNESCAPED_UNICODE) }}"
+    data-fields="{{ json_encode($initialFields, JSON_UNESCAPED_UNICODE) }}"
+    data-meds="{{ json_encode($initialMeds, JSON_UNESCAPED_UNICODE) }}"
+    @bq-rx-create.window="openCreatePrescription"
+    @bq-rx-edit.window="onEdit"
 >
 
     <div
@@ -1070,10 +762,7 @@
                     ></span>
                 </p>
 
-                <template
-                    x-for="(med, i) in rxMeds"
-                    :key="med._k"
-                >
+                <template x-for="r in medRows" :key="r.med._k">
 
                     <div class="bq-rx-med">
 
@@ -1081,24 +770,19 @@
 
                             <span
                                 class="bq-rx-med-num bg-primary-soft text-primary"
-                                x-text="i + 1"
+                                x-text="r.num"
                             ></span>
 
                             <span
                                 class="bq-rx-med-title"
-                                x-text="
-                                    'العلاج ' +
-                                    (i + 1)
-                                "
+                                x-text="'العلاج ' + r.num"
                             ></span>
 
                             <button
                                 type="button"
                                 class="btn btn-icon"
                                 x-show="rxMeds.length > 1"
-                                @click="
-                                    removeMedication(i)
-                                "
+                                :data-i="r.idx" @click="removeMed"
                                 aria-label="حذف العلاج"
                                 title="حذف العلاج"
                             >
@@ -1141,10 +825,10 @@
                                     placeholder="مثال: Panadol Extra"
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][name]'
                                     "
-                                    x-model="med.name"
+                                    :value="r.med.name" :data-i="r.idx" data-f="name" @input="setMed"
                                 >
 
                                 <p
@@ -1152,7 +836,7 @@
                                     x-show="
                                         rxErr(
                                             'medications.' +
-                                            i +
+                                            r.idx +
                                             '.name'
                                         )
                                     "
@@ -1161,7 +845,7 @@
                                         x-text="
                                             rxErr(
                                                 'medications.' +
-                                                i +
+                                                r.idx +
                                                 '.name'
                                             )
                                         "
@@ -1184,10 +868,10 @@
                                     placeholder="قرص"
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][dose]'
                                     "
-                                    x-model="med.dose"
+                                    :value="r.med.dose" :data-i="r.idx" data-f="dose" @input="setMed"
                                 >
 
                             </div>
@@ -1207,10 +891,10 @@
                                     placeholder="3 مرات يوميًا"
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][frequency]'
                                     "
-                                    x-model="med.frequency"
+                                    :value="r.med.frequency" :data-i="r.idx" data-f="frequency" @input="setMed"
                                 >
 
                             </div>
@@ -1230,10 +914,10 @@
                                     placeholder="5 أيام"
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][duration]'
                                     "
-                                    x-model="med.duration"
+                                    :value="r.med.duration" :data-i="r.idx" data-f="duration" @input="setMed"
                                 >
 
                             </div>
@@ -1253,10 +937,10 @@
                                     placeholder="بعد الأكل"
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][timing]'
                                     "
-                                    x-model="med.timing"
+                                    :value="r.med.timing" :data-i="r.idx" data-f="timing" @input="setMed"
                                 >
 
                             </div>
@@ -1275,10 +959,10 @@
                                     placeholder="عند اللزوم..."
                                     :name="
                                         'medications[' +
-                                        i +
+                                        r.idx +
                                         '][notes]'
                                     "
-                                    x-model="med.notes"
+                                    :value="r.med.notes" :data-i="r.idx" data-f="notes" @input="setMed"
                                 >
 
                             </div>
@@ -1330,7 +1014,7 @@
                         class="field-input bq-rx-textarea mt-2"
                         placeholder="تعليمات عامة للمريض..."
                         x-model="rxF.notes"
-                        @input="rxGrow($el)"
+                        @input="growEvent"
                     >{{ $initialFields['notes'] }}</textarea>
 
                     <p

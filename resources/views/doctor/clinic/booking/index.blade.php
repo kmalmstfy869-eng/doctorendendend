@@ -1357,7 +1357,7 @@
                 : null;
         @endphp
 
-        <script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             window.BookingPageConfig = {
                 csrfToken: @json(csrf_token()),
                 isClinicSystem: @json((bool) $isClinicSystem),

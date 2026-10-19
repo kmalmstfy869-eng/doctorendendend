@@ -16,6 +16,7 @@ function apPlanTier() {
         features: [],
         bestPlan: '',
         prices: {},
+        get featRows() { const n = this.features.length; return this.features.map((f, i) => ({ f: f, idx: i, first: i === 0, last: i === n - 1 })); },
 
         init() {
             // لو الصفحة رجعت من كاش المتصفح بعد submit ما يفضلش الزرار معطّل
@@ -29,6 +30,8 @@ function apPlanTier() {
         },
 
         open(p, old = null) {
+            if (typeof p === 'string') p = plParse(p);
+            if (!p) return;
             const v = old || {};
             const pick = (a, b) => (a !== undefined && a !== null ? a : b);
 
@@ -48,6 +51,16 @@ function apPlanTier() {
 
             this.show = true;
         },
+
+        syncBody() { document.body.style.overflow = this.show ? 'hidden' : ''; },
+        onOpen(e) { this.open(e.detail); },
+        priceOf(pl) { return this.prices[pl.id]; },
+        setPrice(e) { this.prices[e.currentTarget.dataset.id] = e.currentTarget.value; },
+        featIdx(e) { return Number(e.currentTarget.dataset.i); },
+        setFeat(e) { const f = this.features[this.featIdx(e)]; if (f) f.text = e.currentTarget.value; },
+        featUp(e) { this.move(this.featIdx(e), -1); },
+        featDown(e) { this.move(this.featIdx(e), 1); },
+        featRemove(e) { this.removeFeature(this.featIdx(e)); },
 
         perMonth(pl) {
             const v = parseFloat(this.prices[pl.id]);
@@ -103,6 +116,10 @@ function apPlanOrder() {
         items: [],
         initial: '',
 
+        get rows() { const n = this.items.length; return this.items.map((it, i) => ({ it: it, idx: i, rank: i + 1, first: i === 0, last: i === n - 1 })); },
+        moveUp(e) { this.move(Number(e.currentTarget.dataset.i), -1); },
+        moveDown(e) { this.move(Number(e.currentTarget.dataset.i), 1); },
+
         init() {
             this.items = plParse(this.$el.dataset.items) || [];
             this.initial = this.ids();
@@ -125,3 +142,5 @@ function apPlanOrder() {
         },
     };
 }
+
+document.addEventListener('alpine:init', () => { window.Alpine.data('apPlanTier', apPlanTier); window.Alpine.data('apPlanOrder', apPlanOrder); });

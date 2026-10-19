@@ -255,7 +255,7 @@
 ====================================================== --}}
 
 @if (isset($flagnotifications))
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         window.pushConfig = {
 
             controllerActive: @json($flagnotifications ?? false),

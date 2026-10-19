@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Models\Area;
 use App\Models\Doctor;
 use App\Models\SiteVisitStat;
-use App\Models\Specialties;
 use App\Services\Clinic\AppointmentSlotService;
 use App\Services\SiteVisitTracker;
+use App\Support\PublicData;
+use App\Support\SafeUrl;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -27,23 +27,23 @@ class DoctorController extends Controller
             ->active()
             ->doctors()
             ->when($q !== '', function ($query) use ($q) {
-                $like = '%' . addcslashes($q, '%_\\') . '%';
+                $like = '%'.addcslashes($q, '%_\\').'%';
                 $query->where(function ($w) use ($like) {
-                    $w->whereHas('user', fn($u) => $u->where('name', 'like', $like))
-                        ->orWhereHas('specialty', fn($s) => $s->where('name', 'like', $like));
+                    $w->whereHas('user', fn ($u) => $u->where('name', 'like', $like))
+                        ->orWhereHas('specialty', fn ($s) => $s->where('name', 'like', $like));
                 });
             })
             ->when(
                 (is_string($request->query('area')) && ctype_digit($request->query('area')) && strlen($request->query('area')) <= 10),
-                fn($query) => $query->where('doctors.area_id', $request->query('area'))
+                fn ($query) => $query->where('doctors.area_id', $request->query('area'))
             )
             ->when(
                 (is_string($request->query('specialty')) && ctype_digit($request->query('specialty')) && strlen($request->query('specialty')) <= 10),
-                fn($query) => $query->where('doctors.specialty_id', $request->query('specialty'))
+                fn ($query) => $query->where('doctors.specialty_id', $request->query('specialty'))
             )
             ->when(
                 $request->query('sort') === 'price',
-                fn($query) => $query->reorder()->orderBy('doctors.consultation_price', 'asc')
+                fn ($query) => $query->reorder()->orderBy('doctors.consultation_price', 'asc')
             )
             ->paginate(12)
             ->withQueryString();
@@ -51,15 +51,15 @@ class DoctorController extends Controller
         if ($request->ajax()) {
             return response()
                 ->json([
-                    'html'  => view('home.doctors._grid', compact('doctors', 'favoriteIds'))->render(),
+                    'html' => view('home.doctors._grid', compact('doctors', 'favoriteIds'))->render(),
                     'count' => $doctors->total(),
                 ])
                 ->header('Vary', 'X-Requested-With')
                 ->header('Cache-Control', 'no-store');
         }
 
-        $areas = Area::select('id', 'name')->get();
-        $specialties = Specialties::orderBy('sort_order')->get();
+        $areas = PublicData::areas();
+        $specialties = PublicData::specialties();
 
         return view('home.doctors.doctors', compact('doctors', 'areas', 'specialties', 'favoriteIds'));
     }
@@ -88,7 +88,7 @@ class DoctorController extends Controller
         $mapSrc = null;
 
         if (filled($doctor->google_maps_url)) {
-            $mapSrc = \App\Support\SafeUrl::googleMapsEmbed($doctor->google_maps_url, (string) $doctor->address);
+            $mapSrc = SafeUrl::googleMapsEmbed($doctor->google_maps_url, (string) $doctor->address);
         }
 
         $doctorImageExists = $doctor->hasFeature('subscription')
@@ -96,7 +96,7 @@ class DoctorController extends Controller
             && Storage::disk('public')->exists($doctor->doctor_image);
 
         $existingClinicImages = collect($doctor->clinic_images ?? [])
-            ->filter(fn($image) => filled($image) && Storage::disk('public')->exists($image))
+            ->filter(fn ($image) => filled($image) && Storage::disk('public')->exists($image))
             ->values();
 
         $bookingDays = collect();
@@ -148,7 +148,7 @@ class DoctorController extends Controller
 
         return view(
             'home.doctors.doctor_details',
-            compact('doctor', 'similar_doctors', 'ratings', 'bookingDays', 'mapSrc', 'doctorImageExists', 'existingClinicImages','favoriteIds')
+            compact('doctor', 'similar_doctors', 'ratings', 'bookingDays', 'mapSrc', 'doctorImageExists', 'existingClinicImages', 'favoriteIds')
         );
     }
 }

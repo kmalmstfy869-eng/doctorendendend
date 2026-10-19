@@ -360,7 +360,7 @@
 @endsection
 
 @push('extra_java')
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         window.ClinicDashboardConfig = {
             queueDataUrl: @json(route('clinic.dashboard.queue-data')),
         };

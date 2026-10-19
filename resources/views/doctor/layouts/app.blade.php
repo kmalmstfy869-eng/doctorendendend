@@ -55,7 +55,7 @@
         </div>
 
 
-        <div class="overlay" id="overlay" onclick="closeSidebar()">
+        <div class="overlay" id="overlay" data-action="closeSidebar">
         </div>
 
         <x-doctor.dashboard.sidebar :doctor="$doctor" :doctorname="$doctor_name" />

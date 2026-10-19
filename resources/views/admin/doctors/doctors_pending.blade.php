@@ -18,7 +18,7 @@
             {{-- قبول كل الطلبات --}}
             @if ($pendingDoctor->isNotEmpty())
                 <form action="{{ route('admin.doctors_pending.approve_all') }}" method="POST"
-                    onsubmit="return confirm('هل أنت متأكد من قبول جميع طلبات إضافة الأطباء؟')">
+                    data-confirm="هل أنت متأكد من قبول جميع طلبات إضافة الأطباء؟">
 
                     @csrf
 
@@ -223,7 +223,7 @@
                                             {{-- قبول --}}
                                             <form action="{{ route('admin.doctor_pending.approve', $doctor->id) }}"
                                                 method="POST"
-                                                onsubmit="return confirm('هل أنت متأكد من إضافة الدكتور وظهوره في الموقع؟')">
+                                                data-confirm="هل أنت متأكد من إضافة الدكتور وظهوره في الموقع؟">
 
                                                 @csrf
 
@@ -238,7 +238,7 @@
                                             {{-- رفض --}}
                                             <form action="{{ route('admin.doctor_pending.reject', $doctor->id) }}"
                                                 method="POST"
-                                                onsubmit="return confirm('هل أنت متأكد من رفض طلب إضافة الدكتور؟')">
+                                                data-confirm="هل أنت متأكد من رفض طلب إضافة الدكتور؟">
 
                                                 @csrf
 

@@ -297,7 +297,7 @@
                                                             </button>
                                                             <form method="POST"
                                                                 action="{{ route('clinic.bookings.destroy', $booking) }}"
-                                                                onsubmit="return confirm('حذف هذا الحجز نهائيًا؟')">
+                                                                data-confirm="حذف هذا الحجز نهائيًا؟">
 
                                                                 @csrf
                                                                 @method('DELETE')
@@ -483,7 +483,7 @@
 
                                         </button>
                                         <form method="POST" action="{{ route('clinic.bookings.destroy', $booking) }}"
-                                            onsubmit="return confirm('حذف هذا الحجز نهائيًا؟')">
+                                            data-confirm="حذف هذا الحجز نهائيًا؟">
 
                                             @csrf
                                             @method('DELETE')
@@ -531,7 +531,7 @@
     <script src="{{ asset('js/clinic/live_search.js') }}"></script>
 
     {{-- المصدر يشغّل اللايف سيرش --}}
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         document.getElementById('history-source')?.addEventListener('change', function() {
             const input = document.querySelector('[data-live-search]');
 
@@ -544,7 +544,7 @@
     </script>
 
     {{-- Booking Page Config --}}
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         window.BookingPageConfig = {
 
             csrfToken: @json(csrf_token()),

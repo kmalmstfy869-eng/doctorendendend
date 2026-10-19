@@ -30,17 +30,15 @@ Route::middleware(['auth', 'verified', 'throttle:admin-write', 'is_admin', 'redi
 
         Route::get('stats', [SiteStatsController::class, 'index'])->name('stats');
 
-
         Route::get('/', [AdminDashboardController::class, 'index']);
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/profile', [AdminDashboardController::class, 'profileadmin'])->name('profile_admin');
 
-
-        Route::resource('unsubscribed_doctors', UnsubscribedDoctorController::class);
-        Route::resource('subscribed_doctors', subscribedDoctorController::class);
-        Route::resource('pending_doctors', PendingDoctorController::class);
-        Route::resource('rejected_doctors', RejectedDoctorsController::class);
-        Route::resource('doctor', DoctorController::class);
+        Route::resource('unsubscribed_doctors', UnsubscribedDoctorController::class)->only(['index']);
+        Route::resource('subscribed_doctors', subscribedDoctorController::class)->only(['index']);
+        Route::resource('pending_doctors', PendingDoctorController::class)->only(['index']);
+        Route::resource('rejected_doctors', RejectedDoctorsController::class)->only(['index', 'destroy']);
+        Route::resource('doctor', DoctorController::class)->only(['edit', 'update', 'destroy']);
 
         Route::post('/doctors/{doctor}/subscribe', [DoctorController::class, 'subscribe'])->name('doctor.subscribe');
         Route::post('/doctors/{doctor}/cancelSubscription', [DoctorController::class, 'cancelSubscription'])->name('doctor.cancelSubscription');
@@ -117,8 +115,8 @@ Route::middleware(['auth', 'verified', 'throttle:admin-write', 'is_admin', 'redi
         | 5) المحتوى: التخصصات والمناطق والوظائف
         |--------------------------------------------------------------------------
         */
-        Route::resource('specialties', SpecialtyController::class);
-        Route::resource('areas', AreaController::class);
+        Route::resource('specialties', SpecialtyController::class)->except(['show']);
+        Route::resource('areas', AreaController::class)->except(['show']);
 
         Route::resource('jobs', JobsController::class)->only(['index', 'show', 'destroy']);
         Route::patch('/jobs/{job}/approve', [JobsController::class, 'approve'])->name('jobs.approve');

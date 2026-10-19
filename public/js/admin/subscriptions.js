@@ -2,6 +2,8 @@
     'use strict';
 
     /* ---------- helpers ---------- */
+    const reg = (n, f) => document.addEventListener('alpine:init', () => window.Alpine.data(n, f));
+    const U = { num: (v) => Number(v), str: (v) => String(v), abs: (v) => Math.abs(v), max: (a, b) => Math.max(a, b), initial: (n) => (n || '').charAt(0), metaLabel: (d) => [d.specialty, d.phone].filter(Boolean).join(' \u2022 ') };
     const parse = (v, fb) => { try { return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
     const money = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
     const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
@@ -27,7 +29,8 @@
     };
 
     /* ---------- إضافة اشتراك ---------- */
-    window.apSubAdd = () => ({
+    reg('apSubAdd', () => ({
+        ...U,
         show: false, busy: false,
         plans: [], planId: '', start: '', amount: '',
         doctor: null, q: '', results: [], searched: false, loading: false,
@@ -57,6 +60,8 @@
         open() { this.busy = false; this.show = true; if (!this.doctor) this.search(); },
         onPlan() { this.$nextTick(() => { this.amount = this.plan ? this.plan.price : ''; }); },
         pick(d) { this.doctor = d; this.results = []; this.q = ''; this.searched = false; },
+        clearDoctor() { this.doctor = null; this.search(); },
+        pickPlan(p) { this.planId = String(p.id); this.onPlan(); },
 
         async search() {
             if (!this.searchUrl) return;
@@ -78,10 +83,11 @@
                 this.results = []; this.searched = true; this.loading = false;
             }
         },
-    });
+    }));
 
     /* ---------- ترقية الباقة (العرض فقط، والحساب النهائي والتحقق على السيرفر) ---------- */
-    window.apSubChange = () => ({
+    reg('apSubChange', () => ({
+        ...U,
         show: false, busy: false,
         plans: [], planId: '', sub: null, today: '',
 
@@ -136,6 +142,7 @@
         },
 
         open(s, old) {
+            if (typeof s === 'string') s = parse(s, null);
             this.sub = s;
             this.busy = false;
             this.planId = '';
@@ -144,10 +151,12 @@
             this.show = true;
         },
         onPlan() {},
-    });
+        choose(p) { if (this.isUp(p)) { this.planId = String(p.id); this.onPlan(); } },
+    }));
 
     /* ---------- تجديد ---------- */
-    window.apSubRenew = () => ({
+    reg('apSubRenew', () => ({
+        ...U,
         show: false, busy: false,
         plans: [], planId: '', start: '', amount: '', sub: null, today: '',
 
@@ -171,6 +180,7 @@
         },
 
         open(s, old) {
+            if (typeof s === 'string') s = parse(s, null);
             this.sub = s;
             this.busy = false;
             this.planId = (old && old.plan_id) || s.plan_id;
@@ -179,10 +189,11 @@
             this.amount = (old && old.amount) || (p ? p.price : '');
             this.show = true;
         },
+        pickPlan(p) { this.planId = String(p.id); this.onPlan(); },
         onPlan() {
             this.$nextTick(() => { this.amount = this.plan ? this.plan.price : ''; });
         },
-    });
+    }));
 
     /* ---------- بحث لايف + تبويبات + ترقيم من غير ريفرش ---------- */
     const boot = () => {

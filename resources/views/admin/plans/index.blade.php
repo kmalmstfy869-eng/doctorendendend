@@ -88,7 +88,7 @@
                         <span class="pl-total"><b>{{ $subs }}</b> مشترك فعّال</span>
                         <button type="button" class="ap-btn ap-btn--primary ap-btn--sm"
                             data-plan="{{ json_encode($payloads[$key], JSON_UNESCAPED_UNICODE) }}"
-                            @click="$dispatch('ap-plan-edit-open', JSON.parse($el.dataset.plan))">
+                            @click="$dispatch('ap-plan-edit-open', $el.dataset.plan)">
                             <i class="fa-solid fa-pen"></i> تعديل
                         </button>
                     </footer>
@@ -115,7 +115,7 @@
                 <div class="pl-free__act">
                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm"
                         data-plan="{{ json_encode($payloads['free'], JSON_UNESCAPED_UNICODE) }}"
-                        @click="$dispatch('ap-plan-edit-open', JSON.parse($el.dataset.plan))">
+                        @click="$dispatch('ap-plan-edit-open', $el.dataset.plan)">
                         <i class="fa-solid fa-pen"></i> تعديل
                     </button>
                 </div>
@@ -123,7 +123,7 @@
         @endif
 
         {{-- ================= ترتيب الظهور ================= --}}
-        <section class="dashboard-card pl-orderbox" x-data="apPlanOrder()"
+        <section class="dashboard-card pl-orderbox" x-data="apPlanOrder"
             data-items="{{ json_encode($orderItems, JSON_UNESCAPED_UNICODE) }}">
             <div class="pl-orderbox__head">
                 <h3>ترتيب الظهور</h3>
@@ -142,20 +142,20 @@
                 <input type="hidden" name="order_token" value="{{ $orderToken }}">
 
                 <ol class="pl-order">
-                    <template x-for="(it, i) in items" :key="it.id">
-                        <li class="pl-ord" :data-tier="it.tier">
-                            <input type="hidden" name="order[]" :value="it.id">
-                            <span class="pl-ord__rank" x-text="i + 1"></span>
+                    <template x-for="r in rows" :key="r.it.id">
+                        <li class="pl-ord" :data-tier="r.it.tier">
+                            <input type="hidden" name="order[]" :value="r.it.id">
+                            <span class="pl-ord__rank" x-text="r.rank"></span>
                             <span class="pl-ord__name">
-                                <b dir="ltr" x-text="it.tier_label"></b>
-                                <span x-text="it.label"></span>
+                                <b dir="ltr" x-text="r.it.tier_label"></b>
+                                <span x-text="r.it.label"></span>
                             </span>
-                            <span class="pl-ord__price" x-text="it.price + ' ج.م'"></span>
+                            <span class="pl-ord__price" x-text="r.it.price + ' ج.م'"></span>
                             <span class="pl-ord__btns">
                                 <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" aria-label="تحريك لفوق"
-                                    @click="move(i, -1)" :disabled="i === 0"><i class="fa-solid fa-arrow-up"></i></button>
+                                    :data-i="r.idx" @click="moveUp" :disabled="r.first"><i class="fa-solid fa-arrow-up"></i></button>
                                 <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" aria-label="تحريك لتحت"
-                                    @click="move(i, 1)" :disabled="i === items.length - 1"><i class="fa-solid fa-arrow-down"></i></button>
+                                    :data-i="r.idx" @click="moveDown" :disabled="r.last"><i class="fa-solid fa-arrow-down"></i></button>
                             </span>
                         </li>
                     </template>
@@ -169,12 +169,12 @@
         </section>
 
         {{-- ================= مودال: تعديل باقة ================= --}}
-        <div x-data="apPlanTier()" data-reopen="{{ json_encode($reopen, JSON_UNESCAPED_UNICODE) }}"
-            data-old="{{ json_encode($old, JSON_UNESCAPED_UNICODE) }}" @ap-plan-edit-open.window="open($event.detail)">
+        <div x-data="apPlanTier" data-reopen="{{ json_encode($reopen, JSON_UNESCAPED_UNICODE) }}"
+            data-old="{{ json_encode($old, JSON_UNESCAPED_UNICODE) }}" @ap-plan-edit-open.window="onOpen">
             <template x-teleport="body">
-                <div class="ext-modal" x-show="show" x-cloak x-effect="document.body.style.overflow = show ? 'hidden' : ''"
+                <div class="ext-modal" x-show="show" x-cloak x-effect="syncBody()"
                     @click.self="show = false" @keydown.escape.window="show = false">
-                    <form method="POST" :action="plan ? plan.url : '#'" class="ext-panel" @submit="submit($event)">
+                    <form method="POST" :action="plan ? plan.url : '#'" class="ext-panel" @submit="submit">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="tier" :value="plan ? plan.key : ''">
@@ -202,7 +202,7 @@
                                                 <template x-for="pl in plan.plans" :key="pl.id">
                                                     <div class="pl-price-row">
                                                         <span class="pl-price-row__label" x-text="pl.label"></span>
-                                                        <input type="number" :name="'prices[' + pl.id + ']'" x-model="prices[pl.id]"
+                                                        <input type="number" :name="'prices[' + pl.id + ']'" :value="priceOf(pl)" :data-id="pl.id" @input="setPrice"
                                                             step="0.01" min="0" class="ap-input" required>
                                                         <small x-show="perMonth(pl)" x-text="'≈ ' + perMonth(pl) + ' ج.م / شهر'"></small>
                                                     </div>
@@ -220,16 +220,16 @@
                                     <div class="ap-field">
                                         <label>المميزات <small>(حتى 12)</small></label>
                                         <div class="pl-feat-list">
-                                            <template x-for="(f, i) in features" :key="f.id">
+                                            <template x-for="r in featRows" :key="r.f.id">
                                                 <div class="pl-feat">
-                                                    <input type="text" name="features[]" x-model="f.text" maxlength="120"
+                                                    <input type="text" name="features[]" :value="r.f.text" :data-i="r.idx" @input="setFeat" maxlength="120"
                                                         class="ap-input" placeholder="اكتب الميزة...">
                                                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" aria-label="لفوق"
-                                                        @click="move(i, -1)" :disabled="i === 0"><i class="fa-solid fa-arrow-up"></i></button>
+                                                        :data-i="r.idx" @click="featUp" :disabled="r.first"><i class="fa-solid fa-arrow-up"></i></button>
                                                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" aria-label="لتحت"
-                                                        @click="move(i, 1)" :disabled="i === features.length - 1"><i class="fa-solid fa-arrow-down"></i></button>
+                                                        :data-i="r.idx" @click="featDown" :disabled="r.last"><i class="fa-solid fa-arrow-down"></i></button>
                                                     <button type="button" class="ap-btn ap-btn--ghost ap-btn--sm" aria-label="حذف"
-                                                        @click="removeFeature(i)"><i class="fa-solid fa-trash"></i></button>
+                                                        :data-i="r.idx" @click="featRemove"><i class="fa-solid fa-trash"></i></button>
                                                 </div>
                                             </template>
                                         </div>

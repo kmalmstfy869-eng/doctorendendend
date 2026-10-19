@@ -52,8 +52,7 @@
                         </ul>
                     </details>
 
-                    <form method="POST" action="{{ route('admin.storage.restore.all') }}" x-data="{ busy: false }"
-                        @submit="if (confirm('هيتم استرجاع {{ $preview['count'] }} ملف للتخزين الأساسي. متأكد؟')) { busy = true } else { $event.preventDefault() }"
+                    <form method="POST" action="{{ route('admin.storage.restore.all') }}" x-data="busyForm" data-confirm="هيتم استرجاع {{ $preview['count'] }} ملف للتخزين الأساسي. متأكد؟" @submit="markBusy"
                         style="margin-top:1rem">
                         @csrf
                         <label class="ap-check" style="color:inherit;margin-bottom:.75rem">
@@ -119,7 +118,7 @@
                 </div>
                 <div class="ap-field">
                     <label>عرض</label>
-                    <select name="scope" id="f-scope" class="ap-input" onchange="this.form.submit()">
+                    <select name="scope" id="f-scope" class="ap-input" data-autosubmit>
                         <option value="">كل النسخ</option>
                         <option value="deleted" @selected($scope === 'deleted')>الأصل اتحذف عمدًا</option>
                         <option value="no_record" @selected($scope === 'no_record')>سجل الداتابيز ناقص</option>

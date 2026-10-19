@@ -1041,7 +1041,7 @@
         <span>هذه الصفحة للعرض فقط</span>
     </div>
 
-    <script>
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
         (function() {
             var toast = document.getElementById('medViewToast');
             var timer = null;

@@ -320,7 +320,7 @@
                                                 {{-- قبول --}}
                                                 <form action="{{ route('admin.doctor_pending.approve', $doctor->id) }}"
                                                     method="POST"
-                                                    onsubmit="return confirm('هل أنت متأكد من إضافة الدكتور وظهوره في الموقع؟')">
+                                                    data-confirm="هل أنت متأكد من إضافة الدكتور وظهوره في الموقع؟">
 
                                                     @csrf
 
@@ -337,7 +337,7 @@
                                                 {{-- رفض --}}
                                                 <form action="{{ route('admin.doctor_pending.reject', $doctor->id) }}"
                                                     method="POST"
-                                                    onsubmit="return confirm('هل أنت متأكد من رفض طلب إضافة الدكتور؟')">
+                                                    data-confirm="هل أنت متأكد من رفض طلب إضافة الدكتور؟">
 
                                                     @csrf
 
@@ -621,7 +621,7 @@
 
                                 <form action="{{ route('admin.ratings.destroy', $rating->id) }}" method="POST"
                                     class="doctor-review-delete-form"
-                                    onsubmit="return confirm('هل أنت متأكد من حذف هذا التقييم؟')">
+                                    data-confirm="هل أنت متأكد من حذف هذا التقييم؟">
 
                                     @csrf
 
@@ -767,7 +767,7 @@
 | Chart Data
 ============================================================= --}}
 
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
     window.specialtiesData = @json($specialties);
 
     window.otherDoctors = {{ $otherDoctors }};

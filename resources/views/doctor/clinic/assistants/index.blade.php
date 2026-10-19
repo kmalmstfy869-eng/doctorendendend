@@ -580,7 +580,7 @@
 
                                                 <form method="POST"
                                                     action="{{ route('clinic.assistants.toggle-status', $assistant) }}"
-                                                    onsubmit="return confirm('{{ $assistant->is_active ? 'هل تريد تعطيل حساب هذا المساعد؟' : 'هل تريد تفعيل حساب هذا المساعد؟' }}')">
+                                                    data-confirm="{{ $assistant->is_active ? 'هل تريد تعطيل حساب هذا المساعد؟' : 'هل تريد تفعيل حساب هذا المساعد؟' }}">
 
                                                     @csrf
                                                     @method('PATCH')
@@ -758,7 +758,7 @@
 
                                     <form method="POST" class="w-full"
                                         action="{{ route('clinic.assistants.toggle-status', $assistant) }}"
-                                        onsubmit="return confirm('{{ $assistant->is_active ? 'هل تريد تعطيل حساب هذا المساعد؟' : 'هل تريد تفعيل حساب هذا المساعد؟' }}')">
+                                        data-confirm="{{ $assistant->is_active ? 'هل تريد تعطيل حساب هذا المساعد؟' : 'هل تريد تفعيل حساب هذا المساعد؟' }}">
 
                                         @csrf
                                         @method('PATCH')
@@ -1091,7 +1091,7 @@
 
 
     @push('extra_java')
-        <script>
+        <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             window.AssistantsPageConfig = {
                 updateUrlTemplate: @json(route('clinic.assistants.update', ['assistant' => '__ASSISTANT_ID__'])),
                 destroyUrlTemplate: @json(route('clinic.assistants.destroy', ['assistant' => '__ASSISTANT_ID__'])),

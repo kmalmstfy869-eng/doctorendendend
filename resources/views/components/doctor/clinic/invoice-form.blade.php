@@ -50,63 +50,14 @@
 @endphp
 
 <div
-    x-data="{
-        open: @js($showErrors),
-        showErrors: @js($showErrors),
-        errors: @js($errorMap),
-
-        locked: @js($isLocked),
-        party: @js($initialParty),
-        type: @js($initialType),
-        f: @js($initialFields),
-
-        err(key) {
-            return this.showErrors ? (this.errors[key] || '') : '';
-        },
-
-        blank() {
-            return {
-                title: '',
-                amount: '',
-                notes: '',
-            };
-        },
-
-        resetPatient() {
-            const box = this.$refs.form.querySelector('[data-patient-search]');
-            if (!box) return;
-
-            const id = box.querySelector('[data-patient-search-id]');
-            const selected = box.querySelector('[data-patient-search-selected]');
-            const picker = box.querySelector('[data-patient-search-picker]');
-            const input = box.querySelector('[data-patient-search-input]');
-            const results = box.querySelector('[data-patient-search-results]');
-
-            if (id) id.value = '';
-            if (input) input.value = '';
-
-            if (results) {
-                results.innerHTML = '';
-                results.classList.add('hidden');
-            }
-
-            if (selected) selected.classList.add('hidden');
-            if (picker) picker.classList.remove('hidden');
-        },
-
-        openCreate() {
-            this.party = 'patient';
-            this.type = 'income';
-            this.f = this.blank();
-            this.showErrors = false;
-
-            if (!this.locked) {
-                this.resetPatient();
-            }
-
-            this.open = true;
-        },
-    }"
+    x-data="invoiceForm"
+    data-open="{{ $showErrors ? '1' : '0' }}"
+    data-show-errors="{{ $showErrors ? '1' : '0' }}"
+    data-locked="{{ $isLocked ? '1' : '0' }}"
+    data-party="{{ $initialParty }}"
+    data-type="{{ $initialType }}"
+    data-errors="{{ json_encode($errorMap, JSON_UNESCAPED_UNICODE) }}"
+    data-fields="{{ json_encode($initialFields, JSON_UNESCAPED_UNICODE) }}"
 >
     @if ($showTrigger)
         <button

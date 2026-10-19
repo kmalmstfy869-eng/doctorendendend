@@ -63,7 +63,7 @@
                         <div class="bq-no-print flex shrink-0 flex-wrap items-center gap-2">
 
                             <button type="button" class="btn btn-default btn-sm"
-                                @click="openEdit(@js($visit->editPayload()))">
+                                data-edit-payload="{{ json_encode($visit->editPayload(), JSON_UNESCAPED_UNICODE) }}" @click="openEdit($el.dataset.editPayload)">
                                 <i data-lucide="pencil" class="size-4"></i>
                                 تعديل الزيارة
                             </button>
@@ -75,7 +75,7 @@
                             </button>
 
                             <form method="POST" action="{{ route('clinic.visit.destroy', $visit) }}"
-                                onsubmit="return confirm('حذف هذه الزيارة نهائيًا؟')">
+                                data-confirm="حذف هذه الزيارة نهائيًا؟">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-outline btn-sm">

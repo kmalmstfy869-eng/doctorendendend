@@ -266,7 +266,7 @@
                                     placeholder="example@email.com"
                                     autocomplete="email"
                                     required
-                                    oninput="this.value = this.value.toLowerCase()"
+                                    data-lowercase
                                     autofocus>
 
                             </div>

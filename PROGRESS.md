@@ -273,3 +273,45 @@ Targeted implementation of two specific Doctor Dashboard enhancements:
 - **Zero Backend/Logic Changes**: Maintained exact notification count variables and routes.
 
 
+
+## Stage 13 - Production Deploy and Safe Update Procedure (2026-10-16)
+App lives in /home/u137505370/binatabib-app. Public files live in /home/u137505370/domains/binatabib.com/public_html.
+
+### Safe update procedure (run in this order, stop at the first failure)
+1. SSH: dump the database to /home/u137505370/db_backups as before_update_<timestamp>.sql (same defaults-extra-file method, temp file deleted after).
+2. SSH: php artisan down
+3. File Manager: upload only the changed files (app files in binatabib-app, public files in domains/binatabib.com/public_html).
+4. SSH: php artisan migrate --force (only if the update has new migrations).
+5. SSH: config:clear then config:cache, route:clear then route:cache, view:clear then view:cache.
+6. SSH: php artisan up
+7. Check that the homepage and /up both return 200.
+8. If anything fails: stay in maintenance mode, change nothing else, and wait for explicit owner confirmation before any rollback.
+   Rollback = put back the previous file versions; restore the before_update dump only if migrate already ran.
+
+### Failure points checked on 2026-10-16 (all PASS)
+- APP_KEY present (1 line), APP_ENV=production, APP_DEBUG=false, .env is 600.
+- storage, storage/logs and bootstrap/cache are 775.
+- sessions table exists (SESSION_DRIVER=database), /up returns 200 in about 0.3s.
+- Scheduler shows 6 tasks and cron runs every 5 minutes.
+
+### Notes
+- No database backup task in the scheduler. Database backups = manual dumps plus the Hostinger backups enabled by the owner.
+- Domain expires 2027-10-15 (auto-renew off): remind one month before. Hosting plan ends 2028-10-15.
+- Uptime monitoring: 4 UptimeRobot monitors registered (/, /contact, /login, /register), all up. Pending: owner confirms one monitor targets https://binatabib.com/up.
+- Still open in this phase: full disk, R2 or SMTP failure, migrate failing midway.
+
+### Update 2026-10-16 (late)
+- HSTS raised to max-age=86400 on the server (verified). Next step 31536000 only after at least one week without problems (not before 2026-10-23). No includeSubDomains, no preload.
+- External scans: securityheaders.com grade A, SSL Labs grade A on all 4 addresses, Mozilla Observatory grade B (70/100): -20 from CSP (Report-Only, unsafe-inline, unsafe-eval, unpkg; Stage 4 item), -10 from short HSTS (intended).
+- composer audit: no vulnerabilities (abandoned dragon-code packages only, left as is). npm audit --omit=dev: 0 vulnerabilities.
+- Scheduler closure at 02:00 Africa/Cairo (routes/console.php) deletes BlockedSlot rows older than yesterday. Reviewed: no issue.
+
+## Stage 14 - Route tests, storage fix, proxy review (2026-10-17)
+- Tests: RouteRoleMatrixTest, RouteActionsExistTest, RouteWriteMatrixTest, RouteIdorExtraTest, AdminStorageNoHavingTest (local only, not uploaded). Last full run: 449 passed (1840 assertions).
+- routes/admin.php: ->only/->except on 7 resources, uploaded and verified.
+- Fixed: /admin/storage returned 500 on MySQL (error 1463, HAVING on a non-grouped alias in PatientStorageController::limitFilter). Replaced with whereRaw on the same subquery. Uploaded as storage_having_fix_20261017.tgz, page verified by the owner. Not a migration problem (all patient-file migrations were Ran on the server).
+- Lesson: SQLite accepts things MySQL rejects. A 500 that only happens on the server is MySQL until proven otherwise.
+- Server logs are daily files: storage/logs/laravel-YYYY-MM-DD.log (there is no laravel.log).
+- rmSqliteOnly still lists 4 exceptions (clinic/reports for doctor; admin, admin/dashboard, admin/finance for admin). NOT verified on the server yet, owner will open them by hand.
+- HSTS unchanged: max-age=86400 on / and /login, no includeSubDomains, no preload. Raise to 31536000 only when the owner asks.
+- TrustProxies: nothing configured in bootstrap/app.php; no official Hostinger source for proxy IPs was found. Checked from a real browser: REMOTE_ADDR equals the visitor IP and HTTPS=on; a spoofed X-Forwarded-For does not change ip() because Laravel does not trust forwarded headers. Decision: no change, never add trustProxies(at: '*').

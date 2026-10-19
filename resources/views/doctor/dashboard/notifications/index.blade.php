@@ -38,7 +38,7 @@
 
                     @if ($notifications->total() > 0)
                         <form action="{{ route('doctor.notifications.destroyAll') }}" method="POST"
-                            onsubmit="return confirm('هل أنت متأكد من حذف جميع الإشعارات؟');">
+                            data-confirm="هل أنت متأكد من حذف جميع الإشعارات؟">
                             @csrf
                             @method('DELETE')
 
@@ -123,7 +123,7 @@
 
                         {{-- Delete Notification --}}
                         <form action="{{ route('doctor.notifications.destroy', $notification->id) }}" method="POST"
-                            class="delete-notification-form" onsubmit="return confirm('هل تريد حذف هذا الإشعار؟');">
+                            class="delete-notification-form" data-confirm="هل تريد حذف هذا الإشعار؟">
 
                             @csrf
                             @method('DELETE')

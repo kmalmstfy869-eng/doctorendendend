@@ -319,7 +319,7 @@
                                         {{-- DELETE USER --}}
 
                                         <form method="POST" action="{{ route('admin.users.destroy', $user->id) }}"
-                                            onsubmit="return confirm('هل أنت متأكد من حذف هذا المستخدم؟');">
+                                            data-confirm="هل أنت متأكد من حذف هذا المستخدم؟">
 
                                             @csrf
 

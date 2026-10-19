@@ -349,14 +349,15 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 
     <script src="{{ asset('js/app_admin.js') }}"></script>
-    <script src="{{ asset('js/core/admin-nav.js') }}"></script>
+    <script src="{{ asset('js/core/csp-handlers.js') }}"></script>
+<script src="{{ asset('js/core/admin-nav.js') }}"></script>
 
     {{-- سكربتات الصفحات (زي live_search.js) --}}
     @stack('extra_java')
     @stack('extra_scripts')
     @stack('scripts')
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.16.2/dist/cdn.min.js" integrity="sha384-hTDKg8MgHALzleab34+W1b6UpW6tektVmHXleL5Ztz8x2WFIJeaJp6ixjNBjbrDY" crossorigin="anonymous"></script>
+    @include('partials.alpine')
     <script src="{{ asset('sw.js') }}"></script>
     <script src="{{ asset('js/core/table-cards.js') }}"></script>
 </body>

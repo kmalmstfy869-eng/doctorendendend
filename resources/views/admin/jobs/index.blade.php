@@ -351,7 +351,7 @@
 
                                         <form method="POST" action="{{ route('admin.jobs.destroy', $job->id) }}"
                                             style="display:inline;"
-                                            onsubmit="return confirm('هل أنت متأكد من حذف هذه الوظيفة؟');">
+                                            data-confirm="هل أنت متأكد من حذف هذه الوظيفة؟">
 
                                             @csrf
 
