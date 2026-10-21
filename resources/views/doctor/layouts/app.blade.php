@@ -29,15 +29,15 @@
     <link rel="stylesheet" href="{{ asset('css/components/gallery.css') }}?v={{ @filemtime(public_path('css/components/gallery.css')) ?: time() }}">
 
     {{-- Doctor Dashboard Base --}}
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/sidebar.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/theme.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/app.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/sidebar.css')">
+    <link rel="stylesheet" href="@assetv('css/base/tokens.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/theme.css')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/sidebar.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/ux.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/responsive.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/readability/app.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/readability/sidebar.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/ux.css')">
     @stack('extra_style')
 </head>
 

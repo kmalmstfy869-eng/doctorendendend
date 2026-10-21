@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @section('title', 'مساحات الأطباء | لوحة الإدارة')
@@ -70,5 +70,5 @@
 @endsection
 
 @push('extra_java')
-    <script src="{{ asset('js/clinic/live_search.js') }}"></script>
+    <script src="@assetv('js/clinic/live_search.js')"></script>
 @endpush

@@ -225,7 +225,11 @@
 
                 <button type="button" class="public-nav-toggle" id="publicNavToggle" aria-label="فتح القائمة"
                     aria-expanded="false" aria-controls="publicMobileNav">
-                    <i class="fa-solid fa-bars"></i>
+                    <span class="public-nav-toggle-icon" aria-hidden="true">
+                        <i class="fa-solid fa-bars icon-open"></i>
+                        <i class="fa-solid fa-xmark icon-close"></i>
+                    </span>
+                    <span class="public-nav-toggle-label">القائمة</span>
                 </button>
 
                 <button type="button" class="theme-toggle" id="themeButton" aria-label="تغيير وضع الموقع">
@@ -558,13 +562,14 @@
          JAVASCRIPT
     ====================================================== --}}
 
-    <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{ asset('js/core/csp-handlers.js') }}"></script>
-<script src="{{ asset('js/core/public-nav.js') }}"></script>
-    <script src="{{ asset('js/doctor_details.js') }}"></script>
-    <script src="{{ asset('js/components/gallery.js') }}"></script>
+    <script src="@assetv('js/app.js')"></script>
+    <script src="@assetv('js/core/csp-handlers.js')"></script>
+<script src="@assetv('js/core/public-nav.js')"></script>
+    <script src="@assetv('js/doctor_details.js')"></script>
+    <script src="@assetv('js/components/gallery.js')"></script>
     <script src="{{ asset('sw.js') }}"></script>
 
+    <script src="@assetv('js/clinic/alpine-components.js')"></script>
     @include('partials.alpine')
 
     {{-- =====================================================

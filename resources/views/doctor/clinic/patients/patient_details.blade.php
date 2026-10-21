@@ -2,10 +2,10 @@
 @extends('doctor.layouts.app_clinc')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/print.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-payments.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/patient-files.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/print.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/clinic-payments.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/patient-files.css')">
 @endpush
 
 @section('title', 'بيانات المريض | ' . config('app.name'))
@@ -1737,8 +1737,8 @@
 
 
     @push('extra_java')
-        <script src="{{ asset('js/clinic/print.js') }}"></script>
-        <script src="{{ asset('js/clinic/clinic-payments.js') }}"></script>
+        <script src="@assetv('js/clinic/print.js')"></script>
+        <script src="@assetv('js/clinic/clinic-payments.js')"></script>
 
 
         <script nonce="{{ request()->attributes->get('csp_nonce') }}">

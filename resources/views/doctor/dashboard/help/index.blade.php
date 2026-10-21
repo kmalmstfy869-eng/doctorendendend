@@ -3,7 +3,7 @@
 @section('title', 'مركز المساعدة | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/help.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/help.css')">
 @endpush
 
 @section('content')

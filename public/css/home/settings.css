@@ -2129,3 +2129,74 @@ body.dark .pending-email-content p {
         transform: translateX(24px) !important;
     }
 }
+/* =========================================================
+   PASSWORD TOGGLE (EYE)
+========================================================= */
+
+.settings-input-wrapper.has-toggle input {
+    padding-left: 46px;
+}
+
+.settings-input-wrapper .settings-password-toggle {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-light, #718197);
+
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.settings-password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+.settings-password-toggle .eye-slash {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.settings-password-toggle.is-visible .eye-slash {
+    opacity: 1;
+}
+
+.settings-password-toggle:hover,
+.settings-password-toggle.is-visible {
+    color: var(--primary, #1769d1);
+    background: var(--primary-light, #eaf3ff);
+}
+
+.settings-password-toggle:focus-visible {
+    outline: 2px solid var(--primary, #1769d1);
+    outline-offset: 2px;
+}
+
+body.dark .settings-input-wrapper .settings-password-toggle {
+    color: #94a3b8;
+}
+
+body.dark .settings-password-toggle:hover,
+body.dark .settings-password-toggle.is-visible {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, .12);
+}
+
+
+.settings-input-wrapper {
+    position: relative;
+}

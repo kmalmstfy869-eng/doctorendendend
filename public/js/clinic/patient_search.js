@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 data-patient-id="${escapeHtml(String(patient.id))}"
                                 data-patient-name="${escapeHtml(patient.name || '')}"
                                 data-patient-phone="${escapeHtml(patient.phone || '')}"
+                                style="justify-content:flex-start"
                                 class="flex w-full items-center gap-3 border-b border-border/60 p-3 text-start transition last:border-b-0 hover:bg-muted/60"
                             >
 

@@ -3,8 +3,8 @@
 @section('title', 'ملفي الطبي | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/extra_doctor_details.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/doctor_details.css')">
+    <link rel="stylesheet" href="@assetv('css/home/extra_doctor_details.css')">
 
 
 @endpush

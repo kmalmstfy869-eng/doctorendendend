@@ -27,11 +27,11 @@
     <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
 
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/clinic/theme.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/style.css')">
+    <link rel="stylesheet" href="@assetv('css/base/tokens.css')">
+    <link rel="stylesheet" href="@assetv('css/clinic/theme.css')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet" href="{{ asset('css/clinic/responsive.css') }}">
+    <link rel="stylesheet" href="@assetv('css/clinic/responsive.css')">
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.js" integrity="sha384-cztVf4nptt4arwI8Ixfn8naubPgxH22BSvA0CuqFUCulIT+dgnb18vSqiZbbPDL1" crossorigin="anonymous" defer></script>
     @stack('extra_style')
     <link rel="stylesheet" href="{{ asset('css/clinic-tw.css') }}?v={{ @filemtime(public_path('css/clinic-tw.css')) ?: time() }}">
@@ -53,8 +53,8 @@
     </div>
   <script src="{{ asset('js/clinic/alpine-components.js') }}?v={{ @filemtime(public_path('js/clinic/alpine-components.js')) ?: time() }}"></script>
 @include('partials.alpine')
-    <script src="{{ asset('js/core/csp-handlers.js') }}"></script>
-<script src="{{ asset('js/clinic/app.js') }}"></script>
+    <script src="@assetv('js/core/csp-handlers.js')"></script>
+<script src="@assetv('js/clinic/app.js')"></script>
     @stack('extra_java')
     @stack('extra_scripts')
     @stack('scripts')

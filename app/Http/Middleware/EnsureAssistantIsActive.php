@@ -17,20 +17,36 @@ class EnsureAssistantIsActive
 
         $user = Auth::user();
 
-        // لو المستخدم مساعد فقط، نتأكد أن حسابه نشط
-        if ($user->doctorAssistant && ! $user->doctorAssistant->is_active) {
-
-            Auth::logout();
-
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()
-                ->route('login')
-                ->with('error', 'تم إيقاف حسابك من قِبل الطبيب.');
+        // مش مساعد → يكمل عادي
+        if (! $user->doctorAssistant) {
+            return $next($request);
         }
 
-        // طبيب أو أي مستخدم ليس مساعدًا → يكمل عادي
+        // 1) الحساب موقوف من الطبيب
+        if (! $user->doctorAssistant->is_active) {
+            return $this->kick($request, 'تم إيقاف حسابك من قِبل الطبيب.');
+        }
+
+        // 2) اشتراك الطبيب منتهي أو الباقة مش Clinic System
+        $doctor = $user->clinicDoctor();
+
+        if (! $doctor || ! $doctor->hasFeature('clinic_system')) {
+            return $this->kick(
+                $request,
+                'اشتراك الطبيب الحالي لا يتيح استخدام حسابات المساعدين.'
+            );
+        }
+
         return $next($request);
+    }
+
+    private function kick(Request $request, string $message): Response
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('error', $message);
     }
 }

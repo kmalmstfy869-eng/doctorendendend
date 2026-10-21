@@ -3,7 +3,7 @@
 @section('title', 'اشتراكاتي | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/plans.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/plans.css')">
 @endpush
 
 @section('content')

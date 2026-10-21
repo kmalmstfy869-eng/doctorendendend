@@ -2,7 +2,7 @@
 
 @section('title', 'سجل الحجوزات | ' . config('app.name'))
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @section('content')
@@ -528,7 +528,7 @@
 
 @push('extra_java')
     {{-- Live Search --}}
-    <script src="{{ asset('js/clinic/live_search.js') }}"></script>
+    <script src="@assetv('js/clinic/live_search.js')"></script>
 
     {{-- المصدر يشغّل اللايف سيرش --}}
     <script nonce="{{ request()->attributes->get('csp_nonce') }}">
@@ -577,5 +577,5 @@
     </script>
 
     {{-- Booking / Queue JavaScript --}}
-    <script src="{{ asset('js/clinic/booking-index.js') }}"></script>
+    <script src="@assetv('js/clinic/booking-index.js')"></script>
 @endpush

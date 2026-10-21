@@ -8,7 +8,7 @@
 @include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('doctors', [$doctor->user?->name ?? '', route('doctors.show', $doctor->id, false)])])
 @endpush
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
+<link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}?v={{ @filemtime(public_path('css/home/doctor_details.css')) ?: time() }}">
 @endpush
 @section('content')
 
@@ -194,14 +194,14 @@
                             </a>
 
 
-                            <a href="https://wa.me/{{ $doctor?->whatsapp }}" target="_blank" rel="noopener"
-                                class="med-whatsapp-action">
+     <a href="https://wa.me/20{{ ltrim($doctor?->whatsapp ?? '', '0') }}" target="_blank" rel="noopener"
+    class="med-whatsapp-action">
 
-                                <i class="fa-brands fa-whatsapp"></i>
+    <i class="fa-brands fa-whatsapp"></i>
 
-                                تواصل عبر واتساب
+    تواصل عبر واتساب
 
-                            </a>
+</a>
 
 
                             @if ($doctor->hasFeature('booking'))
@@ -923,31 +923,26 @@
 
                         </button>
 
+<a href="https://wa.me/20{{ ltrim($doctor?->whatsapp ?? '', '0') }}" target="_blank" rel="noopener"
+    class="med-sidebar-contact whatsapp">
 
-                        <a href="https://wa.me/{{ $doctor?->whatsapp }}" target="_blank" rel="noopener"
-                            class="med-sidebar-contact whatsapp">
+    <div>
+        <i class="fa-brands fa-whatsapp"></i>
+    </div>
 
-                            <div>
+    <span>
+        <small>
+            تواصل عبر
+        </small>
 
-                                <i class="fa-brands fa-whatsapp"></i>
+        <strong>
+            واتساب
+        </strong>
+    </span>
 
-                            </div>
+    <i class="fa-solid fa-chevron-left"></i>
 
-                            <span>
-
-                                <small>
-                                    تواصل عبر
-                                </small>
-
-                                <strong>
-                                    واتساب
-                                </strong>
-
-                            </span>
-
-                            <i class="fa-solid fa-chevron-left"></i>
-
-                        </a>
+</a>
 
                     </section>
 
@@ -1293,7 +1288,7 @@
             </script>
 
 
-            <script src="{{ asset('js/clinic/booking_user.js') }}"></script>
+            <script src="@assetv('js/clinic/booking_user.js')"></script>
         @endpush
     @endif
 

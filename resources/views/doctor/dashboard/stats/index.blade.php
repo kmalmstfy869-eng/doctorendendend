@@ -2,7 +2,7 @@
 @section('title', ' احصائيات مشاهده الملف |لوحة تحكم الطبيب')
 @section('content')
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/stats.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/stats.css')">
 @endpush
 
 

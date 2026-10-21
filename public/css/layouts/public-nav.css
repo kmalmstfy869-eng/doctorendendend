@@ -165,3 +165,78 @@ body.dark .public-mobile-nav {
         display: none !important;
     }
 }
+.public-nav-toggle {
+    width: auto;
+    height: 42px;
+    padding: 0 16px 0 14px;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--primary, #0d9488);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary, #0d9488) 8%, transparent);
+    color: var(--primary, #0d9488);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    position: relative;
+    transition: background .25s, color .25s, transform .15s;
+    animation: navHeartbeat 1.8s ease-out 1s 3;
+}
+
+.public-nav-toggle:active { transform: scale(.95); }
+
+.public-nav-toggle:hover,
+.public-nav-toggle[aria-expanded="true"] {
+    background: var(--primary, #0d9488);
+    color: #fff;
+    animation: none;
+}
+
+.public-nav-toggle-icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+}
+
+.public-nav-toggle-icon i {
+    position: absolute;
+    transition: opacity .2s, transform .25s;
+}
+
+.public-nav-toggle .icon-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.public-nav-toggle[aria-expanded="true"] .icon-open { opacity: 0; transform: rotate(90deg) scale(.6); }
+.public-nav-toggle[aria-expanded="true"] .icon-close { opacity: 1; transform: none; }
+
+@keyframes navHeartbeat {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary, #0d9488) 45%, transparent); }
+    70%  { box-shadow: 0 0 0 12px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (max-width: 380px) {
+    .public-nav-toggle { padding: 0 11px; gap: 6px; }
+    .public-nav-toggle-label { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-nav-toggle { animation: none; }
+}
+
+.public-nav-toggle {
+    flex-shrink: 0;
+    width: auto !important;
+    min-width: max-content;
+    height: 42px !important;
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+    border-radius: 999px !important;
+}
+
+.public-nav-toggle-label {
+    display: inline-block;
+    white-space: nowrap;
+}

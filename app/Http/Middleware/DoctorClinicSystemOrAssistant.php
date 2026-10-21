@@ -15,12 +15,12 @@ class DoctorClinicSystemOrAssistant
             return redirect()->route('login');
         }
 
-    if (! Auth::user()->can('use-clinic-system')) {
-        return redirect()->back()->with(
-            'error',
-            'هذه الميزة غير متاحة ضمن اشتراك العيادة الحالي، أو ليس لديك صلاحية للوصول إليها.'
-        );
-    }
+        if (! Auth::user()->can('use-clinic-system')) {
+            return redirect()->route('doctor.dashboard')->with(
+                'error',
+                'هذه الميزة غير متاحة ضمن اشتراك العيادة الحالي، أو ليس لديك صلاحية للوصول إليها.'
+            );
+        }
 
         return $next($request);
     }

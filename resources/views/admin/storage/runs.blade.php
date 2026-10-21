@@ -2,7 +2,7 @@
 @use('App\Services\PatientFileService')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @section('title', 'سجل النسخ الاحتياطي | لوحة الإدارة')

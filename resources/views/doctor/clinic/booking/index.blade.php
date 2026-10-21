@@ -2,14 +2,14 @@
 
 @section('title', 'الحجوزات والطابور | ' . config('app.name'))
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
     @if ($isClinicSystem)
-        <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-live-messages.css') }}">
+        <link rel="stylesheet" href="@assetv('css/doctor/clinic/clinic-live-messages.css')">
     @endif
 @endpush
     @once('modal-variants-css')
         @push('extra_style')
-            <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">
+            <link rel="stylesheet" href="@assetv('css/clinic/modal_variants.css')">
         @endpush
     @endonce
 @section('content')
@@ -449,19 +449,19 @@
                                                 </a>
                                             @endif
 
-                                            <form method="POST" action="{{ route('clinic.bookings.call', $booking) }}">
+                                            <!--<form method="POST" action="{{ route('clinic.bookings.call', $booking) }}">-->
 
-                                                @csrf
+                                            <!--    @csrf-->
 
-                                                <button type="submit" class="btn btn-outline btn-sm">
+                                            <!--    <button type="submit" class="btn btn-outline btn-sm">-->
 
-                                                    <i data-lucide="megaphone" class="h-4 w-4"></i>
+                                            <!--        <i data-lucide="megaphone" class="h-4 w-4"></i>-->
 
-                                                    استدعاء
+                                            <!--        استدعاء-->
 
-                                                </button>
+                                            <!--    </button>-->
 
-                                            </form>
+                                            <!--</form>-->
 
                                             <form method="POST" action="{{ route('clinic.bookings.start', $booking) }}">
 
@@ -1377,10 +1377,10 @@
         </script>
 
 
-        <script src="{{ asset('js/clinic/booking-index.js') }}"></script>
+        <script src="@assetv('js/clinic/booking-index.js')"></script>
 
         @if ($liveMessagesConfig)
-            <script src="{{ asset('js/clinic/live-messages.js') }}"></script>
+            <script src="@assetv('js/clinic/live-messages.js')"></script>
         @endif
     @endpush
 

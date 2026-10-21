@@ -1,8 +1,8 @@
 @extends('doctor.layouts.app_clinc')
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/print.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/visits.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/print.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/visits.css')">
 @endpush
 @section('title', 'الزيارات والكشوفات | ' . config('app.name'))
 
@@ -84,8 +84,8 @@
     </x-doctor.clinic.visit-form>
 
     @push('extra_java')
-        <script src="{{ asset('js/clinic/live_search.js') }}"></script>
-        <script src="{{ asset('js/clinic/print.js') }}"></script>
+        <script src="@assetv('js/clinic/live_search.js')"></script>
+        <script src="@assetv('js/clinic/print.js')"></script>
         <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             document.addEventListener('DOMContentLoaded', function () {
                 if (window.lucide) {

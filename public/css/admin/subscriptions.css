@@ -199,7 +199,7 @@
 .sub-search{position:relative}
 .sub-search__list{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:30;max-height:260px;overflow:auto;border-radius:16px;
   background:var(--card-bg,#1f2937);border:1px solid rgba(127,127,127,.25);box-shadow:0 20px 44px rgba(0,0,0,.4)}
-.sub-search__item{display:flex;align-items:center;gap:.7rem;width:100%;padding:.7rem 1rem;border:0;background:transparent;color:inherit;
+.sub-search__item{display:flex;align-items:center;justify-content:flex-start;gap:.7rem;width:100%;padding:.7rem 1rem;border:0;background:transparent;color:inherit;
   text-align:start;cursor:pointer;font-family:inherit;transition:.15s}
 .sub-search__item:hover{background:rgba(99,102,241,.16)}
 .sub-search__item small{display:block;opacity:.65;font-size:.75rem}

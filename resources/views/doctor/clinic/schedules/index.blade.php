@@ -1,11 +1,11 @@
 @extends('doctor.layouts.app_clinc')
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @once('modal-variants-css')
     @push('extra_style')
-        <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">
+        <link rel="stylesheet" href="@assetv('css/clinic/modal_variants.css')">
     @endpush
 @endonce
 @section('title', 'جدول العيادة | ' . config('app.name'))

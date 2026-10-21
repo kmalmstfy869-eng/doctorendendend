@@ -3,9 +3,9 @@
 @section('title', 'تقييماتي | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/ratings.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/ratings.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/reviews-page.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/ratings.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/readability/ratings.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/reviews-page.css')">
 @endpush
 
 @section('content')

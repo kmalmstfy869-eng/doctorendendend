@@ -3,8 +3,8 @@
 @section('title', 'تعديل الملف الطبي | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/subscription.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/edit.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/subscription.css')">
+    <link rel="stylesheet" href="@assetv('css/admin/edit.css')">
 
 @endpush
 

@@ -6,7 +6,7 @@
 
 @section('page-description', 'عرض وإدارة المستخدمين ومعرفة الوظائف التي قاموا بنشرها')
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/admin/jobs.css') }}">
+    <link rel="stylesheet" href="@assetv('css/admin/jobs.css')">
 @endpush
 @section('content')
 

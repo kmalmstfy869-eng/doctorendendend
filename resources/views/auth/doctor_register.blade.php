@@ -889,6 +889,6 @@
 
     </div>
 @push('scripts')
-    <script src="{{ asset('js/password_strength.js') }}"></script>
+    <script src="@assetv('js/password_strength.js')"></script>
 @endpush
 @endsection

@@ -3,7 +3,7 @@
 @section('title', 'إرسال إشعار | لوحة تحكم الإدارة')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/admin/notifications.css') }}">
+    <link rel="stylesheet" href="@assetv('css/admin/notifications.css')">
 @endpush
 
 @section('content')

@@ -5,7 +5,7 @@
 @include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('jobs', [$job->title, route('jobs.show', $job->id, false)])])
 @endpush
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/home/doctor_details.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/doctor_details.css')">
 @endpush
 
 @section('content')

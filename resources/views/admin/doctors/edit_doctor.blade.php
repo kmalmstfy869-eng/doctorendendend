@@ -481,7 +481,7 @@
 
                                 <div class="input-wrapper">
 
-                                    <i class="fa-solid fa-user-clock"></i>
+                         
 
                                     <input id="experience" type="number" name="experience"
                                         value="{{ old('experience', $doctor->experience) }}"
@@ -538,7 +538,7 @@
 
                                 <div class="input-wrapper">
 
-                                    <i class="fa-solid fa-money-bill-wave"></i>
+                            
 
                                     <input id="consultationPrice" type="number" name="consultation_price"
                                         value="{{ old('consultation_price', $doctor->consultation_price) }}"
@@ -894,7 +894,7 @@
 
                                         <div class="input-wrapper">
 
-                                            <i class="fa-solid fa-box"></i>
+                                          
 
                                             <select id="subscriptionPlan" name="plan_id" required>
 
@@ -1054,7 +1054,7 @@
 
                                         <div class="input-wrapper">
 
-                                            <i class="fa-solid fa-map-location-dot"></i>
+                                            
 
                                             <input id="googleMapsUrl" type="url" name="google_maps_url"
                                                 value="{{ old('google_maps_url', $doctor->google_maps_url ?? '') }}"

@@ -3,8 +3,8 @@
 @section('title', 'الإشعارات | لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/notifications.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/no_results.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/notifications.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/no_results.css')">
 @endpush
 
 @section('content')

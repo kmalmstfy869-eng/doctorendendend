@@ -139,7 +139,7 @@
     </section>
 
     @push('scripts')
-        <script src="{{ asset('js/search_jobs.js') }}"></script>
+        <script src="@assetv('js/search_jobs.js')"></script>
     @endpush
 
 @endsection

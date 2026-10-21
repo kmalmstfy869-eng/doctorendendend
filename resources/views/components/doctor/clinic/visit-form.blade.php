@@ -125,7 +125,7 @@
 @once
     @once('modal-variants-css')
         @push('extra_style')
-            <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">
+            <link rel="stylesheet" href="@assetv('css/clinic/modal_variants.css')">
         @endpush
     @endonce
 
@@ -505,7 +505,7 @@
 @if (!$isPatientLocked)
     @once('bq-patient-search-js')
         @push('extra_java')
-            <script src="{{ asset('js/clinic/patient_search.js') }}"></script>
+            <script src="@assetv('js/clinic/patient_search.js')"></script>
         @endpush
     @endonce
 @endif

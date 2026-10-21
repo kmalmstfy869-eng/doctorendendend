@@ -2,8 +2,8 @@
 
 @section('title', 'المدفوعات والإيرادات | ' . config('app.name'))
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-payments.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/clinic-payments.css')">
 
 @endpush
 
@@ -1198,7 +1198,7 @@
 
 @push('extra_java')
 
-    <script src="{{ asset('js/clinic/patient_search.js') }}"></script>
+    <script src="@assetv('js/clinic/patient_search.js')"></script>
 
     {{-- مودال تعديل الدفع بيحتاج نفس الإعدادات المستخدمة في صفحة الحجوزات --}}
     <script nonce="{{ request()->attributes->get('csp_nonce') }}">
@@ -1208,8 +1208,8 @@
         };
     </script>
 
-    <script src="{{ asset('js/clinic/booking-index.js') }}"></script>
-    <script src="{{ asset('js/clinic/clinic-payments.js') }}"></script>
-    <script src="{{ asset('js/clinic/payment-edit.js') }}"></script>
+    <script src="@assetv('js/clinic/booking-index.js')"></script>
+    <script src="@assetv('js/clinic/clinic-payments.js')"></script>
+    <script src="@assetv('js/clinic/payment-edit.js')"></script>
 
 @endpush

@@ -10448,6 +10448,8 @@ body.dark-mode .doctor-pending-actions a[href*="/specialties/"]:hover {
     font-size: 14px;
     font-weight: 700;
     color: #222;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 
@@ -10625,6 +10627,10 @@ body.dark-mode .doctor-pending-actions a[href*="/specialties/"]:hover {
 
 body.dark-mode .users-card {
     background: #1e1e2d;
+}
+
+body.dark-mode .users-card .table-responsive {
+    background-color: transparent;
 }
 
 body.dark-mode .users-table thead {

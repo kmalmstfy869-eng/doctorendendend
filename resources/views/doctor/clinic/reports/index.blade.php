@@ -5,7 +5,7 @@
 @section('content')
 
     @push('extra_style')
-        <link rel="stylesheet" href="{{ asset('css/doctor/clinic/report.css') }}">
+        <link rel="stylesheet" href="@assetv('css/doctor/clinic/report.css')">
     @endpush
 
     <main class="mx-auto w-full max-w-[1400px] px-3 py-5 sm:px-5 sm:py-6">

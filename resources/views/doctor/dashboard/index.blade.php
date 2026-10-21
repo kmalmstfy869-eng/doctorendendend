@@ -2,13 +2,13 @@
 @section('title', ' الصفحة الرئيسية|لوحة تحكم الطبيب')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/topbar.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/account&notification.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/subscription.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/no_results.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/account-notification.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/readability/subscription.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/pending-review.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/topbar.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/account&notification.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/subscription.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/no_results.css')">
+  <link rel="stylesheet" href="@assetv('css/doctor/dashboard/readability/account-notification.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/readability/subscription.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/pending-review.css')">
 @endpush
 
 @section('content')

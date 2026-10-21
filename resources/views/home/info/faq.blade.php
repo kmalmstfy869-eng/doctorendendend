@@ -6,7 +6,7 @@
 @include('home.layout._jsonld', ['data' => \App\Support\JsonLd::page('faq')])
 @endpush
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/public/faq.css') }}">
+    <link rel="stylesheet" href="@assetv('css/public/faq.css')">
 @endpush
 
 @section('content')

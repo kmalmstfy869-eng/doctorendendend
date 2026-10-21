@@ -2,7 +2,7 @@
 
 @section('title', 'لوحة تحكم العيادة | ' . config('app.name'))
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @section('content')
@@ -366,5 +366,5 @@
         };
     </script>
 
-    <script src="{{ asset('js/clinic/dashboard.js') }}"></script>
+    <script src="@assetv('js/clinic/dashboard.js')"></script>
 @endpush

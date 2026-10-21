@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Error Pages System — motion layer (purely decorative, content never depends on it)
+   ========================================================================== */
+
+@keyframes ep-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ep-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ep-twinkle { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes ep-pulse-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+
+.error-page__content > * { animation: ep-rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+.error-page__content > :nth-child(2) { animation-delay: .06s; }
+.error-page__content > :nth-child(3) { animation-delay: .12s; }
+.error-page__content > :nth-child(4) { animation-delay: .18s; }
+.error-page__content > :nth-child(5) { animation-delay: .24s; }
+.error-page__visual { animation: ep-rise .8s .1s cubic-bezier(.2, .7, .2, 1) both; }
+.error-links { animation: ep-rise .7s .3s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* Gentle, slow float — limited iterations to avoid constant motion */
+.error-illustration__img { animation: ep-float 6s ease-in-out 1s 3; }
+.error-illustration__spark { animation: ep-twinkle 3.2s ease-in-out infinite; }
+.error-illustration__spark--2 { animation-delay: 1s; }
+.error-illustration__spark--3 { animation-delay: 2s; }
+
+.error-page__pulse path { stroke-dasharray: 120; animation: ep-pulse-draw 1.4s .4s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .error-page *, .error-page *::before, .error-page *::after {
+        animation: none !important; /* justified: user OS preference must win */
+        transition: none !important;
+    }
+}

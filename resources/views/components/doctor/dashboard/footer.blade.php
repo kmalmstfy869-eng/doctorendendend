@@ -69,12 +69,13 @@
 
 </footer>
 
-<script src="{{ asset('js/core/csp-handlers.js') }}"></script>
-<script src="{{ asset('js/app_doctor.js') }}"></script>
-<script src="{{ asset('js/doctor_details.js') }}"></script>
-<script src="{{ asset('js/components/gallery.js') }}"></script>
+<script src="@assetv('js/core/csp-handlers.js')"></script>
+<script src="@assetv('js/app_doctor.js')"></script>
+<script src="@assetv('js/doctor_details.js')"></script>
+<script src="@assetv('js/components/gallery.js')"></script>
     <script src="{{ asset('sw.js') }}"></script>
-    <script src="{{ asset('js/push-notifications.js') }}"></script>
+    <script src="@assetv('js/push-notifications.js')"></script>
+    <script src="@assetv('js/clinic/alpine-components.js')"></script>
     @include('partials.alpine')
  @stack('scripts')
  @stack('extra_scripts')

@@ -1,8 +1,8 @@
 @extends('doctor.layouts.app_clinc')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/patient-files.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/patient-files.css')">
 @endpush
 
 @section('title', 'ملفات المرضى | ' . config('app.name'))
@@ -65,7 +65,7 @@
     </main>
 
     @push('extra_java')
-        <script src="{{ asset('js/clinic/live_search.js') }}"></script>
+        <script src="@assetv('js/clinic/live_search.js')"></script>
         <script nonce="{{ request()->attributes->get('csp_nonce') }}">
             document.addEventListener('DOMContentLoaded', function() {
                 if (window.lucide) {

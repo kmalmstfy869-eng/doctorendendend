@@ -32,15 +32,15 @@
     <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
     <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
 
-    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/edit.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/doctor/dashboard/ratings.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/settings.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/theme.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}?v={{ @filemtime(public_path('css/admin/admin.css')) ?: time() }}">
+    <link rel="stylesheet" href="@assetv('css/admin/edit.css')">
+    <link rel="stylesheet" href="@assetv('css/doctor/dashboard/ratings.css')">
+    <link rel="stylesheet" href="@assetv('css/base/tokens.css')">
+    <link rel="stylesheet" href="@assetv('css/admin/theme.css')">
+    <link rel="stylesheet" href="@assetv('css/admin/responsive.css')">
     {{-- ستايل صفحات الأدمن الجديدة (كل الـ selectors بتبدأ بـ ap-) --}}
-    <link rel="stylesheet" href="{{ asset('css/admin/admin-pro.css') }}">
+    <link rel="stylesheet" href="@assetv('css/admin/admin-pro.css')">
+      @stack('extra_style')
 </head>
 
 <body>
@@ -320,12 +320,6 @@
                     <i class="fa-solid fa-moon" id="themeIcon"></i>
                 </button>
 
-                <button type="button" class="header-btn" title="الإشعارات">
-                    <i class="fa-regular fa-bell"></i>
-                    @if (($notificationsCount ?? 0) > 0)
-                        <span class="notification-dot"></span>
-                    @endif
-                </button>
 
                 <div class="admin-header">
                     <div class="admin-header-avatar"><i class="fa-solid fa-user-shield"></i></div>
@@ -348,18 +342,19 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 
-    <script src="{{ asset('js/app_admin.js') }}"></script>
-    <script src="{{ asset('js/core/csp-handlers.js') }}"></script>
-<script src="{{ asset('js/core/admin-nav.js') }}"></script>
+    <script src="@assetv('js/app_admin.js')"></script>
+    <script src="@assetv('js/core/csp-handlers.js')"></script>
+<script src="@assetv('js/core/admin-nav.js')"></script>
 
     {{-- سكربتات الصفحات (زي live_search.js) --}}
     @stack('extra_java')
     @stack('extra_scripts')
     @stack('scripts')
 
+    <script src="@assetv('js/clinic/alpine-components.js')"></script>
     @include('partials.alpine')
     <script src="{{ asset('sw.js') }}"></script>
-    <script src="{{ asset('js/core/table-cards.js') }}"></script>
+    <script src="@assetv('js/core/table-cards.js')"></script>
 </body>
 
 </html>

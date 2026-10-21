@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/home/pagination.css') }}">
+    <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
     <link rel="stylesheet"
         href="{{ asset('css/admin/extra-storage.css') }}?v={{ @filemtime(public_path('css/admin/extra-storage.css')) ?: time() }}">
 @endpush

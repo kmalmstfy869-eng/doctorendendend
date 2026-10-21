@@ -2,8 +2,9 @@
 
 @section('title', 'مساعدو الطبيب | ' . config('app.name'))
 @push('extra_style')
-    <link rel="stylesheet" href="{{ asset('css/doctor/clinic/clinic-assistants.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/clinic/modal_variants.css') }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/clinic-assistants.css')">
+    <link rel="stylesheet" href="@assetv('css/clinic/modal_variants.css')">
+     <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
 @endpush
 
 @section('content')
@@ -1100,7 +1101,7 @@
             };
         </script>
 
-        <script src="{{ asset('js/clinic/assistants.js') }}"></script>
+        <script src="@assetv('js/clinic/assistants.js')"></script>
     @endpush
 
 @endsection

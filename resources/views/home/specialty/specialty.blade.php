@@ -101,7 +101,7 @@
     </section>
 
     @push('scripts')
-        <script src="{{ asset('js/search_specialties.js') }}"></script>
+        <script src="@assetv('js/search_specialties.js')"></script>
     @endpush
 
 @endsection

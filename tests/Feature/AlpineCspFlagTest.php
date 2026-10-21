@@ -1,13 +1,7 @@
 <?php
 
-it('keeps the standard build and the eval allowance when the flag is off', function () {
+it('always serves the csp build and never allows eval', function () {
     config(['alpine.csp' => false]);
-    expect(view('partials.alpine')->render())->toContain('npm/alpinejs@3.16.2')->not->toContain('alpinejs/csp');
-    expect($this->get('/login')->headers->get('Content-Security-Policy'))->toContain("'unsafe-eval'");
-});
-
-it('uses the csp build and drops the eval allowance when the flag is on', function () {
-    config(['alpine.csp' => true]);
     expect(view('partials.alpine')->render())->toContain('alpinejs/csp@3.16.2')->not->toContain('npm/alpinejs@');
     expect($this->get('/login')->headers->get('Content-Security-Policy'))->not->toContain('unsafe-eval');
 });

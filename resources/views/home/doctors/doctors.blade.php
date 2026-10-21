@@ -179,7 +179,7 @@
     </x-home.banner.firstbanner>
 
     @push('scripts')
-        <script src="{{ asset('js/search_doctor.js') }}"></script>
+        <script src="@assetv('js/search_doctor.js')"></script>
     @endpush
 
 @endsection

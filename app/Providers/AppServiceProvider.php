@@ -15,6 +15,7 @@ use Illuminate\Contracts\Validation\UncompromisedVerifier;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -83,6 +84,10 @@ class AppServiceProvider extends ServiceProvider
         */
 
         Carbon::setLocale('ar');
+
+        Blade::directive("assetv", function ($expression) {
+            return "<?php echo e(asset({$expression})).\"?v=\".(@filemtime(public_path({$expression})) ?: time()); ?>";
+        });
 
         RateLimiter::for('book', function (Request $request) {
 
