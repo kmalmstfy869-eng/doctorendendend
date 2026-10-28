@@ -253,10 +253,10 @@
                             {{-- آخر موعد --}}
 
                             <div class="form-group">
-
-                                <label>
-                                    آخر موعد للتقديم
-                                </label>
+<label>
+    آخر موعد للتقديم
+    <span class="required">*</span>
+</label>
 
                                 <input
                                     type="date"

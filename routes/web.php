@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Clinic\OnlineBookingController;
 use App\Http\Controllers\User\ContactMessageController;
 use App\Http\Controllers\User\FavoriteController;
+use App\Http\Controllers\User\SeoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,17 +34,29 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('redirect_assistant');
 });
 
-
+/*
+|--------------------------------------------------------------------------
+| إنشاء الوظائف (المستخدم العادي فقط)
+| الدكتور له مساره الخاص في doctor.php
+|--------------------------------------------------------------------------
+*/
+Route::middleware([
+    'auth',
+    'loginverified',
+    'redirect_admin',
+    'redirect_doctor',
+    'redirect_assistant',
+])->group(function () {
 
     Route::get('/jobs/create', [JobsController::class, 'create'])
-        ->name('jobs.create')->middleware('loginverified');
+        ->name('jobs.create');
 
     Route::post('/jobs', [JobsController::class, 'store'])
         ->name('job.store')
-        ->middleware(['throttle:jobs','auth','loginverified']);
+        ->middleware('throttle:jobs');
+});
+
 /*
-
-
 |--------------------------------------------------------------------------
 | Public pages
 | loginverified: المسجل دخول وغير المتأكد يتحول لصفحة التأكيد،
@@ -71,7 +84,10 @@ Route::middleware([
 
     Route::resource('doctors', DoctorController::class)->only(['index', 'show']);
 
-    Route::resource('jobs', JobsController::class)->except(['create', 'store'])->middlewareFor(['update', 'destroy'], ['auth', 'throttle:jobs-manage'])->middlewareFor('edit', 'auth');
+    Route::resource('jobs', JobsController::class)
+        ->except(['create', 'store'])
+        ->middlewareFor(['update', 'destroy'], ['auth', 'throttle:jobs-manage'])
+        ->middlewareFor('edit', 'auth');
 
     Route::post(
         '/doctors/{doctor}/book',
@@ -93,11 +109,12 @@ Route::middleware([
     })->name('faq');
 
     Route::post('ratings', [RatingsController::class, 'store'])->name('ratings.store')->middleware('throttle:ratings');
+
 });
 
 
-Route::get('/robots.txt', [\App\Http\Controllers\User\SeoController::class, 'robots'])->name('robots');
-Route::get('/sitemap.xml', [\App\Http\Controllers\User\SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 require __DIR__.'/admin.php';
 require __DIR__.'/doctor.php';
 require __DIR__.'/auth.php';

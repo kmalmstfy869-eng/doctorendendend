@@ -1,5 +1,6 @@
-
 {{-- resources/views/settings/sections/jobs.blade.php --}}
+
+@php($isDoctorArea = request()->routeIs('doctor.*'))
 
 <div class="profile-form">
 
@@ -17,8 +18,8 @@
 
         </div>
 
-        <a href="{{ route('jobs.create') }}"
-           class="settings-primary-button">
+        <a href="{{ $isDoctorArea ? route('doctor.jobs.createwithdoctor') : route('jobs.create') }}"
+            class="settings-primary-button">
 
             <i class="fa-solid fa-plus"></i>
 
@@ -34,7 +35,6 @@
         <div class="jobs-list">
 
             @foreach ($jobs as $job)
-
                 <div class="job-item">
 
                     <div class="job-item-icon">
@@ -56,13 +56,12 @@
 
                                 <i class="fa-regular fa-calendar"></i>
 
-                                {{ $job->created_at->format('Y-m-d') }}
+                                {{ $job->created_at?->format('Y-m-d') ?? 'غير محدد' }}
 
                             </span>
 
 
                             @if ($job->status === 'pending')
-
                                 <span class="job-status pending">
 
                                     <i class="fa-solid fa-clock"></i>
@@ -70,9 +69,7 @@
                                     قيد المراجعة
 
                                 </span>
-
                             @elseif ($job->status === 'approved')
-
                                 <span class="job-status approved">
 
                                     <i class="fa-solid fa-circle-check"></i>
@@ -80,9 +77,7 @@
                                     منشورة
 
                                 </span>
-
                             @elseif ($job->status === 'rejected')
-
                                 <span class="job-status rejected">
 
                                     <i class="fa-solid fa-circle-xmark"></i>
@@ -90,7 +85,6 @@
                                     مرفوضة
 
                                 </span>
-
                             @endif
 
                         </div>
@@ -100,8 +94,7 @@
 
                     <div class="job-item-actions">
 
-                        <a
-                            href="{{ route('jobs.show', $job) }}"
+                        <a href="{{ $isDoctorArea ? route('doctor.jobs.showwithdoctor', $job) : route('jobs.show', $job) }}"
                             class="job-action view">
 
                             <i class="fa-solid fa-eye"></i>
@@ -111,8 +104,7 @@
                         </a>
 
 
-                        <a
-                            href="{{ route('jobs.edit', $job) }}"
+                        <a href="{{ $isDoctorArea ? route('doctor.jobs.editwithdoctor', $job) : route('jobs.edit', $job) }}"
                             class="job-action edit">
 
                             <i class="fa-solid fa-pen"></i>
@@ -121,18 +113,13 @@
 
                         </a>
 
-
-                        <form
-                            action="{{ route('jobs.destroy', $job) }}"
-                            method="POST"
-                            data-confirm="هل أنت متأكد من حذف هذه الوظيفة؟">
+                        <form action="{{ $isDoctorArea ? route('doctor.jobs.destroy', $job) : route('jobs.destroy', $job) }}"
+                            method="POST" data-confirm="هل أنت متأكد من حذف هذه الوظيفة؟">
 
                             @csrf
                             @method('DELETE')
 
-                            <button
-                                type="submit"
-                                class="job-action delete">
+                            <button type="submit" class="job-action delete">
 
                                 <i class="fa-solid fa-trash"></i>
 
@@ -145,7 +132,6 @@
                     </div>
 
                 </div>
-
             @endforeach
 
         </div>
@@ -153,9 +139,7 @@
         @if ($jobs instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator)
             <div class="mt-4">{{ $jobs->links('vendor.pagination.custom') }}</div>
         @endif
-
     @else
-
         <div class="empty-state">
 
             <div class="empty-state-icon">
@@ -172,8 +156,8 @@
                 لم تقم بنشر أي وظيفة حتى الآن.
             </p>
 
-            <a href="{{ route('jobs.create') }}"
-               class="settings-primary-button">
+            <a href="{{ $isDoctorArea ? route('doctor.jobs.createwithdoctor') : route('jobs.create') }}"
+                class="settings-primary-button">
 
                 <i class="fa-solid fa-plus"></i>
 
@@ -186,4 +170,3 @@
     @endif
 
 </div>
-

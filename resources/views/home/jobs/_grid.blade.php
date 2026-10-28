@@ -27,12 +27,12 @@
 
                     <div class="job-info-item">
                         <i class="fa-solid fa-location-dot"></i>
-                        {{ $job->location ?? 'لم يتم التحديد' }}
+                        {{ $job->location ?: 'لم يتم التحديد' }}
                     </div>
 
                     <div class="job-info-item">
                         <i class="fa-solid fa-clock"></i>
-                        {{ $job->job_type }}
+                        {{ $job->job_type ?: 'غير محدد' }}
                     </div>
 
                 </div>
@@ -45,11 +45,11 @@
 
                     <span class="salary-value">
                         @if ($job->salary_min && $job->salary_max)
-                            {{ $job->salary_min }} - {{ $job->salary_max }} جنيه
+                            {{ number_format($job->salary_min) }} - {{ number_format($job->salary_max) }} جنيه
                         @elseif ($job->salary_min)
-                            من {{ $job->salary_min }} جنيه
+                            من {{ number_format($job->salary_min) }} جنيه
                         @elseif ($job->salary_max)
-                            حتى {{ $job->salary_max }} جنيه
+                            حتى {{ number_format($job->salary_max) }} جنيه
                         @else
                             غير محدد
                         @endif

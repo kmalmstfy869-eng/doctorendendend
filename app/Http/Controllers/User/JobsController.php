@@ -46,8 +46,8 @@ class JobsController extends Controller
         return view('home.jobs.jobs', compact('jobs', 'page_job', 'totaljobs'));
     }
 
-    public function create(){
-
+    public function create()
+    {
         if (!Auth::check()) {
             return redirect()
                 ->back()
@@ -57,22 +57,38 @@ class JobsController extends Controller
         return view("home.jobs.create_jobs");
     }
 
+    public function createwithdoctor()
+    {
+        if (!Auth::check()) {
+            return redirect()
+                ->back()
+                ->with('error', 'يجب عليك تسجيل الدخول أولًا 🤷‍♀️');
+        }
+
+        return view("doctor.dashboard.jobs.create_jobs");
+    }
 
     public function store(StoreJobRequest $request)
     {
+        $user = Auth::user();
+
+        // الأدمن والمساعد ممنوعين من النشر (عدّل أسماء الـ roles حسب عندك)
+        if (in_array($user->role, ['admin', 'assistant'], true)) {
+            abort(403);
+        }
+
         try {
 
             $data = $request->validated();
 
             $data['user_id'] = Auth::id();
 
-
             $data['status'] = 'pending';
 
             Job::create($data);
 
             return redirect()
-                ->route('jobs.index')
+                ->back()
                 ->with(
                     'success',
                     'تم إضافة الوظيفة بنجاح، وسيتم مراجعتها من الإدارة قبل نشرها.'
@@ -90,10 +106,6 @@ class JobsController extends Controller
                 );
         }
     }
-
-
-
-
 
     public function show(Job $job)
     {
@@ -113,33 +125,53 @@ class JobsController extends Controller
         );
     }
 
+    public function showwithdoctor(Job $job)
+    {
+        $viewer = Auth::user();
+        $canSeeAll = $viewer && ($viewer->id === $job->user_id || $viewer->role === 'admin');
+        if (! $canSeeAll && ! Job::active()->whereKey($job->id)->exists()) {
+            abort(404);
+        }
+
+        $job->load("user");
+
+        return view(
+            "doctor.dashboard.jobs.job_details",
+            compact("job")
+        );
+    }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
     {
-/** @var \App\Models\User $user */
+        /** @var \App\Models\User $user */
         $user = Auth::user();
-        $job = $user->jobs()->findOrFail($id);;
+        $job = $user->jobs()->findOrFail($id);
 
         return view('home.jobs.edit_job', compact('job'));
     }
 
+    public function editwithdoctor(string $id)
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $job = $user->jobs()->findOrFail($id);
+
+        return view('doctor.dashboard.jobs.edit_job', compact('job'));
+    }
 
     /**
      * Update the specified resource in storage.
      */
-
     public function update(StoreJobRequest $request, string $id)
     {
         try {
 
-/** @var \App\Models\User $user */
-
-        $user = Auth::user();
-        $job = $user->jobs()->findOrFail($id);
-
+            /** @var \App\Models\User $user */
+            $user = Auth::user();
+            $job = $user->jobs()->findOrFail($id);
 
             $data = $request->validated();
 
@@ -149,7 +181,7 @@ class JobsController extends Controller
             $job->update($data);
 
             return redirect()
-                ->route('profile')
+                ->back()
                 ->with(
                     'success',
                     'تم تعديل الوظيفة بنجاح، وسيتم مراجعة التعديلات من الإدارة قبل نشرها مرة أخرى.'
@@ -168,9 +200,6 @@ class JobsController extends Controller
         }
     }
 
-
-
-
     /**
      * Remove the specified resource from storage.
      */
@@ -178,19 +207,15 @@ class JobsController extends Controller
     {
         try {
 
-         /** @var \App\Models\User $user */
-
-        $user = Auth::user();
-        $job = $user->jobs()->findOrFail($id);
+            /** @var \App\Models\User $user */
+            $user = Auth::user();
+            $job = $user->jobs()->findOrFail($id);
 
             $job->delete();
 
             return redirect()
-                ->route('profile')
-                ->with(
-                    'success',
-                    'تم حذف الوظيفة بنجاح.'
-                );
+                ->route($user->role === 'doctor' ? 'doctor.dashboard' : 'profile')
+                ->with('success', 'تم حذف الوظيفة بنجاح.');
 
         } catch (\Throwable $e) {
             report($e);

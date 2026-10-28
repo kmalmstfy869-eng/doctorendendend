@@ -8,6 +8,7 @@ use App\Http\Controllers\Doctor\DoctorReviewsController;
 use App\Http\Controllers\Doctor\NotificationController;
 use App\Http\Controllers\Doctor\SubscriptionController;
 use App\Http\Controllers\Doctor\DoctorStatsController;
+use App\Http\Controllers\User\JobsController;
 
 Route::middleware(['auth', 'verified', 'doctor', 'load_doctor','redirect_admin','redirect_assistant'])
     ->prefix('doctor')
@@ -30,6 +31,22 @@ Route::middleware(['auth', 'verified', 'doctor', 'load_doctor','redirect_admin',
         Route::put('/profile', [DoctorProfileController::class, 'update'])
             ->name('profile.update')->middleware('throttle:doctor-profile');
 
+        Route::get('/jobs/create', [JobsController::class, 'createwithdoctor'])
+            ->name('jobs.createwithdoctor')
+            ->middleware(['loginverified', 'doctor_approved']);
+
+        Route::post('/jobs', [JobsController::class, 'store'])
+            ->name('jobs.store')
+            ->middleware(['loginverified', 'doctor_approved', 'throttle:jobs']);
+
+        Route::get('/jobs/{job}/edit', [JobsController::class, 'editwithdoctor'])
+            ->name('jobs.editwithdoctor')->middleware('loginverified');
+
+    Route::get('/jobs/{job}', [JobsController::class, 'showwithdoctor'])
+        ->name('jobs.showwithdoctor')->middleware('loginverified');
+        Route::resource('jobs', JobsController::class)
+            ->only(['update', 'destroy'])
+            ->middlewareFor(['update', 'destroy'], ['auth', 'throttle:jobs-manage']);
 
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('notifications.index');

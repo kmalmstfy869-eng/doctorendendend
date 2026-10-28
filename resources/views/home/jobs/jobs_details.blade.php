@@ -10,6 +10,14 @@
 
 @section('content')
 
+    @php
+        $waNumber = preg_replace('/\D/', '', (string) $job->whatsapp);
+        if (str_starts_with($waNumber, '0')) {
+            $waNumber = '2' . $waNumber;
+        }
+        $phoneNumber = preg_replace('/[^\d+]/', '', (string) $job->phone);
+    @endphp
+
     <section class="page-header">
 
         <div class="container">
@@ -120,7 +128,7 @@
                                 </span>
 
                                 <strong>
-                                    {{ $job->location ?? 'لم يتم التحديد' }}
+                                    {{ $job->location ?: 'لم يتم التحديد' }}
                                 </strong>
 
                             </div>
@@ -144,7 +152,7 @@
                                 </span>
 
                                 <strong>
-                                    {{ $job->job_type }}
+                                    {{ $job->job_type ?: 'غير محدد' }}
                                 </strong>
 
                             </div>
@@ -170,11 +178,11 @@
                                 <strong>
 
                                     @if ($job->salary_min && $job->salary_max)
-                                        {{ $job->salary_min }} - {{ $job->salary_max }} جنيه
+                                        {{ number_format($job->salary_min) }} - {{ number_format($job->salary_max) }} جنيه
                                     @elseif ($job->salary_min)
-                                        من {{ $job->salary_min }} جنيه
+                                        من {{ number_format($job->salary_min) }} جنيه
                                     @elseif ($job->salary_max)
-                                        حتى {{ $job->salary_max }} جنيه
+                                        حتى {{ number_format($job->salary_max) }} جنيه
                                     @else
                                         غير محدد
                                     @endif
@@ -203,7 +211,7 @@
 
                                 <strong>
 
-                                    {{ $job->created_at->translatedFormat('d F Y') }}
+                                    {{ $job->created_at?->translatedFormat('d F Y') ?? 'غير محدد' }}
 
                                 </strong>
 
@@ -228,7 +236,7 @@
                                 </span>
 
                                 <strong>
-                                    {{ $job->experience }}
+                                    {{ $job->experience ?: 'غير محدد' }}
                                 </strong>
 
                             </div>
@@ -252,7 +260,7 @@
                                 </span>
 
                                 <strong>
-                                    {{ $job->qualification }}
+                                    {{ $job->qualification ?: 'غير محدد' }}
                                 </strong>
 
                             </div>
@@ -306,7 +314,7 @@
 
                                     <strong>
 
-                                        {{ $job->vacancies }}
+                                        {{ $job->vacancies ?? 1 }}
 
                                         وظيفة
 
@@ -323,7 +331,7 @@
 
                                     <strong>
 
-                                        {{ $job->working_hours ?? 'غير محدد' }}
+                                        {{ $job->working_hours ?: 'غير محدد' }}
 
                                     </strong>
 
@@ -338,7 +346,7 @@
 
                                     <strong>
 
-                                        {{ $job->working_days ?? 'غير محدد' }}
+                                        {{ $job->working_days ?: 'غير محدد' }}
 
                                     </strong>
 
@@ -354,7 +362,7 @@
                                     <strong>
 
                                         @if ($job->application_deadline)
-                                            {{ \Carbon\Carbon::parse($job->application_deadline)->translatedFormat('d F Y') }}
+                                            {{ $job->application_deadline->translatedFormat('d F Y') }}
                                         @else
                                             غير محدد
                                         @endif
@@ -391,22 +399,26 @@
                         </p>
 
 
-                        <a href="https://wa.me/{{ $job->whatsapp }}" target="_blank" rel="noopener noreferrer" class="apply-btn">
+                        @if ($waNumber !== '')
+                            <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer" class="apply-btn">
 
-                            <i class="fa-brands fa-whatsapp"></i>
+                                <i class="fa-brands fa-whatsapp"></i>
 
-                            تواصل للتقديم
+                                تواصل للتقديم
 
-                        </a>
+                            </a>
+                        @endif
 
 
-                        <a href="tel:{{ $job->phone }}" class="contact-btn">
+                        @if ($phoneNumber !== '')
+                            <a href="tel:{{ $phoneNumber }}" class="contact-btn">
 
-                            <i class="fa-solid fa-phone"></i>
+                                <i class="fa-solid fa-phone"></i>
 
-                            اتصل بصاحب الوظيفة
+                                اتصل بصاحب الوظيفة
 
-                        </a>
+                            </a>
+                        @endif
 
                     </div>
 

@@ -46,11 +46,19 @@
 
         @unless ($isPending)
 
+
+
             {{-- Profile Analytics --}}
             <a href="{{ route('doctor.stats') }}"
                 class="{{ request()->routeIs('doctor.stats') ? 'side-link active' : 'side-link' }}">
                 <span class="side-icon"><i class="fa-solid fa-chart-line"></i></span>
                 <span>إحصائيات مشاهده الملف</span>
+            </a>
+            {{-- Add Job --}}
+            <a href="{{ route('doctor.jobs.createwithdoctor') }}"
+                class="{{ request()->routeIs('doctor.jobs.createwithdoctor') ? 'side-link active' : 'side-link' }}">
+                <span class="side-icon"><i class="fa-solid fa-briefcase"></i></span>
+                <span>أضف وظيفة</span>
             </a>
 
             @if ($doctor->hasFeature('subscription'))
