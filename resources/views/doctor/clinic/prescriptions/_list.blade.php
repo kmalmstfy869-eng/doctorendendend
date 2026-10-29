@@ -152,7 +152,7 @@
 
                 {{-- ========== محتوى الطباعة (مخفي في الشاشة) ========== --}}
                 <x-doctor.clinic.prescription-print :rx="$rx" :name="$rx->display_name" :phone="$rx->display_phone"
-                    :age="$rx->patient?->birth_date?->age" />
+                    :age="$rx->patient?->birth_date?->age" :template="$doctor->prescription_template" />
 
             </article>
         @endforeach
