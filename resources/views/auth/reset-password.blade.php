@@ -1,7 +1,7 @@
 @extends('home.layout.app')
 
 @section('title', config('app.name') . ' | إعادة تعيين كلمة المرور')
-@section('content')
+@section('content')@push('auth_css')<link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}?v={{ @filemtime(public_path('css/auth/auth.css')) ?: time() }}">@endpush
 
     <div class="doctor-forgot-page">
 

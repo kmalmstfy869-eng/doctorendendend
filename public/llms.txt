@@ -1,0 +1,7 @@
+# BinaTabib (بينا طبيب)
+
+> BinaTabib is an Arabic-language platform in Egypt where patients can find doctors, read patient reviews, and book appointments, and where doctors get a clinic management system for bookings, queue, patients, prescriptions, and payments.
+
+## Main pages
+
+- [Home](https://binatabib.com/): Platform overview and doctors directory

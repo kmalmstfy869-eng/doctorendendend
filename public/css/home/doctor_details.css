@@ -1414,37 +1414,6 @@ body {
     font-weight: 900;
 }
 
-.med-star-rating {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    min-width: 0;
-}
-
-.med-star-rating button {
-    width: auto;
-    border: 0;
-    background: transparent;
-    color: #d7dce3;
-    font-size: 22px;
-    padding: 2px;
-    cursor: pointer;
-    transition: transform .2s ease, color .2s ease;
-}
-
-.med-star-rating button:hover,
-.med-star-rating button.active {
-    color: #e8aa23;
-    transform: translateY(-2px);
-}
-
-.med-star-rating span {
-    margin-right: 8px;
-    color: #7d8795;
-    font-size: 11px;
-    font-weight: 700;
-}
 
 .med-review-textarea {
     width: 100%;
@@ -3406,19 +3375,7 @@ body.med-booking-modal-open {
         width: 100%;
     }
 
-    .med-star-rating {
-        gap: 1px;
-    }
 
-    .med-star-rating button {
-        font-size: 20px;
-    }
-
-    .med-star-rating span {
-        width: 100%;
-        margin-right: 0;
-        margin-top: 3px;
-    }
 
     .med-submit-review {
         width: 100%;
@@ -4203,9 +4160,6 @@ body.dark .med-review-field label {
     color: #bdc9d5;
 }
 
-body.dark .med-star-rating span {
-    color: #8795a6;
-}
 
 body.dark .med-review-textarea {
     background: #0f1926;
@@ -4441,4 +4395,167 @@ body.dark .med-patient-booking-cancel:hover {
 
 body.dark .med-patient-booking-submit {
     background: linear-gradient(135deg, #3276ee, #205bc5);
+}
+/* Blocked Slot (closed by doctor) */
+.med-slot-button.blocked {
+    position: relative;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #fff8ec 0%, #fdeed4 100%) !important;
+    border: 1px solid #f1d6a4 !important;
+    color: #a9814a !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+.med-slot-button.blocked::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, transparent 0, transparent 8px, rgba(180, 130, 50, .07) 8px, rgba(180, 130, 50, .07) 10px);
+    pointer-events: none;
+}
+.med-slot-button.blocked .med-slot-blocked-label {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 7px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(217, 146, 43, .14);
+    color: #a8680f;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.med-slot-button.blocked .med-slot-blocked-label i { font-size: 9px; }
+.med-slot-button.blocked:hover {
+    transform: none !important;
+    background: linear-gradient(135deg, #fff8ec 0%, #fdeed4 100%) !important;
+}
+.med-slot-button.blocked:disabled { pointer-events: none; }
+
+@media (max-width: 576px) {
+    .med-slot-button.blocked .med-slot-blocked-label {
+        font-size: 9px;
+        padding: 2px 5px;
+        margin-right: 4px;
+    }
+}
+
+body.dark .med-slot-button.blocked {
+    background: linear-gradient(135deg, #2b2417 0%, #241e13 100%) !important;
+    border-color: #4a3b1f !important;
+    color: #c9a468 !important;
+}
+body.dark .med-slot-button.blocked::before {
+    background: repeating-linear-gradient(135deg, transparent 0, transparent 8px, rgba(217, 170, 90, .06) 8px, rgba(217, 170, 90, .06) 10px);
+}
+body.dark .med-slot-button.blocked .med-slot-blocked-label {
+    background: rgba(217, 146, 43, .18);
+    color: #e0b068;
+}
+body.dark .med-slot-button.blocked:hover {
+    background: linear-gradient(135deg, #2b2417 0%, #241e13 100%) !important;
+}
+/* =========================================================
+   REVIEWS: STARS + ERROR ALERT
+========================================================= */
+
+.med-star-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.med-star-rating button {
+    width: auto;
+    border: 0;
+    background: transparent;
+    padding: 3px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.med-star-rating button i {
+    font-size: 26px;
+    color: #d5dbe3;
+    transition: color .15s ease, transform .15s ease;
+}
+
+.med-star-rating button.is-active i {
+    color: #f5a623;
+}
+
+.med-star-rating button:hover i {
+    transform: translateY(-2px) scale(1.1);
+}
+
+.med-star-rating button:focus-visible {
+    outline: 2px solid var(--med-primary);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.med-star-rating #medRatingLabel {
+    margin-inline-start: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.med-form-alert {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.med-form-alert[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .med-star-rating {
+        gap: 2px;
+    }
+
+    .med-star-rating button i {
+        font-size: 24px;
+    }
+
+    .med-star-rating #medRatingLabel {
+        width: 100%;
+        margin-inline-start: 0;
+        margin-top: 4px;
+    }
+}
+
+/* Dark */
+body.dark .med-star-rating button i {
+    color: #475569;
+}
+
+body.dark .med-star-rating button.is-active i {
+    color: #fbbf24;
+}
+
+body.dark .med-star-rating #medRatingLabel {
+    color: #94a3b8;
+}
+
+body.dark .med-form-alert {
+    background: rgba(220, 38, 38, .10);
+    border-color: rgba(248, 113, 113, .22);
+    color: #ff8589;
 }

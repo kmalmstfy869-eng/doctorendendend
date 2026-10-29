@@ -5,6 +5,9 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
 use App\Services\NotificationService;
+use App\Notifications\DoctorApproved;
+use Illuminate\Support\Facades\Log;
+
 class PendingDoctorController extends Controller
 {
     public function index(Request $request)
@@ -34,18 +37,26 @@ class PendingDoctorController extends Controller
         );
     }
 
+
     public function approveForListing(Doctor $doctor)
     {
         $doctor->status = "approved";
         $doctor->save();
 
-    app(NotificationService::class)->send(
-        $doctor,
-        'profile',
-        'تم قبول حسابك',
-        'تم قبول حسابك بنجاح، ويمكنك الآن الدخول إلى لوحة التحكم.',
-        route('doctor.dashboard')
-    );
+        app(NotificationService::class)->send(
+            $doctor,
+            'profile',
+            'تم قبول حسابك',
+            'تم قبول حسابك بنجاح، ويمكنك الآن الدخول إلى لوحة التحكم.',
+            route('doctor.dashboard')
+        );
+
+        try {
+            $doctor->user->notify(new DoctorApproved());
+        } catch (\Throwable $e) {
+            Log::error('Doctor approval mail failed: '.$e->getMessage());
+        }
+
         return redirect()
             ->back()
             ->with('success', 'تم إضافة الدكتور بنجاح.');

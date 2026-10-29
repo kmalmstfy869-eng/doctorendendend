@@ -1155,3 +1155,67 @@ table.clinic-table tbody tr:hover { background-color: color-mix(in oklab, var(--
         grid-column: 1 / -1;
     }
 }
+
+
+/* Dark mode: stat-card icon boxes (consistent dark backgrounds) */
+.dark .stat-card .badge-warning { background-color: oklch(0.33 0.06 70);   color: oklch(0.83 0.13 80); }
+.dark .stat-card .badge-purple  { background-color: oklch(0.322 0.065 300); color: oklch(0.80 0.12 300); }
+.dark .stat-card .badge-success { background-color: oklch(0.305 0.06 160);  color: oklch(0.82 0.13 160); }
+.dark .stat-card .badge-info    { background-color: oklch(0.318 0.06 258);  color: oklch(0.80 0.11 255); }
+
+/* ===== Dropdown items: uniform alignment (style only) ===== */
+.dropdown .dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .6rem;
+    width: 100%;
+    text-align: start;
+    box-sizing: border-box;
+}
+.dropdown .dropdown-menu .dropdown-item > svg,
+.dropdown .dropdown-menu .dropdown-item > i {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 1.1rem;
+}
+.dropdown .dropdown-menu form { margin: 0; width: 100%; }
+
+/* ===== Dropdown menu: fit content (style only) ===== */
+.dropdown .dropdown-menu {
+    min-width: 0 !important;
+    width: max-content !important;
+    max-width: calc(100vw - 16px);
+}
+.dropdown .dropdown-menu .dropdown-item { white-space: nowrap; padding-inline: .85rem; }
+
+/* ===== Bookings table: fit laptop screens (style only) ===== */
+.clinic-surface-card:has(#bookings-tbody) { min-width: 0; max-width: 100%; }
+
+@media (min-width: 1024px) {
+    table.clinic-table:has(> #bookings-tbody) { width: 100%; table-layout: auto; font-size: .8rem; }
+    table.clinic-table:has(> #bookings-tbody) th,
+    table.clinic-table:has(> #bookings-tbody) td { padding: .6rem .5rem; }
+    table.clinic-table:has(> #bookings-tbody) th { white-space: nowrap; font-size: .72rem; }
+    table.clinic-table:has(> #bookings-tbody) td .min-w-\[190px\] { min-width: 0; gap: .5rem; }
+    table.clinic-table:has(> #bookings-tbody) td .min-w-\[190px\] > .h-10 { width: 2rem; height: 2rem; }
+    table.clinic-table:has(> #bookings-tbody) td .min-w-\[190px\] > div:last-child { overflow-wrap: anywhere; }
+    table.clinic-table:has(> #bookings-tbody) .badge { font-size: .7rem; padding: .2rem .5rem; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    table.clinic-table:has(> #bookings-tbody) { font-size: .75rem; }
+    table.clinic-table:has(> #bookings-tbody) th,
+    table.clinic-table:has(> #bookings-tbody) td { padding: .5rem .35rem; }
+    table.clinic-table:has(> #bookings-tbody) td .min-w-\[190px\] > .h-10 { display: none; }
+}
+/* Dark mode: كل البادجات في كل الصفحة */
+.dark .badge-warning { background-color: oklch(0.33 0.06 70);    color: oklch(0.83 0.13 80);  border-color: oklch(0.42 0.07 70); }
+.dark .badge-purple  { background-color: oklch(0.322 0.065 300); color: oklch(0.80 0.12 300); border-color: oklch(0.41 0.07 300); }
+.dark .badge-success { background-color: oklch(0.305 0.06 160);  color: oklch(0.82 0.13 160); border-color: oklch(0.40 0.07 160); }
+.dark .badge-info    { background-color: oklch(0.318 0.06 258);  color: oklch(0.80 0.11 255); border-color: oklch(0.41 0.07 258); }
+.dark .badge-primary { background-color: oklch(0.302 0.055 252); color: oklch(0.87 0.07 250); border-color: oklch(0.40 0.06 252); }
+.dark .badge-danger  { background-color: oklch(0.31 0.07 22);    color: oklch(0.80 0.13 22);  border-color: oklch(0.41 0.08 22); }
+.dark .badge-secondary,
+.dark .badge-muted,
+.dark .badge-neutral { background-color: var(--muted); color: var(--muted-foreground); border-color: var(--border); }

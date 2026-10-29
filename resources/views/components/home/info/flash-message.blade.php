@@ -1,4 +1,6 @@
-@if (session()->has('success') || session()->has('error'))
+@props(['hideError' => false])
+
+@if (session()->has('success') || (session()->has('error') && !$hideError))
 
     @php
         $isSuccess = session()->has('success');

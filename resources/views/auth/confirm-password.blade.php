@@ -2,7 +2,7 @@
 
 @section('title', config('app.name') . ' | تأكيد كلمة المرور')
 
-@section('content')
+@section('content')@push('auth_css')<link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}?v={{ @filemtime(public_path('css/auth/auth.css')) ?: time() }}">@endpush
 
 <div class="doctor-confirm-page">
 

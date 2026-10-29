@@ -1,5 +1,5 @@
 @extends('home.layout.app')
-
+@section('hide_flash_error', '1')
 @section('title', trans('seo.doctor_title', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar'))
 @section('meta_description', trans('seo.doctor_desc', ['name' => $doctor->user?->name ?? '', 'spec' => $doctor->specialty?->name ?? '', 'area' => $doctor->area?->name ?? '', 'app' => config('app.name')], 'ar'))
 @push('jsonld')
@@ -531,6 +531,7 @@
                                                 @php
                                                     $isBooked = $slot['is_booked'];
                                                     $isExpired = $slot['is_expired'] ?? false;
+                                                    $isBlocked = ! empty($slot['is_blocked']) && ! $isBooked && ! $isExpired;
                                                     $slotTime = \Carbon\Carbon::createFromFormat(
                                                         'H:i',
                                                         $slot['start_time'],
@@ -538,12 +539,12 @@
                                                 @endphp
 
                                                 <button type="button"
-                                                    class="med-slot-button {{ $isBooked ? 'booked' : '' }} {{ $isExpired && !$isBooked ? 'expired' : '' }}"
+                                                    class="med-slot-button {{ $isBooked ? 'booked' : '' }} {{ $isExpired && !$isBooked ? 'expired' : '' }} {{ $isBlocked ? 'blocked' : '' }}"
                                                     data-date="{{ $day['date'] }}"
                                                     data-start="{{ $slot['start_time'] }}"
-                                                    {{ $isBooked || $isExpired ? 'disabled' : '' }}
-                                                    aria-disabled="{{ $isBooked || $isExpired ? 'true' : 'false' }}"
-                                                    title="{{ $isBooked ? 'هذا الموعد محجوز بالفعل' : ($isExpired ? 'هذا الموعد انتهى' : 'اختيار هذا الموعد') }}">
+                                                    {{ $isBooked || $isExpired || $isBlocked ? 'disabled' : '' }}
+                                                    aria-disabled="{{ $isBooked || $isExpired || $isBlocked ? 'true' : 'false' }}"
+                                                    title="{{ $isBooked ? 'هذا الموعد محجوز بالفعل' : ($isExpired ? 'هذا الموعد انتهى' : ($isBlocked ? 'هذا الموعد مغلق' : 'اختيار هذا الموعد')) }}">
 
                                                     <span class="med-slot-time">
 
@@ -562,6 +563,8 @@
                                                         <span class="med-slot-expired-label">
                                                             انتهى
                                                         </span>
+                                                    @elseif ($isBlocked)
+                                                    <span class='med-slot-blocked-label'><i class='fa-solid fa-lock'></i> مغلق</span>
                                                     @endif
 
                                                 </button>
@@ -721,6 +724,19 @@
 
 
                             {{-- Add Review --}}
+                            @php $reviewErrors = $errors->hasAny(['rating', 'comment', 'doctor_id']); @endphp
+                            <div class="med-form-alert" id="medReviewAlert" role="alert" tabindex="-1"
+                                data-has-server-error="{{ ($reviewErrors || session('error')) ? '1' : '0' }}"
+                                @if (!$reviewErrors && !session('error')) hidden @endif>
+                                @if ($reviewErrors)
+                                    @foreach ($errors->only(['rating', 'comment', 'doctor_id']) as $msg)
+                                        <div>{{ $msg }}</div>
+                                    @endforeach
+                                @elseif (session('error'))
+                                    <div>{{ session('error') }}</div>
+                                @endif
+                            </div>
+
                             <form action="{{ route('ratings.store') }}" method="POST" id="medReviewForm">
 
                                 @csrf
@@ -752,7 +768,7 @@
                                     </div>
 
 
-                                    <input type="hidden" name="rating" id="medRatingValue">
+                                    <input type="hidden" name="rating" id="medRatingValue" value="{{ old('rating') }}">
 
                                     <input type="hidden" name="doctor_id" value="{{ $doctor->id }}">
 
@@ -1291,5 +1307,9 @@
             <script src="@assetv('js/clinic/booking_user.js')"></script>
         @endpush
     @endif
+
+    @push('scripts')
+        <script src="@assetv('js/home/doctor_reviews.js')"></script>
+    @endpush
 
 @endsection

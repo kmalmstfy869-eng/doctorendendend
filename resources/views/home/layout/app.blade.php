@@ -32,43 +32,75 @@
         Font Awesome
     ====================================================== --}}
 
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
 
     {{-- Core & Design Tokens --}}
-    <link rel="stylesheet" href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/core/reset.css') }}?v={{ @filemtime(public_path('css/core/reset.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/core/typography.css') }}?v={{ @filemtime(public_path('css/core/typography.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/core/utilities.css') }}?v={{ @filemtime(public_path('css/core/utilities.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/core/variables.css') }}?v={{ @filemtime(public_path('css/core/variables.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/core/reset.css') }}?v={{ @filemtime(public_path('css/core/reset.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/core/typography.css') }}?v={{ @filemtime(public_path('css/core/typography.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/core/utilities.css') }}?v={{ @filemtime(public_path('css/core/utilities.css')) ?: time() }}">
 
     {{-- Components --}}
-    <link rel="stylesheet" href="{{ asset('css/components/buttons.css') }}?v={{ @filemtime(public_path('css/components/buttons.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/cards.css') }}?v={{ @filemtime(public_path('css/components/cards.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/badges.css') }}?v={{ @filemtime(public_path('css/components/badges.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/tables.css') }}?v={{ @filemtime(public_path('css/components/tables.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/components/gallery.css') }}?v={{ @filemtime(public_path('css/components/gallery.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/buttons.css') }}?v={{ @filemtime(public_path('css/components/buttons.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/cards.css') }}?v={{ @filemtime(public_path('css/components/cards.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/badges.css') }}?v={{ @filemtime(public_path('css/components/badges.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/tables.css') }}?v={{ @filemtime(public_path('css/components/tables.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/forms.css') }}?v={{ @filemtime(public_path('css/components/forms.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/empty-state.css') }}?v={{ @filemtime(public_path('css/components/empty-state.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/components/gallery.css') }}?v={{ @filemtime(public_path('css/components/gallery.css')) ?: time() }}">
 
     {{-- Layout & Public Base --}}
-    <link rel="stylesheet" href="{{ asset('css/home/test.css') }}?v={{ @filemtime(public_path('css/home/test.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}?v={{ @filemtime(public_path('css/auth/auth.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/home/settings.css') }}?v={{ @filemtime(public_path('css/home/settings.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/base/tokens.css') }}?v={{ @filemtime(public_path('css/base/tokens.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/public-nav.css') }}?v={{ @filemtime(public_path('css/layouts/public-nav.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/public-layout.css') }}?v={{ @filemtime(public_path('css/layouts/public-layout.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/theme.css') }}?v={{ @filemtime(public_path('css/public/theme.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/responsive.css') }}?v={{ @filemtime(public_path('css/public/responsive.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/refine.css') }}?v={{ @filemtime(public_path('css/public/refine.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/type-scale.css') }}?v={{ @filemtime(public_path('css/public/type-scale.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/cards-doctor.css') }}?v={{ @filemtime(public_path('css/public/cards-doctor.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/cards-job.css') }}?v={{ @filemtime(public_path('css/public/cards-job.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/doctor-profile.css') }}?v={{ @filemtime(public_path('css/public/doctor-profile.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/job-details.css') }}?v={{ @filemtime(public_path('css/public/job-details.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/auth-pages.css') }}?v={{ @filemtime(public_path('css/public/auth-pages.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/job-form.css') }}?v={{ @filemtime(public_path('css/public/job-form.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/contact.css') }}?v={{ @filemtime(public_path('css/public/contact.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/ui-enhancements.css') }}?v={{ @filemtime(public_path('css/public/ui-enhancements.css')) ?: time() }}">
-    <link rel="stylesheet" href="{{ asset('css/public/search-ui.css') }}?v={{ @filemtime(public_path('css/public/search-ui.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/home/test.css') }}?v={{ @filemtime(public_path('css/home/test.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/auth/auth-header.css') }}?v={{ @filemtime(public_path('css/auth/auth-header.css')) ?: time() }}">
+    @stack('auth_css')
+    <link rel="stylesheet"
+        href="{{ asset('css/home/settings.css') }}?v={{ @filemtime(public_path('css/home/settings.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/base/tokens.css') }}?v={{ @filemtime(public_path('css/base/tokens.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/layouts/public-nav.css') }}?v={{ @filemtime(public_path('css/layouts/public-nav.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/layouts/public-layout.css') }}?v={{ @filemtime(public_path('css/layouts/public-layout.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/theme.css') }}?v={{ @filemtime(public_path('css/public/theme.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/responsive.css') }}?v={{ @filemtime(public_path('css/public/responsive.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/refine.css') }}?v={{ @filemtime(public_path('css/public/refine.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/type-scale.css') }}?v={{ @filemtime(public_path('css/public/type-scale.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/cards-doctor.css') }}?v={{ @filemtime(public_path('css/public/cards-doctor.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/cards-job.css') }}?v={{ @filemtime(public_path('css/public/cards-job.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/doctor-profile.css') }}?v={{ @filemtime(public_path('css/public/doctor-profile.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/job-details.css') }}?v={{ @filemtime(public_path('css/public/job-details.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/auth-pages.css') }}?v={{ @filemtime(public_path('css/public/auth-pages.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/job-form.css') }}?v={{ @filemtime(public_path('css/public/job-form.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/contact.css') }}?v={{ @filemtime(public_path('css/public/contact.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/ui-enhancements.css') }}?v={{ @filemtime(public_path('css/public/ui-enhancements.css')) ?: time() }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/public/search-ui.css') }}?v={{ @filemtime(public_path('css/public/search-ui.css')) ?: time() }}">
 
     @stack('styles')
     @stack('extra_style')
@@ -154,9 +186,9 @@
 
                 <div class="site-logo-text">
 
-<h1>
-    {{ config('app.name') }}
-</h1>
+                    <h1>
+                        {{ config('app.name') }}
+                    </h1>
 
                     <p>
                         طبيبك أقرب مما تتخيل
@@ -340,7 +372,7 @@
                     <i class="fa-solid fa-heart-pulse"></i>
                 </span>
                 <div>
-<strong>{{ config('app.name') }}</strong>
+                    <strong>{{ config('app.name') }}</strong>
                     <small>طبيبك أقرب مما تتخيل</small>
                 </div>
             </div>
@@ -456,7 +488,7 @@
     {{-- =====================================================
          PAGE CONTENT
     ====================================================== --}}
-    <x-home.info.flash-message />
+    <x-home.info.flash-message :hide-error="trim($__env->yieldContent('hide_flash_error')) === '1'" />
 
     <main>
 
@@ -482,7 +514,7 @@
                         <div class="footer-logo-icon">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
-<h3>{{ config('app.name') }}</h3>
+                        <h3>{{ config('app.name') }}</h3>
                     </div>
 
                     <p class="footer-description">
@@ -519,12 +551,12 @@
                 <div>
                     <h3 class="footer-col-title">للأطباء</h3>
                     <div class="footer-links">
-@guest
-                        <a href="{{ route('doctor_join') }}">
-                            <i class="fa-solid fa-angle-left"></i>
-                            <span>انضم كطبيب</span>
-                        </a>
-@endguest
+                        @guest
+                            <a href="{{ route('doctor_join') }}">
+                                <i class="fa-solid fa-angle-left"></i>
+                                <span>انضم كطبيب</span>
+                            </a>
+                        @endguest
                         <a href="{{ route('jobs.create') }}">
                             <i class="fa-solid fa-angle-left"></i>
                             <span>إضافة وظيفة</span>
@@ -548,9 +580,9 @@
                 </div>
 
             </div>
-<div class="footer-bottom">
-    © {{ date('Y') }} {{ config('app.name') }} — جميع الحقوق محفوظة
-</div>
+            <div class="footer-bottom">
+                © {{ date('Y') }} {{ config('app.name') }} — جميع الحقوق محفوظة
+            </div>
 
         </div>
 
@@ -564,7 +596,7 @@
 
     <script src="@assetv('js/app.js')"></script>
     <script src="@assetv('js/core/csp-handlers.js')"></script>
-<script src="@assetv('js/core/public-nav.js')"></script>
+    <script src="@assetv('js/core/public-nav.js')"></script>
     <script src="@assetv('js/doctor_details.js')"></script>
     <script src="@assetv('js/components/gallery.js')"></script>
     <script src="{{ asset('sw.js') }}"></script>

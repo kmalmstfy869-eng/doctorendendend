@@ -19,8 +19,7 @@
     $bag = $errors->getBag('invoice');
     $hasErrors = $bag->any();
 
-    // الأخطاء تخص المودال بتاع الصفحة دي بس لو الـ patient_id بتاعها بيطابق القفل الحالي
-    // (يمنع ظهور خطأ فاتورة مريض في مودال فاتورة عيادة أو العكس)
+
     $oldPartyMatches = $isLocked
         ? old('patient_id') == $patient->id
         : true;
@@ -62,7 +61,7 @@
     @if ($showTrigger)
         <button
             type="button"
-            class="btn btn-default"
+         class="btn btn-default btn-sm"
             @click="openCreate()"
         >
             <i

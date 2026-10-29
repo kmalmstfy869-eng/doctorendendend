@@ -844,3 +844,7 @@ body:is(.dark, .dark-mode) .doctor-reviews-page .reviews-count-badge {
     background: var(--rv-primary-soft);
     color: #93c5fd;
 }
+.doctor-reviews-page .review-rating .stars {
+    align-self: flex-start;
+    width: fit-content;
+}

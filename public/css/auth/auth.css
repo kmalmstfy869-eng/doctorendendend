@@ -1,46 +1,18 @@
-/* =========================================================
-   DOCTOR REGISTRATION
-========================================================= */
-
 .doctor-register-page {
-
     --dr-primary: #147d78;
     --dr-primary-dark: #0d625e;
     --dr-primary-light: #e9f7f5;
-
     --dr-text: #172b2b;
     --dr-muted: #7f9090;
-
     --dr-border: #e1eae8;
-
     --dr-background: #f5f9f8;
-
     min-height: 100vh;
     position: relative;
     overflow: clip;
-
     color: var(--dr-text);
-
-    background:
-        radial-gradient(
-            circle at 5% 5%,
-            rgba(20,125,120,.10),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 95% 90%,
-            rgba(20,125,120,.08),
-            transparent 25%
-        ),
-        var(--dr-background);
-
+    background: radial-gradient( circle at 5% 5%,rgba(20,125,120,.10),transparent 25% ),radial-gradient( circle at 95% 90%,rgba(20,125,120,.08),transparent 25% ),var(--dr-background);
     direction: rtl;
 }
-
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
 
 .doctor-register-bg-circle {
     position: fixed;
@@ -65,11 +37,6 @@
     border: 1px solid rgba(20,125,120,.09);
 }
 
-
-/* =========================================================
-   MAIN
-========================================================= */
-
 .doctor-register-main {
     width: 100%;
     max-width: 1200px;
@@ -78,11 +45,6 @@
     position: relative;
     z-index: 2;
 }
-
-
-/* =========================================================
-   HEADING
-========================================================= */
 
 .doctor-register-heading {
     display: flex;
@@ -157,11 +119,6 @@
     color: var(--dr-primary);
 }
 
-
-/* =========================================================
-   LAYOUT
-========================================================= */
-
 .doctor-register-layout {
     width: 100%;
     display: grid;
@@ -169,11 +126,6 @@
     gap: 22px;
     align-items: start;
 }
-
-
-/* =========================================================
-   PREVIEW
-========================================================= */
 
 .doctor-register-preview {
     width: 100%;
@@ -184,20 +136,10 @@
     height: fit-content;
     overflow: hidden;
     border-radius: 26px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #0b6561,
-            #178880
-        );
-
+    background: linear-gradient( 145deg,#0b6561,#178880 );
     color: #fff;
     padding: 27px;
-
-    box-shadow:
-        0 25px 60px rgba(20,90,86,.16);
-
+    box-shadow: 0 25px 60px rgba(20,90,86,.16);
     isolation: isolate;
     z-index: 10;
 }
@@ -263,11 +205,6 @@
     background: #8ce0c9;
 }
 
-
-/* =========================================================
-   AVATAR
-========================================================= */
-
 .doctor-register-avatar {
     width: 95px;
     height: 95px;
@@ -302,11 +239,6 @@
     color: rgba(255,255,255,.68);
     font-size: 9px;
 }
-
-
-/* =========================================================
-   PREVIEW DETAILS
-========================================================= */
 
 .doctor-register-preview-details {
     margin-top: 28px;
@@ -370,11 +302,6 @@
     margin-bottom: 3px;
 }
 
-
-/* =========================================================
-   FORM CARD
-========================================================= */
-
 .doctor-register-form-card {
     width: 100%;
     min-width: 0;
@@ -384,11 +311,6 @@
     border-radius: 26px;
     box-shadow: 0 20px 60px rgba(20,60,58,.06);
 }
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
 
 .doctor-register-section {
     width: 100%;
@@ -437,11 +359,6 @@
     line-height: 1.5;
 }
 
-
-/* =========================================================
-   FIELDS
-========================================================= */
-
 .doctor-register-fields-grid {
     width: 100%;
     display: grid;
@@ -471,21 +388,11 @@
     color: #dc6e6e;
 }
 
-
-/* =========================================================
-   INPUT WRAPPER
-========================================================= */
-
 .doctor-register-input-wrap {
     position: relative;
     width: 100%;
     direction: rtl;
 }
-
-
-/* =========================================================
-   INPUTS
-========================================================= */
 
 .doctor-register-input-wrap > input,
 .doctor-register-input-wrap > select,
@@ -497,15 +404,11 @@
     background: #fbfdfd;
     color: var(--dr-text);
     border-radius: 13px;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 10px;
     font-weight: 500;
     direction: rtl;
-
-    transition:
-        border-color .2s ease,
-        background .2s ease,
-        box-shadow .2s ease;
+    transition: border-color .2s ease,background .2s ease,box-shadow .2s ease;
 }
 
 .doctor-register-input-wrap > input,
@@ -538,11 +441,6 @@
     box-shadow: 0 0 0 4px rgba(20,125,120,.06);
 }
 
-
-/* =========================================================
-   FIELD ICON
-========================================================= */
-
 .doctor-register-field-icon {
     position: absolute;
     right: 14px;
@@ -563,11 +461,6 @@
     height: 18px;
     display: block;
 }
-
-
-/* =========================================================
-   SELECT
-========================================================= */
 
 .doctor-register-input-wrap > select {
     appearance: none;
@@ -597,11 +490,6 @@
     display: block;
 }
 
-
-/* =========================================================
-   PASSWORD
-========================================================= */
-
 .doctor-register-password-input {
     padding-left: 52px !important;
     padding-right: 43px !important;
@@ -624,10 +512,7 @@
     justify-content: center;
     cursor: pointer;
     z-index: 5;
-
-    transition:
-        color .2s ease,
-        background .2s ease;
+    transition: color .2s ease,background .2s ease;
 }
 
 .doctor-register-password-toggle:hover {
@@ -640,11 +525,6 @@
     height: 17px;
     display: block;
 }
-
-
-/* =========================================================
-   PASSWORD STRENGTH
-========================================================= */
 
 .doctor-register-password-strength {
     width: 100%;
@@ -674,11 +554,6 @@
     white-space: nowrap;
 }
 
-
-/* =========================================================
-   PRICE
-========================================================= */
-
 .doctor-register-price-input {
     padding-left: 58px !important;
     padding-right: 14px !important;
@@ -695,21 +570,11 @@
     pointer-events: none;
 }
 
-
-/* =========================================================
-   HINT
-========================================================= */
-
 .doctor-register-hint {
     margin-top: 5px;
     color: #98a5a5;
     font-size: 7px;
 }
-
-
-/* =========================================================
-   CHARACTER COUNTER
-========================================================= */
 
 .doctor-register-char-count {
     position: absolute;
@@ -720,11 +585,6 @@
     direction: ltr;
     pointer-events: none;
 }
-
-
-/* =========================================================
-   TERMS
-========================================================= */
 
 .doctor-register-terms {
     display: flex;
@@ -755,11 +615,6 @@
     font-weight: 700;
     text-decoration: none;
 }
-
-
-/* =========================================================
-   FORM FOOTER
-========================================================= */
 
 .doctor-register-form-footer {
     display: flex;
@@ -796,41 +651,24 @@
     display: block;
 }
 
-
-/* =========================================================
-   SUBMIT
-========================================================= */
-
 .doctor-register-submit {
     min-width: 215px;
     height: 56px;
     padding: 0 22px;
     border: none;
     border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #168680,
-            #0d716c
-        );
-
+    background: linear-gradient( 135deg,#168680,#0d716c );
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     cursor: pointer;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 11px;
     font-weight: 800;
-
-    box-shadow:
-        0 13px 28px rgba(20,125,120,.18);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+    box-shadow: 0 13px 28px rgba(20,125,120,.18);
+    transition: transform .2s ease,box-shadow .2s ease;
 }
 
 .doctor-register-submit:hover {
@@ -849,11 +687,6 @@
     transform: translateX(-3px);
 }
 
-
-/* =========================================================
-   ERROR
-========================================================= */
-
 .doctor-register-auth-error {
     margin-top: 6px;
     color: #d85c5c;
@@ -862,47 +695,20 @@
     line-height: 1.7;
 }
 
-
-/* =========================================================
-   LOGIN
-========================================================= */
-
 .doctor-login-page {
-
     --dl-primary: #147d78;
     --dl-primary-dark: #0b625e;
     --dl-primary-light: #e8f6f4;
-
     --dl-text: #172b2b;
     --dl-muted: #7c8b8b;
-
     --dl-border: #e1eae8;
-
     --dl-background: #f5f9f8;
-
     min-height: 100vh;
     position: relative;
     color: var(--dl-text);
     direction: rtl;
-
-    background:
-        radial-gradient(
-            circle at 5% 10%,
-            rgba(20,125,120,.10),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 95% 90%,
-            rgba(20,125,120,.08),
-            transparent 27%
-        ),
-        var(--dl-background);
+    background: radial-gradient( circle at 5% 10%,rgba(20,125,120,.10),transparent 25% ),radial-gradient( circle at 95% 90%,rgba(20,125,120,.08),transparent 27% ),var(--dl-background);
 }
-
-
-/* =========================================================
-   LOGIN BACKGROUND
-========================================================= */
 
 .doctor-login-bg-circle {
     position: fixed;
@@ -935,11 +741,6 @@
     background: rgba(20,125,120,.035);
 }
 
-
-/* =========================================================
-   LOGIN HEADER
-========================================================= */
-
 .doctor-login-header {
     width: 100%;
     height: 82px;
@@ -947,13 +748,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     background: rgba(255,255,255,.72);
     border-bottom: 1px solid rgba(20,80,78,.07);
-
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     position: relative;
     z-index: 5;
 }
@@ -1009,11 +807,6 @@
     text-decoration: none;
 }
 
-
-/* =========================================================
-   LOGIN MAIN
-========================================================= */
-
 .doctor-login-main {
     min-height: calc(100vh - 82px - 40px);
     display: flex;
@@ -1023,11 +816,6 @@
     position: relative;
     z-index: 2;
 }
-
-
-/* =========================================================
-   LOGIN WRAPPER
-========================================================= */
 
 .doctor-login-wrapper {
     width: 100%;
@@ -1042,28 +830,12 @@
     box-shadow: 0 30px 80px rgba(22,65,62,.09);
 }
 
-
-/* =========================================================
-   LOGIN HERO
-========================================================= */
-
 .doctor-login-hero {
     position: relative;
     padding: 45px 40px;
     overflow: hidden;
     color: #fff;
-
-    background:
-        radial-gradient(
-            circle at 80% 10%,
-            rgba(255,255,255,.13),
-            transparent 28%
-        ),
-        linear-gradient(
-            145deg,
-            #0b625e,
-            #178780
-        );
+    background: radial-gradient( circle at 80% 10%,rgba(255,255,255,.13),transparent 28% ),linear-gradient( 145deg,#0b625e,#178780 );
 }
 
 .doctor-login-hero::before {
@@ -1096,11 +868,6 @@
     flex-direction: column;
 }
 
-
-/* =========================================================
-   LOGIN BADGE
-========================================================= */
-
 .doctor-login-online-badge {
     width: fit-content;
     display: flex;
@@ -1122,11 +889,6 @@
     background: #8ce1ca;
     box-shadow: 0 0 0 5px rgba(140,225,202,.10);
 }
-
-
-/* =========================================================
-   LOGIN HERO TITLE
-========================================================= */
 
 .doctor-login-hero-title {
     margin-top: 65px;
@@ -1151,11 +913,6 @@
     font-size: 11px;
     line-height: 2.1;
 }
-
-
-/* =========================================================
-   LOGIN VISUAL
-========================================================= */
 
 .doctor-login-medical-visual {
     position: relative;
@@ -1251,11 +1008,6 @@
     left: 38px;
 }
 
-
-/* =========================================================
-   LOGIN STATS
-========================================================= */
-
 .doctor-login-hero-stats {
     display: grid;
     grid-template-columns: repeat(3,1fr);
@@ -1280,11 +1032,6 @@
     color: rgba(255,255,255,.60);
     font-size: 7px;
 }
-
-
-/* =========================================================
-   LOGIN FORM
-========================================================= */
 
 .doctor-login-form-panel {
     padding: 65px 70px;
@@ -1334,11 +1081,6 @@
     line-height: 2;
 }
 
-
-/* =========================================================
-   LOGIN FIELDS
-========================================================= */
-
 .doctor-login-field {
     margin-bottom: 17px;
 }
@@ -1365,14 +1107,10 @@
     background: #fbfdfd;
     color: var(--dl-text);
     padding: 0 47px 0 48px;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 11px;
     direction: rtl;
-
-    transition:
-        border-color .2s ease,
-        background .2s ease,
-        box-shadow .2s ease;
+    transition: border-color .2s ease,background .2s ease,box-shadow .2s ease;
 }
 
 .doctor-login-input > input::placeholder {
@@ -1403,11 +1141,6 @@
     height: 19px;
 }
 
-
-/* =========================================================
-   LOGIN PASSWORD
-========================================================= */
-
 .doctor-login-password-toggle {
     position: absolute;
     left: 13px;
@@ -1424,10 +1157,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
-    transition:
-        color .2s ease,
-        background .2s ease;
+    transition: color .2s ease,background .2s ease;
 }
 
 .doctor-login-password-toggle:hover {
@@ -1439,11 +1169,6 @@
     width: 18px;
     height: 18px;
 }
-
-
-/* =========================================================
-   LOGIN OPTIONS
-========================================================= */
 
 .doctor-login-options {
     display: flex;
@@ -1501,38 +1226,23 @@
     text-decoration: none;
 }
 
-
-/* =========================================================
-   LOGIN BUTTON
-========================================================= */
-
 .doctor-login-button {
     width: 100%;
     height: 57px;
     border: none;
     border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #168680,
-            #0d716c
-        );
-
+    background: linear-gradient( 135deg,#168680,#0d716c );
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     cursor: pointer;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 12px;
     font-weight: 700;
     box-shadow: 0 13px 28px rgba(20,125,120,.18);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+    transition: transform .2s ease,box-shadow .2s ease;
 }
 
 .doctor-login-button:hover {
@@ -1549,11 +1259,6 @@
 .doctor-login-button:hover svg {
     transform: translateX(-3px);
 }
-
-
-/* =========================================================
-   LOGIN DIVIDER
-========================================================= */
 
 .doctor-login-divider {
     display: flex;
@@ -1573,11 +1278,6 @@
     background: #edf1f0;
 }
 
-
-/* =========================================================
-   CREATE ACCOUNT
-========================================================= */
-
 .doctor-login-create-account {
     text-align: center;
     font-size: 10px;
@@ -1590,11 +1290,6 @@
     margin-right: 3px;
     text-decoration: none;
 }
-
-
-/* =========================================================
-   LOGIN SECURITY
-========================================================= */
 
 .doctor-login-secure-note {
     margin-top: 27px;
@@ -1612,11 +1307,6 @@
     color: var(--dl-primary);
 }
 
-
-/* =========================================================
-   LOGIN FOOTER
-========================================================= */
-
 .doctor-login-footer {
     position: relative;
     z-index: 2;
@@ -1626,47 +1316,20 @@
     font-size: 8px;
 }
 
-
-/* =========================================================
-   FORGOT PASSWORD
-========================================================= */
-
 .doctor-forgot-page {
-
     --df-primary: #147d78;
     --df-primary-dark: #0c625e;
     --df-primary-light: #e8f6f4;
-
     --df-text: #172b2b;
     --df-muted: #7b8b8b;
-
     --df-border: #e2eaea;
-
     --df-background: #f5f9f8;
-
     min-height: 100vh;
     position: relative;
     color: var(--df-text);
     direction: rtl;
-
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(20,125,120,.09),
-            transparent 27%
-        ),
-        radial-gradient(
-            circle at 90% 90%,
-            rgba(20,125,120,.08),
-            transparent 25%
-        ),
-        var(--df-background);
+    background: radial-gradient( circle at 10% 10%,rgba(20,125,120,.09),transparent 27% ),radial-gradient( circle at 90% 90%,rgba(20,125,120,.08),transparent 25% ),var(--df-background);
 }
-
-
-/* =========================================================
-   FORGOT BACKGROUND
-========================================================= */
 
 .doctor-forgot-bg-circle {
     position: fixed;
@@ -1699,11 +1362,6 @@
     background: rgba(20,125,120,.035);
 }
 
-
-/* =========================================================
-   FORGOT HEADER
-========================================================= */
-
 .doctor-forgot-header {
     width: 100%;
     height: 82px;
@@ -1711,13 +1369,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     border-bottom: 1px solid rgba(20,80,78,.07);
     background: rgba(255,255,255,.72);
-
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     position: relative;
     z-index: 5;
 }
@@ -1772,11 +1427,6 @@
     text-decoration: none;
 }
 
-
-/* =========================================================
-   FORGOT MAIN
-========================================================= */
-
 .doctor-forgot-main {
     min-height: calc(100vh - 82px - 40px);
     display: flex;
@@ -1786,11 +1436,6 @@
     position: relative;
     z-index: 2;
 }
-
-
-/* =========================================================
-   FORGOT WRAPPER
-========================================================= */
 
 .doctor-forgot-wrapper {
     width: 100%;
@@ -1804,24 +1449,13 @@
     box-shadow: 0 25px 70px rgba(20,60,58,.08);
 }
 
-
-/* =========================================================
-   FORGOT CREATIVE
-========================================================= */
-
 .doctor-forgot-creative {
     position: relative;
     min-height: 560px;
     padding: 45px 38px;
     color: #fff;
     overflow: hidden;
-
-    background:
-        linear-gradient(
-            145deg,
-            #0c6662,
-            #16847e
-        );
+    background: linear-gradient( 145deg,#0c6662,#16847e );
 }
 
 .doctor-forgot-creative::before {
@@ -1854,11 +1488,6 @@
     flex-direction: column;
 }
 
-
-/* =========================================================
-   SECURITY BADGE
-========================================================= */
-
 .doctor-forgot-security-badge {
     width: fit-content;
     display: flex;
@@ -1880,11 +1509,6 @@
     background: #8be2ca;
     box-shadow: 0 0 0 5px rgba(139,226,202,.10);
 }
-
-
-/* =========================================================
-   CREATIVE TITLE
-========================================================= */
 
 .doctor-forgot-creative-title {
     margin-top: 80px;
@@ -1908,11 +1532,6 @@
     font-size: 12px;
     line-height: 2;
 }
-
-
-/* =========================================================
-   LOCK
-========================================================= */
 
 .doctor-forgot-lock-area {
     position: relative;
@@ -1984,11 +1603,6 @@
     left: 35px;
 }
 
-
-/* =========================================================
-   FORGOT FORM
-========================================================= */
-
 .doctor-forgot-form-panel {
     padding: 60px 65px;
     display: flex;
@@ -2034,11 +1648,6 @@
     max-width: 390px;
 }
 
-
-/* =========================================================
-   FORGOT EMAIL
-========================================================= */
-
 .doctor-forgot-email-group {
     margin-top: 32px;
 }
@@ -2065,14 +1674,10 @@
     background: #fbfdfd;
     color: var(--df-text);
     padding: 0 48px 0 15px;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 12px;
     direction: rtl;
-
-    transition:
-        border-color .2s ease,
-        background .2s ease,
-        box-shadow .2s ease;
+    transition: border-color .2s ease,background .2s ease,box-shadow .2s ease;
 }
 
 .doctor-forgot-input-wrapper input::placeholder {
@@ -2103,39 +1708,24 @@
     height: 20px;
 }
 
-
-/* =========================================================
-   FORGOT BUTTON
-========================================================= */
-
 .doctor-forgot-send-button {
     width: 100%;
     height: 57px;
     margin-top: 18px;
     border: none;
     border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #168680,
-            #0d716c
-        );
-
+    background: linear-gradient( 135deg,#168680,#0d716c );
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     cursor: pointer;
-    font-family: "Cairo", sans-serif;
+    font-family: "Cairo",sans-serif;
     font-size: 13px;
     font-weight: 700;
     box-shadow: 0 12px 27px rgba(20,125,120,.17);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+    transition: transform .2s ease,box-shadow .2s ease;
 }
 
 .doctor-forgot-send-button:hover {
@@ -2153,11 +1743,6 @@
     transform: translateX(-3px);
 }
 
-
-/* =========================================================
-   FORGOT BACK LINK
-========================================================= */
-
 .doctor-forgot-back-link {
     margin-top: 23px;
     display: flex;
@@ -2174,11 +1759,6 @@
     font-weight: 800;
     text-decoration: none;
 }
-
-
-/* =========================================================
-   FORGOT SECURITY
-========================================================= */
 
 .doctor-forgot-security-note {
     margin-top: 35px;
@@ -2222,11 +1802,6 @@
     margin-bottom: 2px;
 }
 
-
-/* =========================================================
-   FORGOT FOOTER
-========================================================= */
-
 .doctor-forgot-footer {
     position: relative;
     z-index: 2;
@@ -2236,22 +1811,12 @@
     font-size: 9px;
 }
 
-
-/* =========================================================
-   DARK MODE
-========================================================= */
-
-/* ---------- Registration ---------- */
-
 body.dark .doctor-register-page {
-
     --dr-primary: #45c8bd;
     --dr-primary-dark: #2ca59c;
     --dr-primary-light: #123b39;
-
     --dr-text: #edf7f6;
     --dr-muted: #9db1b0;
-
     --dr-border: #29413f;
     --dr-background: #071316;
 }
@@ -2323,18 +1888,12 @@ body.dark .doctor-register-auth-error {
     color: #ff8585;
 }
 
-
-/* ---------- Login ---------- */
-
 body.dark .doctor-login-page {
-
     --dl-primary: #45c8bd;
     --dl-primary-dark: #2ca59c;
     --dl-primary-light: #123b39;
-
     --dl-text: #edf7f6;
     --dl-muted: #9db1b0;
-
     --dl-border: #29413f;
     --dl-background: #071316;
 }
@@ -2390,18 +1949,12 @@ body.dark .doctor-login-secure-note {
     color: #81919f;
 }
 
-
-/* ---------- Forgot Password ---------- */
-
 body.dark .doctor-forgot-page {
-
     --df-primary: #45c8bd;
     --df-primary-dark: #2ca59c;
     --df-primary-light: #123b39;
-
     --df-text: #edf7f6;
     --df-muted: #9db1b0;
-
     --df-border: #29413f;
     --df-background: #071316;
 }
@@ -2453,13 +2006,7 @@ body.dark .doctor-forgot-security-note strong {
     color: #edf5fc;
 }
 
-
-/* =========================================================
-   TABLET - REGISTRATION
-========================================================= */
-
 @media (max-width: 950px) {
-
     .doctor-register-main {
         max-width: 900px;
     }
@@ -2490,13 +2037,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
-/* =========================================================
-   MOBILE - REGISTRATION
-========================================================= */
-
 @media (max-width: 700px) {
-
     .doctor-register-layout {
         grid-template-columns: 1fr;
     }
@@ -2522,13 +2063,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
-/* =========================================================
-   MOBILE - REGISTER / LOGIN / FORGOT
-========================================================= */
-
 @media (max-width: 650px) {
-
     .doctor-register-header {
         padding: 0 18px;
     }
@@ -2614,9 +2149,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
 @media (max-width: 900px) {
-
     .doctor-login-main {
         padding: 35px 20px;
     }
@@ -2651,9 +2184,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
 @media (max-width: 850px) {
-
     .doctor-forgot-header {
         padding: 0 25px;
     }
@@ -2689,9 +2220,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
 @media (max-width: 550px) {
-
     .doctor-login-header,
     .doctor-forgot-header {
         height: 70px;
@@ -2842,13 +2371,7 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
-/* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
-
 @media (max-width: 400px) {
-
     .doctor-register-form-card {
         padding: 20px 14px;
     }
@@ -2876,1384 +2399,659 @@ body.dark .doctor-forgot-security-note strong {
     }
 }
 
-
-
-
-
-/* =========================================================
-   HEADER AUTH
-========================================================= */
-
 .header-register-button {
-
     height: 45px;
-
     padding: 0 17px;
-
     border: 1px solid var(--border);
-
     border-radius: 12px;
-
     background: var(--card);
-
     color: var(--primary);
-
     font-size: 13px;
-
     font-weight: 800;
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     transition: .2s ease;
 }
 
 .header-register-button:hover {
-
     background: var(--primary-light);
-
     border-color: var(--primary);
-
 }
-
-
-
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
-.logout-form {
-
-    margin: 0;
-
-    padding: 0;
-}
-
-
-.header-logout-button {
-
-    height: 45px;
-
-    padding: 0 15px;
-
-    border: 1px solid rgba(220, 92, 92, .22);
-
-    border-radius: 12px;
-
-    background: rgba(220, 92, 92, .07);
-
-    color: #d85c5c;
-
-    font-family: inherit;
-
-    font-size: 11px;
-
-    font-weight: 900;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 8px;
-
-    cursor: pointer;
-
-    transition:
-        background .2s ease,
-        border-color .2s ease,
-        color .2s ease,
-        transform .2s ease;
-}
-
-
-.header-logout-button:hover {
-
-    background: #d85c5c;
-
-    border-color: #d85c5c;
-
-    color: white;
-
-    transform: translateY(-2px);
-
-}
-
-
-/* =========================================================
-   DARK MODE
-========================================================= */
-
-body.dark .header-user-info {
-
-    background: var(--card);
-
-    border-color: var(--border);
-}
-
-
-body.dark .header-user-info strong {
-
-    color: var(--text);
-}
-
-
-body.dark .header-user-info small {
-
-    color: var(--text-light);
-}
-
 
 body.dark .header-register-button {
-
     background: var(--card);
-
     border-color: var(--border);
-
     color: var(--primary);
 }
 
-
 body.dark .header-register-button:hover {
-
     background: var(--primary-light);
-
 }
-
-
-body.dark .header-logout-button {
-
-    background: rgba(255, 107, 107, .08);
-
-    border-color: rgba(255, 107, 107, .20);
-
-    color: #ff7b7b;
-}
-
-
-body.dark .header-logout-button:hover {
-
-    background: #ff6b6b;
-
-    color: #07111a;
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
 
 @media (max-width: 800px) {
-
-    .header-user-info {
-
-        padding: 4px;
-
-        border: 0;
-
-        background: transparent;
-    }
-
-    .header-user-info > div {
-
-        display: none;
-    }
-
-    .header-user-icon {
-
-        width: 38px;
-
-        height: 38px;
-    }
-
-    .header-logout-button {
-
-        width: 40px;
-
-        height: 40px;
-
-        padding: 0;
-
-        font-size: 14px;
-    }
-
-    .header-logout-button {
-
-        font-size: 0;
-    }
-
-    .header-logout-button i {
-
-        font-size: 14px;
-    }
-
     .header-register-button {
-
         display: none;
     }
-
 }
-
-
-@media (max-width: 600px) {
-
-    .header-user {
-
-        gap: 5px;
-    }
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   EMAIL VERIFICATION
-========================================================= */
 
 .doctor-verify-page {
-
     --dv-primary: #147d78;
     --dv-primary-dark: #0d625e;
     --dv-primary-light: #e8f6f4;
-
     --dv-text: #172b2b;
     --dv-muted: #7c8b8b;
     --dv-border: #e1eae8;
     --dv-background: #f5f9f8;
-
     min-height: calc(100vh - 124px);
-
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 55px 20px;
-
     direction: rtl;
-
-    background:
-        radial-gradient(
-            circle at 8% 10%,
-            rgba(20,125,120,.10),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 92% 90%,
-            rgba(20,125,120,.08),
-            transparent 27%
-        ),
-        var(--dv-background);
-
+    background: radial-gradient( circle at 8% 10%,rgba(20,125,120,.10),transparent 25% ),radial-gradient( circle at 92% 90%,rgba(20,125,120,.08),transparent 27% ),var(--dv-background);
     overflow: hidden;
 }
 
-
 .doctor-verify-bg-circle {
-
     position: fixed;
-
     border-radius: 50%;
-
     pointer-events: none;
-
     z-index: 0;
 }
 
-
 .doctor-verify-circle-one {
-
     width: 420px;
     height: 420px;
-
     top: -250px;
     right: -220px;
-
-    border:
-        1px solid
-        rgba(20,125,120,.12);
+    border: 1px solid rgba(20,125,120,.12);
 }
-
 
 .doctor-verify-circle-two {
-
     width: 500px;
     height: 500px;
-
     left: -300px;
     bottom: -300px;
-
-    border:
-        1px solid
-        rgba(20,125,120,.09);
+    border: 1px solid rgba(20,125,120,.09);
 }
-
-
-/* =========================================================
-   CARD
-========================================================= */
 
 .doctor-verify-card {
-
     width: 100%;
-
     max-width: 620px;
-
     padding: 45px 45px 40px;
-
     position: relative;
-
     z-index: 2;
-
     text-align: center;
-
     background: #ffffff;
-
-    border:
-        1px solid
-        var(--dv-border);
-
+    border: 1px solid var(--dv-border);
     border-radius: 26px;
-
-    box-shadow:
-        0 25px 70px
-        rgba(20,60,58,.08);
+    box-shadow: 0 25px 70px rgba(20,60,58,.08);
 }
 
-
-/* =========================================================
-   ICON
-========================================================= */
-
 .doctor-verify-icon {
-
     width: 72px;
     height: 72px;
-
     margin: 0 auto 22px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 21px;
-
-    color:
-        var(--dv-primary);
-
-    background:
-        var(--dv-primary-light);
+    color: var(--dv-primary);
+    background: var(--dv-primary-light);
 }
 
-
 .doctor-verify-icon svg {
-
     width: 34px;
     height: 34px;
-
     max-width: 34px;
     max-height: 34px;
 }
 
-
-/* =========================================================
-   TEXT
-========================================================= */
-
 .doctor-verify-card h1 {
-
     margin: 0;
-
-    color:
-        var(--dv-text);
-
+    color: var(--dv-text);
     font-size: 30px;
-
     font-weight: 900;
-
     line-height: 1.4;
 }
 
-
 .doctor-verify-description {
-
     max-width: 500px;
-
     margin: 12px auto 0;
-
-    color:
-        var(--dv-muted);
-
+    color: var(--dv-muted);
     font-size: 12px;
-
     line-height: 2.1;
 }
 
-
-/* =========================================================
-   SUCCESS
-========================================================= */
-
 .doctor-verify-success {
-
     margin-top: 22px;
-
     padding: 13px 15px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     color: #16845b;
-
     background: #eefaf5;
-
-    border:
-        1px solid #d7efe5;
-
+    border: 1px solid #d7efe5;
     border-radius: 12px;
-
     font-size: 10px;
-
     font-weight: 700;
 }
 
-
 .doctor-verify-success i {
-
     font-size: 14px;
 }
 
-
-/* =========================================================
-   BUTTON
-========================================================= */
-
 .doctor-verify-form {
-
     margin-top: 24px;
 }
 
-
 .doctor-verify-button {
-
     width: 100%;
-
     height: 52px;
-
     padding: 0 20px;
-
     border: 0;
-
     border-radius: 13px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 9px;
-
     color: #ffffff;
-
-    background:
-        linear-gradient(
-            135deg,
-            #168680,
-            #0d716c
-        );
-
-    font-family:
-        "Cairo",
-        sans-serif;
-
+    background: linear-gradient( 135deg,#168680,#0d716c );
+    font-family: "Cairo",sans-serif;
     font-size: 11px;
-
     font-weight: 800;
-
     cursor: pointer;
-
-    box-shadow:
-        0 12px 27px
-        rgba(20,125,120,.17);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+    box-shadow: 0 12px 27px rgba(20,125,120,.17);
+    transition: transform .2s ease,box-shadow .2s ease;
 }
-
 
 .doctor-verify-button:hover {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-        0 17px 32px
-        rgba(20,125,120,.23);
+    transform: translateY(-2px);
+    box-shadow: 0 17px 32px rgba(20,125,120,.23);
 }
 
-
 .doctor-verify-button i {
-
     font-size: 13px;
 }
 
-
-/* =========================================================
-   NOTE
-========================================================= */
-
 .doctor-verify-note {
-
     margin-top: 18px;
-
     padding: 13px;
-
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     text-align: right;
-
     background: #f7faf9;
-
-    border:
-        1px solid #edf2f1;
-
+    border: 1px solid #edf2f1;
     border-radius: 13px;
 }
 
-
 .doctor-verify-note-icon {
-
     width: 34px;
     height: 34px;
-
     flex: 0 0 34px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 9px;
-
-    color:
-        var(--dv-primary);
-
-    background:
-        var(--dv-primary-light);
+    color: var(--dv-primary);
+    background: var(--dv-primary-light);
 }
 
-
 .doctor-verify-note-icon i {
-
     font-size: 14px;
 }
 
-
 .doctor-verify-note p {
-
     margin: 0;
-
     color: #7c8b8b;
-
     font-size: 9px;
-
     line-height: 1.8;
 }
 
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
 .doctor-verify-logout-form {
-
     margin-top: 20px;
 }
 
-
 .doctor-verify-logout {
-
     border: 0;
-
     background: transparent;
-
     color: #8a9797;
-
-    font-family:
-        "Cairo",
-        sans-serif;
-
+    font-family: "Cairo",sans-serif;
     font-size: 9px;
-
     font-weight: 700;
-
     cursor: pointer;
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 6px;
-
     transition: .2s ease;
 }
 
-
 .doctor-verify-logout:hover {
-
-    color:
-        #d85c5c;
+    color: #d85c5c;
 }
 
-
-/* =========================================================
-   DARK MODE
-========================================================= */
-
 body.dark .doctor-verify-page {
-
     --dv-text: #edf5fc;
     --dv-muted: #9eb0c1;
     --dv-border: #263b4d;
     --dv-background: #07111a;
-
-    background:
-        radial-gradient(
-            circle at 8% 10%,
-            rgba(64,208,146,.08),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 92% 90%,
-            rgba(64,208,146,.05),
-            transparent 27%
-        ),
-        var(--dv-background);
+    background: radial-gradient( circle at 8% 10%,rgba(64,208,146,.08),transparent 25% ),radial-gradient( circle at 92% 90%,rgba(64,208,146,.05),transparent 27% ),var(--dv-background);
 }
-
 
 body.dark .doctor-verify-card {
-
     background: #101f2b;
-
-    border-color:
-        #263b4d;
-
-    box-shadow:
-        0 25px 70px
-        rgba(0,0,0,.35);
+    border-color: #263b4d;
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
 }
-
 
 body.dark .doctor-verify-card h1 {
-
-    color:
-        #edf5fc;
+    color: #edf5fc;
 }
-
 
 body.dark .doctor-verify-description {
-
-    color:
-        #9eb0c1;
+    color: #9eb0c1;
 }
 
-
 body.dark .doctor-verify-note {
-
     background: #172735;
-
     border-color: #263b4d;
 }
 
-
 body.dark .doctor-verify-note p {
-
-    color:
-        #9eb0c1;
+    color: #9eb0c1;
 }
 
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
 @media (max-width: 650px) {
-
     .doctor-verify-page {
-
-        min-height:
-            calc(100vh - 111px);
-
-        padding:
-            30px 13px;
+        min-height: calc(100vh - 111px);
+        padding: 30px 13px;
     }
 
-
     .doctor-verify-card {
-
-        padding:
-            30px 20px;
-
+        padding: 30px 20px;
         border-radius: 20px;
     }
 
-
     .doctor-verify-icon {
-
         width: 62px;
         height: 62px;
-
         border-radius: 18px;
     }
 
-
     .doctor-verify-icon svg {
-
         width: 29px;
         height: 29px;
-
         max-width: 29px;
         max-height: 29px;
     }
 
-
     .doctor-verify-card h1 {
-
         font-size: 25px;
     }
 
-
     .doctor-verify-description {
-
         font-size: 10px;
     }
 
-
     .doctor-verify-button {
-
         height: 50px;
     }
-
 }
 
-
-
-
-
-/* =========================================================
-   CONFIRM PASSWORD
-========================================================= */
-
 .doctor-confirm-page {
-
     --dc-primary: #147d78;
     --dc-primary-dark: #0d625e;
     --dc-primary-light: #e8f6f4;
-
     --dc-text: #172b2b;
     --dc-muted: #7c8b8b;
     --dc-border: #e1eae8;
     --dc-background: #f5f9f8;
-
     min-height: calc(100vh - 124px);
-
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 55px 20px;
-
     direction: rtl;
-
-    background:
-        radial-gradient(
-            circle at 8% 10%,
-            rgba(20,125,120,.10),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 92% 90%,
-            rgba(20,125,120,.08),
-            transparent 27%
-        ),
-        var(--dc-background);
-
+    background: radial-gradient( circle at 8% 10%,rgba(20,125,120,.10),transparent 25% ),radial-gradient( circle at 92% 90%,rgba(20,125,120,.08),transparent 27% ),var(--dc-background);
     overflow: hidden;
 }
 
 .doctor-confirm-bg-circle {
-
     position: fixed;
-
     border-radius: 50%;
-
     pointer-events: none;
-
     z-index: 0;
 }
 
 .doctor-confirm-circle-one {
-
     width: 420px;
     height: 420px;
-
     top: -240px;
     right: -220px;
-
-    border:
-        1px solid
-        rgba(20,125,120,.12);
+    border: 1px solid rgba(20,125,120,.12);
 }
 
 .doctor-confirm-circle-two {
-
     width: 500px;
     height: 500px;
-
     left: -300px;
     bottom: -300px;
-
-    border:
-        1px solid
-        rgba(20,125,120,.09);
+    border: 1px solid rgba(20,125,120,.09);
 }
 
-
-/* CARD */
-
 .doctor-confirm-main {
-
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: relative;
     z-index: 2;
 }
 
 .doctor-confirm-card {
-
     width: 100%;
     max-width: 540px;
-
     padding: 42px;
-
     text-align: center;
-
     background: #ffffff;
-
-    border:
-        1px solid
-        var(--dc-border);
-
+    border: 1px solid var(--dc-border);
     border-radius: 26px;
-
-    box-shadow:
-        0 25px 70px
-        rgba(20,60,58,.08);
+    box-shadow: 0 25px 70px rgba(20,60,58,.08);
 }
 
-
-/* ICON */
-
 .doctor-confirm-icon {
-
     width: 70px;
     height: 70px;
-
     margin: 0 auto 20px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 20px;
-
-    background:
-        var(--dc-primary-light);
-
-    color:
-        var(--dc-primary);
+    background: var(--dc-primary-light);
+    color: var(--dc-primary);
 }
 
 .doctor-confirm-icon svg {
-
     width: 34px;
     height: 34px;
 }
 
-
-/* TEXT */
-
 .doctor-confirm-card h1 {
-
     margin: 0;
-
-    color:
-        var(--dc-text);
-
+    color: var(--dc-text);
     font-size: 29px;
-
     font-weight: 900;
 }
 
 .doctor-confirm-description {
-
     max-width: 450px;
-
     margin: 10px auto 0;
-
-    color:
-        var(--dc-muted);
-
+    color: var(--dc-muted);
     font-size: 11px;
-
     line-height: 2;
 }
 
-
-/* FIELD */
-
 .doctor-confirm-form {
-
     margin-top: 28px;
-
     text-align: right;
 }
 
 .doctor-confirm-field {
-
     margin-bottom: 18px;
 }
 
 .doctor-confirm-field label {
-
     display: block;
-
     margin-bottom: 8px;
-
     color: #405454;
-
     font-size: 11px;
-
     font-weight: 800;
 }
 
 .doctor-confirm-input {
-
     position: relative;
-
     width: 100%;
 }
 
 .doctor-confirm-input > input {
-
     width: 100%;
-
     height: 56px;
-
-    padding:
-        0 47px 0 48px;
-
-    border:
-        1px solid
-        var(--dc-border);
-
+    padding: 0 47px 0 48px;
+    border: 1px solid var(--dc-border);
     border-radius: 14px;
-
     outline: none;
-
     background: #fbfdfd;
-
-    color:
-        var(--dc-text);
-
-    font-family:
-        "Cairo",
-        sans-serif;
-
+    color: var(--dc-text);
+    font-family: "Cairo",sans-serif;
     font-size: 11px;
-
     direction: rtl;
-
     transition: .2s ease;
 }
 
 .doctor-confirm-input > input::placeholder {
-
     color: #a7b4b4;
 }
 
 .doctor-confirm-input > input:focus {
-
     background: #ffffff;
-
-    border-color:
-        rgba(20,125,120,.55);
-
-    box-shadow:
-        0 0 0 4px
-        rgba(20,125,120,.07);
+    border-color: rgba(20,125,120,.55);
+    box-shadow: 0 0 0 4px rgba(20,125,120,.07);
 }
 
 .doctor-confirm-input-icon {
-
     position: absolute;
-
     right: 15px;
     top: 50%;
-
-    transform:
-        translateY(-50%);
-
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: #92a2a2;
-
     pointer-events: none;
 }
 
 .doctor-confirm-input-icon svg {
-
     width: 19px;
     height: 19px;
 }
 
-
-/* PASSWORD TOGGLE */
-
 .doctor-confirm-password-toggle {
-
     position: absolute;
-
     left: 11px;
     top: 50%;
-
-    transform:
-        translateY(-50%);
-
+    transform: translateY(-50%);
     width: 32px;
     height: 32px;
-
     padding: 0;
-
     border: 0;
-
     border-radius: 8px;
-
     background: transparent;
-
     color: #8c9c9c;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     cursor: pointer;
-
     transition: .2s ease;
 }
 
 .doctor-confirm-password-toggle:hover {
-
-    color:
-        var(--dc-primary);
-
-    background:
-        var(--dc-primary-light);
+    color: var(--dc-primary);
+    background: var(--dc-primary-light);
 }
 
 .doctor-confirm-password-toggle svg {
-
     width: 18px;
     height: 18px;
 }
 
-
-/* BUTTON */
-
 .doctor-confirm-button {
-
     width: 100%;
-
     height: 56px;
-
     border: 0;
-
     border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #168680,
-            #0d716c
-        );
-
+    background: linear-gradient( 135deg,#168680,#0d716c );
     color: #ffffff;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 10px;
-
-    font-family:
-        "Cairo",
-        sans-serif;
-
+    font-family: "Cairo",sans-serif;
     font-size: 11px;
-
     font-weight: 800;
-
     cursor: pointer;
-
-    box-shadow:
-        0 13px 28px
-        rgba(20,125,120,.18);
-
+    box-shadow: 0 13px 28px rgba(20,125,120,.18);
     transition: .2s ease;
 }
 
 .doctor-confirm-button:hover {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-        0 18px 35px
-        rgba(20,125,120,.25);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 35px rgba(20,125,120,.25);
 }
 
 .doctor-confirm-button svg {
-
     width: 18px;
     height: 18px;
 }
 
-
-/* SECURITY */
-
 .doctor-confirm-security {
-
     margin-top: 22px;
-
     padding: 13px;
-
     display: flex;
     align-items: center;
-
     gap: 10px;
-
     text-align: right;
-
-    border:
-        1px solid #edf2f1;
-
+    border: 1px solid #edf2f1;
     border-radius: 13px;
-
     background: #f7faf9;
 }
 
 .doctor-confirm-security-icon {
-
     width: 34px;
     height: 34px;
-
     flex: 0 0 34px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 9px;
-
-    color:
-        var(--dc-primary);
-
-    background:
-        var(--dc-primary-light);
+    color: var(--dc-primary);
+    background: var(--dc-primary-light);
 }
 
 .doctor-confirm-security-icon svg {
-
     width: 16px;
     height: 16px;
 }
 
 .doctor-confirm-security p {
-
     margin: 0;
-
     color: #7c8b8b;
-
     font-size: 9px;
-
     line-height: 1.8;
 }
 
-
-/* DARK MODE */
-
 body.dark .doctor-confirm-page {
-
     --dc-text: #edf5fc;
     --dc-muted: #9eb0c1;
     --dc-border: #263b4d;
     --dc-background: #07111a;
-
-    background:
-        radial-gradient(
-            circle at 8% 10%,
-            rgba(64,208,146,.08),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 92% 90%,
-            rgba(64,208,146,.05),
-            transparent 27%
-        ),
-        var(--dc-background);
+    background: radial-gradient( circle at 8% 10%,rgba(64,208,146,.08),transparent 25% ),radial-gradient( circle at 92% 90%,rgba(64,208,146,.05),transparent 27% ),var(--dc-background);
 }
 
 body.dark .doctor-confirm-card {
-
     background: #101f2b;
-
-    border-color:
-        #263b4d;
-
-    box-shadow:
-        0 25px 70px
-        rgba(0,0,0,.35);
+    border-color: #263b4d;
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
 }
 
 body.dark .doctor-confirm-card h1 {
-
-    color:
-        #edf5fc;
+    color: #edf5fc;
 }
 
 body.dark .doctor-confirm-input > input {
-
     background: #172735;
-
     color: #edf5fc;
-
     border-color: #263b4d;
 }
 
 body.dark .doctor-confirm-input > input:focus {
-
     background: #172735;
 }
 
 body.dark .doctor-confirm-security {
-
     background: #172735;
-
     border-color: #263b4d;
 }
 
 body.dark .doctor-confirm-security p {
-
     color: #9eb0c1;
 }
 
-
-/* RESPONSIVE */
-
 @media (max-width: 600px) {
-
     .doctor-confirm-page {
-
-        min-height:
-            calc(100vh - 111px);
-
-        padding:
-            30px 13px;
+        min-height: calc(100vh - 111px);
+        padding: 30px 13px;
     }
 
     .doctor-confirm-card {
-
-        padding:
-            28px 20px;
-
+        padding: 28px 20px;
         border-radius: 20px;
     }
 
     .doctor-confirm-icon {
-
         width: 62px;
         height: 62px;
-
         border-radius: 18px;
     }
 
     .doctor-confirm-icon svg {
-
         width: 29px;
         height: 29px;
     }
 
     .doctor-confirm-card h1 {
-
         font-size: 25px;
     }
 
     .doctor-confirm-description {
-
         font-size: 10px;
     }
 
     .doctor-confirm-button {
-
         height: 52px;
     }
 }
 
+.doctor-forgot-page .doctor-forgot-auth-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 13px 15px;
+    background: rgba(16, 185, 129, .14);
+    border: 1px solid rgba(16, 185, 129, .45);
+    border-inline-start: 4px solid #10b981;
+    border-radius: 12px;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+.doctor-forgot-page .doctor-forgot-auth-status::before {
+    content: "✓";
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #10b981;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+}

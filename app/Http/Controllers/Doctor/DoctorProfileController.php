@@ -44,7 +44,8 @@ class DoctorProfileController extends Controller
             'doctor.dashboard.doctor_profile.edit',
             compact(
                 'specialties',
-                'areas'
+                'areas',
+
             )
         );
     }

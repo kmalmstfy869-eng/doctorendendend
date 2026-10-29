@@ -68,68 +68,66 @@ class RatingsController extends Controller
     public function store(Request $request)
     {
         if (!Auth::check()) {
-            return back()->with(
-                'error',
-                'يجب عليك تسجيل الدخول أولًا'
-            );
+            return back()->withInput()->with('error', 'يجب عليك تسجيل الدخول أولًا');
         }
 
+        $validated = $request->validate(
+            [
+                'doctor_id' => ['required', 'exists:doctors,id'],
+                'rating'    => ['required', 'integer', 'between:1,5'],
+                'comment'   => ['required', 'string', 'max:300'],
+            ],
+            [
+                'doctor_id.required' => 'الطبيب مطلوب',
+                'doctor_id.exists'   => 'الطبيب غير موجود',
 
+                'rating.required' => 'من فضلك اختر تقييمًا للطبيب',
+                'rating.integer'  => 'التقييم يجب أن يكون رقمًا',
+                'rating.between'  => 'التقييم يجب أن يكون من 1 إلى 5 نجوم',
 
-            $validated = $request->validate(
-                [
-                    'doctor_id' => ['required', 'exists:doctors,id'],
-                    'rating'    => ['required', 'integer', 'between:1,5'],
-                    'comment'   => ['required', 'string','max:300'],
-                ],
-                [
-                    'doctor_id.required' => 'الطبيب مطلوب',
-                    'doctor_id.exists'   => 'الطبيب غير موجود',
+                'comment.required' => 'من فضلك اكتب تجربتك مع الطبيب',
+                'comment.string'   => 'التعليق يجب أن يكون نصًا',
+                'comment.max'      => 'التعليق يجب أن يكون اقل من 300 حرف',
+            ]
+        );
 
-                    'rating.required' => 'من فضلك اختر تقييمًا للطبيب',
-                    'rating.integer'  => 'التقييم يجب أن يكون رقمًا',
-                    'rating.between'  => 'التقييم يجب أن يكون من 1 إلى 5 نجوم',
+        $comment = trim(strip_tags($validated['comment']));
 
-                    'comment.required' => 'من فضلك اكتب تجربتك مع الطبيب',
-                    'comment.string'   => 'التعليق يجب أن يكون نصًا',
-                    'comment.max'   => 'التعليق يجب أن يكون اقل من 300 حرف',
-                ]
-            );
+        if ($comment === '') {
+            return back()->withInput()->with('error', 'من فضلك اكتب تجربتك مع الطبيب');
+        }
 
-            $doctor = Doctor::with('subscription')
-                ->findOrFail($validated['doctor_id']);
+        $doctor = Doctor::with('subscription')->findOrFail($validated['doctor_id']);
 
+        if (!$doctor->subscription) {
+            return back()->with('error', 'لا يمكن تقييم هذا الطبيب حاليًا');
+        }
 
-            if (
-                !$doctor->subscription) {
-                    return back();
-                    }
+        if ((int) $doctor->user_id === (int) Auth::id()) {
+            return back()->with('error', 'لا يمكنك تقييم نفسك');
+        }
 
+        $alreadyRated = Rating::where('user_id', Auth::id())
+            ->where('doctor_id', $doctor->id)
+            ->exists();
 
-            $existingRating = Rating::where('user_id', Auth::id())
-                ->where('doctor_id', $doctor->id)
-                ->first();
+        if ($alreadyRated) {
+            return back()->with('error', 'أنت قمت بتقييم هذا الطبيب من قبل');
+        }
 
-            if ($existingRating) {
-                return back()->with(
-                    'error',
-                    'أنت قمت بتقييم هذا الطبيب من قبل'
-                );
-            }
-
+        try {
             Rating::create([
                 'doctor_id' => $doctor->id,
                 'user_id'   => Auth::id(),
                 'rating'    => $validated['rating'],
-                'comment'   => $validated['comment'],
+                'comment'   => $comment,
                 'status'    => 'approved',
             ]);
+        } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+            return back()->with('error', 'أنت قمت بتقييم هذا الطبيب من قبل');
+        }
 
-            return back()->with(
-                'success',
-                'تم إرسال تقييمك بنجاح ❤️'
-            );
-
+        return back()->with('success', 'تم إرسال تقييمك بنجاح ❤️');
     }
 
     public function edit(Rating $rating){

@@ -53,6 +53,9 @@ Route::middleware([
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store')->middleware('throttle:password-reset');
+
+    Route::view('/terms', 'home.legal.terms')->name('terms');
+    Route::view('/privacy', 'home.legal.privacy')->name('privacy');
 });
 
 

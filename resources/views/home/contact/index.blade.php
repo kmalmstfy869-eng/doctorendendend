@@ -39,7 +39,7 @@
                             </div>
                             <div>
                                 <h4>رقم الهاتف</h4>
-                                <p>0100 000 0000</p>
+                                <p>01093796014</p>
                             </div>
                         </div>
 
@@ -70,7 +70,7 @@
 
                     <div class="social-links">
 
-                        <a href="#">
+                        <a href="https://www.facebook.com/share/1CDpvJ6KVJ/">
                             <i class="fa-brands fa-facebook-f"></i>
                         </a>
 

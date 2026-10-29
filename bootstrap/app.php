@@ -9,6 +9,7 @@ use App\Http\Middleware\EnsureAssistantIsActive;
 use App\Http\Middleware\EnsureDoctorApproved;
 use App\Http\Middleware\LoadDoctor;
 use App\Http\Middleware\NoIndexPrivate;
+use App\Http\Middleware\NoStoreAuthenticated;
 use App\Http\Middleware\Redirect_Assistant;
 use App\Http\Middleware\RedirectAdmin;
 use App\Http\Middleware\RedirectDoctor;
@@ -64,6 +65,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->append(SecurityHeaders::class);
         $middleware->append(NoIndexPrivate::class);
+        $middleware->append(NoStoreAuthenticated::class);
         $middleware->authenticateSessions();
         $middleware->alias([
 

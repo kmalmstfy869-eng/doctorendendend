@@ -28,7 +28,7 @@ class SecurityHeaders
         }
 
         if ($request->isSecure() && ! $response->headers->has('Strict-Transport-Security')) {
-            $response->headers->set('Strict-Transport-Security', 'max-age=86400');
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
         }
 
         return $response;

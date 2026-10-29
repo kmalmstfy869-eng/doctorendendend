@@ -2,7 +2,7 @@
 
 @section('title',  config('app.name') .' | تسجيل الطبيب')
 
-@section('content')
+@section('content')@push('auth_css')<link rel="stylesheet" href="{{ asset('css/auth/auth.css') }}?v={{ @filemtime(public_path('css/auth/auth.css')) ?: time() }}">@endpush
 
     <div class="doctor-register-page">
 
@@ -806,13 +806,13 @@
 
                                     أوافق على
 
-                                    <a href="#">
+                                    <a href="{{ route('terms') }}">
                                         شروط الاستخدام
                                     </a>
 
                                     و
 
-                                    <a href="#">
+                                    <a href="{{ route('privacy') }}">
                                         سياسة الخصوصية
                                     </a>
 

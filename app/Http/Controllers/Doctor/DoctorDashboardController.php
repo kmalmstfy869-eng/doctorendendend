@@ -40,15 +40,19 @@ public function index()
 
 
 
-      public function profiledoctor(Request $request): View
+    public function profiledoctor(Request $request): View
     {
 
         $user = $request->user();
+
+        $jobs = $user->jobs()
+            ->latest()->paginate(50, ['*'], 'jobs_page')->withQueryString();
 
         return view('doctor.dashboard.profile.profile', [
             'user' => $user,
             "link"=>"doctor.dashboard",
             "flagnotifications"=>true,
+            "jobs"=>$jobs,
         ]);
     }
 

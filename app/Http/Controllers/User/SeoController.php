@@ -56,6 +56,7 @@ class SeoController extends Controller
 
         $lines = [
             'User-agent: *',
+            'Content-Signal: search=yes, ai-input=yes, ai-train=no',
             'Disallow: /admin/',
             'Disallow: /clinic/',
             'Disallow: /doctor/',

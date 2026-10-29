@@ -202,7 +202,7 @@
                                     </th>
 
                                     <th>
-                                        الحالة
+                                        المنطقه
                                     </th>
 
                                     <th>
@@ -292,13 +292,13 @@
                                         {{-- الحالة --}}
                                         <td>
 
-                                            <span class="doctor-pending-status">
 
-                                                <i class="fa-solid fa-clock"></i>
 
-                                                {{ $doctor->subscription?->plan_id == 1 ? 'لم يشترك' : 'اشتراك منتهي' }}
 
-                                            </span>
+
+                                                {{ $doctor->address ?? ' لم يحدد'  }}
+
+
 
                                         </td>
 

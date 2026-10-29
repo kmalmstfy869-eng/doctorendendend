@@ -743,6 +743,9 @@ class BookingController extends Controller
                 'started_at',
                 'appointment_date',
                 'status',
+                'service',
+                'patient_id',
+                'patient_phone',
             ]);
 
         $queuePatients = $this->sortQueue(
@@ -786,9 +789,12 @@ class BookingController extends Controller
             ->orderByDesc('appointment_date')
             ->orderByDesc('start_time')
             ->paginate(20)
-            ->withQueryString();
+            ->withQueryString()
+            ->withPath(route('clinic.bookings.index'));
 
-        $bookingsTableHtml = view(
+        $wantsMobile = $request->header('X-Bookings-View') === 'mobile';
+
+        $bookingsTableHtml = $wantsMobile ? null : view(
             'doctor.clinic.booking.partials.table-body',
             [
                 'bookings' => $bookings,
@@ -796,7 +802,7 @@ class BookingController extends Controller
             ]
         )->render();
 
-        $bookingsMobileHtml = view(
+        $bookingsMobileHtml = ! $wantsMobile ? null : view(
             'doctor.clinic.booking.partials.mobile-cards',
             [
                 'bookings' => $bookings,
@@ -821,6 +827,8 @@ class BookingController extends Controller
             'bookingsTableHtml' => $bookingsTableHtml,
             'bookingsMobileHtml' => $bookingsMobileHtml,
             'bookingsPaginationHtml' => $bookingsPaginationHtml,
+            'queueHtml' => view('doctor.clinic.booking.partials.queue-cards', ['queuePatients' => $queuePatients, 'isClinicSystem' => $isClinicSystem])->render(),
+            'currentExamHtml' => view('doctor.clinic.booking.partials.current-exam-cards', ['currentExam' => $currentExam, 'isClinicSystem' => $isClinicSystem])->render(),
             'bookingsTotal' => $bookings->total(),
         ]);
     }

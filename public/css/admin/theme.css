@@ -74,3 +74,117 @@ body.admin-nav-locked {
         overflow-wrap: anywhere;
     }
 }
+body.dark-mode .notification-page-title h1,
+body.dark-mode .notification-form-header h2 { color: #f3f4f6; }
+
+body.dark-mode .notification-page-title p,
+body.dark-mode .notification-form-header p { color: #9ca3af; }
+
+body.dark-mode .notification-form-card {
+    border-color: rgba(255, 255, 255, .08);
+    background: #0f1b2d;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .18);
+}
+
+body.dark-mode .notification-form-header { border-color: rgba(255, 255, 255, .07); }
+
+body.dark-mode .notification-form-label { color: #e5e7eb; }
+
+body.dark-mode .notification-form-input,
+body.dark-mode .notification-form-textarea,
+body.dark-mode .notification-form-select {
+    border-color: rgba(255, 255, 255, .10);
+    background: #0d1929;
+    color: #f3f4f6;
+}
+
+body.dark-mode .notification-form-input::placeholder,
+body.dark-mode .notification-form-textarea::placeholder { color: #6b7280; }
+
+body.dark-mode .notification-form-input:focus,
+body.dark-mode .notification-form-textarea:focus,
+body.dark-mode .notification-form-select:focus {
+    border-color: #3b82f6;
+    background: #0f1b2d;
+}
+
+body.dark-mode .notification-form-select option {
+    background: #0f172a;
+    color: #f3f4f6;
+}
+
+body.dark-mode .notification-input-icon,
+body.dark-mode .notification-textarea-icon,
+body.dark-mode .notification-field-hint { color: #6b7280; }
+
+body.dark-mode .notification-info-box {
+    border-color: rgba(59, 130, 246, .20);
+    background: rgba(59, 130, 246, .08);
+}
+
+body.dark-mode .notification-info-content strong { color: #e5e7eb; }
+body.dark-mode .notification-info-content p { color: #9ca3af; }
+
+body.dark-mode .notification-cancel-btn {
+    border-color: rgba(255, 255, 255, .10);
+    background: rgba(255, 255, 255, .04);
+    color: #d1d5db;
+}
+
+body.dark-mode .notification-cancel-btn:hover {
+    border-color: rgba(255, 255, 255, .15);
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
+}
+body.dark-mode .card-header,
+body.dark-mode .dashboard-card .card-header,
+body.dark-mode .doctor-pending-card-header {
+    background: transparent;
+    border-color: var(--border);
+}
+
+body.dark-mode .card-header h2,
+body.dark-mode .card-header h3,
+body.dark-mode .doctor-pending-card-header h2,
+body.dark-mode .doctor-pending-card-header h3 {
+    color: var(--text);
+}
+
+body.dark-mode .card-header p,
+body.dark-mode .doctor-pending-card-header p {
+    color: var(--text-light);
+}
+
+body.dark-mode .card-link {
+    color: #5b9dff;
+}
+
+body.dark-mode .doctor-area-avatar {
+    background: rgba(33, 103, 207, .18);
+    color: #5b9dff;
+    border-color: var(--border);
+}
+
+body.dark-mode .doctor-area-name,
+body.dark-mode .doctor-pending-table td,
+body.dark-mode .doctor-pending-doctor-info {
+    color: var(--text);
+}
+
+body.dark-mode .doctor-pending-table-wrapper {
+    color-scheme: dark;
+    scrollbar-color: #20314a #0f1b2d;
+    background: transparent;
+}
+
+body.dark-mode .doctor-pending-table-wrapper::-webkit-scrollbar-track {
+    background: #0f1b2d;
+}
+
+body.dark-mode .doctor-pending-table-wrapper::-webkit-scrollbar-thumb {
+    background: #20314a;
+}
+
+body.dark-mode .doctor-pending-table-wrapper::-webkit-scrollbar-button {
+    background: #0f1b2d;
+}

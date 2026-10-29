@@ -613,6 +613,11 @@ document.addEventListener('DOMContentLoaded', function() {
             hiddenInput.value = id;
         }
 
+        const nameCache = document.getElementById('patient-name-cache');
+        const phoneCache = document.getElementById('patient-phone-cache');
+        if (nameCache) { nameCache.value = name || ''; }
+        if (phoneCache) { phoneCache.value = phone || ''; }
+
         if (selectedName) {
             selectedName.textContent = name;
         }
@@ -1199,6 +1204,59 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 
+        const lastBookingsHtml = {};
+
+    function bindNewDropdowns(root) {
+        root.querySelectorAll('[data-dropdown-trigger]').forEach(function (trigger) {
+            trigger.addEventListener('click', function (event) {
+                event.stopPropagation();
+                const dropdown = trigger.closest('.dropdown');
+                if (!dropdown) { return; }
+                const wasOpen = dropdown.classList.contains('open');
+                document.querySelectorAll('.dropdown.open').forEach(function (d) {
+                    d.classList.remove('open');
+                });
+                if (!wasOpen) { dropdown.classList.add('open'); }
+            });
+        });
+    }
+
+    function swapIfChanged(containerId, key, html) {
+        if (typeof html !== 'string') { return; }
+        const el = document.getElementById(containerId);
+        if (!el || lastBookingsHtml[key] === html) { return; }
+        lastBookingsHtml[key] = html;
+        el.innerHTML = html;
+        bindNewDropdowns(el);
+    }
+
+    function applyBookingsTable(data) {
+        if (!document.getElementById('bookings-tbody')) { return; }
+        if (document.querySelector('.dropdown.open, .modal-overlay.open')) { return; }
+        swapIfChanged('bookings-tbody', 'table', data.bookingsTableHtml);
+        swapIfChanged('bookings-mobile-list', 'mobile', data.bookingsMobileHtml);
+        swapIfChanged('bookings-pagination-wrapper', 'pagination', data.bookingsPaginationHtml);
+        const label = document.getElementById('bookings-count-label');
+        if (label && data.bookingsTotal !== undefined && data.bookingsTotal !== null) {
+            const n = Number(data.bookingsTotal);
+            label.textContent = n + ' ' + (n === 1 ? '\u062d\u062c\u0632' : '\u062d\u062c\u0648\u0632\u0627\u062a');
+        }
+    }
+
+        function applyQueueCards(data, queuePatients, currentExam) {
+        if (typeof data.queueHtml !== 'string' || typeof data.currentExamHtml !== 'string') {
+            renderQueue(queuePatients);
+            renderCurrentExam(currentExam);
+            return;
+        }
+        swapIfChanged('queue-list', 'queue', data.queueHtml);
+        swapIfChanged('current-exam-list', 'exam', data.currentExamHtml);
+        const queueEmpty = document.getElementById('queue-empty');
+        if (queueEmpty) { queueEmpty.classList.toggle('hidden', queuePatients.length > 0); }
+        const examEmpty = document.getElementById('current-exam-empty');
+        if (examEmpty) { examEmpty.classList.toggle('hidden', currentExam.length > 0); }
+    }
+
     let isRefreshingQueue = false;
 
     async function refreshQueueData() {
@@ -1217,12 +1275,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const response =
                 await fetch(
-                    queueDataUrl,
+queueDataUrl + window.location.search,
                     {
                         credentials:
                             'same-origin',
 
                         headers: {
+'X-Bookings-View': window.innerWidth < 1024 ? 'mobile' : 'desktop',
                             'Accept':
                                 'application/json',
 
@@ -1254,9 +1313,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     : [];
 
 
-            renderQueue(queuePatients);
-
-            renderCurrentExam(currentExam);
+            applyQueueCards(data, queuePatients, currentExam);
 
 
             const queueCount =
@@ -1307,6 +1364,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     }`;
 
             }
+
+            applyBookingsTable(data);
 
             refreshIcons();
 
@@ -2019,6 +2078,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setPatientMode(patientMode);
 
+    (function restoreSelectedPatient() {
+        const h = document.getElementById('patient-select');
+        const n = document.getElementById('patient-name-cache');
+        const p = document.getElementById('patient-phone-cache');
+        if (h && h.value && n && n.value) { selectPatient(h.value, n.value, p ? p.value : ''); }
+    })();
+
     updatePaymentPreview();
 
     updateEditPaymentPreview();
@@ -2110,4 +2176,57 @@ document.addEventListener('DOMContentLoaded', function() {
         startQueuePolling();
     }
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | قايمة الإجراءات: fixed عشان متتقصش جوه حاوية الجدول
+    |--------------------------------------------------------------------------
+    */
+
+    function placeDropdownMenu(dropdown) {
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const trigger = dropdown.querySelector('[data-dropdown-trigger]');
+        if (!menu || !trigger) { return; }
+
+        if (!dropdown.classList.contains('open')) {
+            menu.style.position = '';
+            menu.style.top = '';
+            menu.style.left = '';
+            menu.style.right = '';
+            menu.style.bottom = '';
+            menu.style.margin = '';
+            menu.style.zIndex = '';
+            return;
+        }
+
+        const t = trigger.getBoundingClientRect();
+        menu.style.position = 'fixed';
+        menu.style.margin = '0';
+        menu.style.right = 'auto';
+        menu.style.bottom = 'auto';
+        menu.style.zIndex = '1000';
+
+        const w = menu.offsetWidth;
+        const h = menu.offsetHeight;
+        const left = Math.min(Math.max(8, t.left), window.innerWidth - w - 8);
+        let top = t.bottom + 4;
+        if (top + h > window.innerHeight - 8) {
+            top = Math.max(8, t.top - h - 4);
+        }
+        menu.style.left = Math.max(8, left) + 'px';
+        menu.style.top = top + 'px';
+    }
+
+    function repositionOpenDropdowns() {
+        document.querySelectorAll('.dropdown.open').forEach(placeDropdownMenu);
+    }
+
+    document.addEventListener('click', function () {
+        setTimeout(function () {
+            document.querySelectorAll('.dropdown').forEach(placeDropdownMenu);
+        }, 0);
+    }, true);
+
+    window.addEventListener('scroll', repositionOpenDropdowns, true);
+    window.addEventListener('resize', repositionOpenDropdowns);
 });
