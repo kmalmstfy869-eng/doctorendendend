@@ -14,8 +14,7 @@ use App\Http\Controllers\Clinic\ReportController;
 use App\Http\Controllers\Clinic\VisitController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Clinic\PatientFileController;
-
-
+use App\Http\Controllers\Clinic\PrintSettingsController;
 
 Route::middleware(['auth', 'verified', 'throttle:clinic-write','assistant_isactive','doctorbookingorassistant','redirect_admin','doctor_approved'])
     ->prefix('clinic')
@@ -177,10 +176,8 @@ Route::middleware(['auth', 'verified', 'throttle:clinic-write','assistant_isacti
                                 ->middleware('throttle:120,1')->name('files.download');
                             Route::delete('/files/{patientFile}', [PatientFileController::class, 'destroy'])->name('files.destroy');
 
-                                    Route::get('/print-settings', function () {
-                                        return view('doctor.clinic.setting_print.index');
-                                    })->name('print-settings');
-
+                            Route::get('/print-settings', [PrintSettingsController::class, 'index'])->name('print-settings');
+                            Route::put('/print-settings', [PrintSettingsController::class, 'update'])->name('print-settings.update');
                     /*
                     |--------------------------------------------------------------------------
                     | VISITS

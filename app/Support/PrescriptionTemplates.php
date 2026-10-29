@@ -20,8 +20,19 @@ final class PrescriptionTemplates
         return array_keys(self::ALL);
     }
 
+    /** القوالب اللي ملف الـ CSS بتاعها موجود فعلاً */
+    public static function available(): array
+    {
+        return array_values(array_filter(
+            self::keys(),
+            fn (string $k) => is_file(public_path("css/prescriptions/{$k}.css"))
+        ));
+    }
+
     public static function resolve(?string $key): string
     {
-        return is_string($key) && array_key_exists($key, self::ALL) ? $key : self::DEFAULT;
+        return is_string($key) && in_array($key, self::available(), true)
+            ? $key
+            : self::DEFAULT;
     }
 }
