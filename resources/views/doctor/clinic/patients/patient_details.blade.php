@@ -697,7 +697,8 @@
                                                 <div class="bq-no-print flex shrink-0 flex-wrap items-center gap-2">
 
                                                     <button type="button" class="btn btn-default btn-sm"
-                                                        data-edit-payload="{{ json_encode($visitPayload, JSON_UNESCAPED_UNICODE) }}" @click="openEdit($el.dataset.editPayload)">
+                                                        data-edit-payload="{{ json_encode($visitPayload, JSON_UNESCAPED_UNICODE) }}"
+                                                        @click="openEdit($el.dataset.editPayload)">
 
                                                         <i data-lucide="pencil" class="size-4"></i>
 
@@ -1013,7 +1014,8 @@
                                                 <div class="bq-no-print flex flex-wrap items-center gap-2">
 
                                                     <button type="button" class="btn btn-default btn-sm"
-                                                        data-edit-payload="{{ json_encode($rxPayload, JSON_UNESCAPED_UNICODE) }}" @click="$dispatch('bq-rx-edit', $el.dataset.editPayload)">
+                                                        data-edit-payload="{{ json_encode($rxPayload, JSON_UNESCAPED_UNICODE) }}"
+                                                        @click="$dispatch('bq-rx-edit', $el.dataset.editPayload)">
 
                                                         <i data-lucide="pencil" class="size-4"></i>
 
@@ -1189,7 +1191,7 @@
 
                                         {{-- محتوى الطباعة --}}
                                         <x-doctor.clinic.prescription-print :rx="$rx" :name="$patient->name"
-                                            :phone="$patient->phone" :age="$patientAge" />
+                                            :phone="$patient->phone" :age="$patientAge" :template="$doctor->prescription_template" />
 
                                     </article>
                                 @endforeach
@@ -1652,8 +1654,7 @@
 
 
                                                     <form action="{{ route('clinic.patient.notes.destroy', $note) }}"
-                                                        method="POST"
-                                                        data-confirm="هل أنت متأكد من حذف هذه الملاحظة؟">
+                                                        method="POST" data-confirm="هل أنت متأكد من حذف هذه الملاحظة؟">
                                                         @csrf
                                                         @method('DELETE')
 

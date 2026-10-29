@@ -1,0 +1,181 @@
+/* Modern Blue: هيدر بعمودين، شريط ثنائي، بيانات المريض في صندوق فاتح */
+@media print {
+    #bq-print-root[data-mode="rx"] {
+
+        & .bq-rx-modern {
+            --bq-navy: #0f2f66; --bq-gold: #2563eb; --bq-tint: #eef3fd;
+            --bq-line: #d5e0f5; --bq-ink: #0b1220; --bq-muted: #64748b;
+        }
+
+        /* ===== الهيدر ===== */
+        & .bq-sheet-header.bq-rx-modern {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 6mm;
+            align-items: center;
+            padding-bottom: 5mm;
+        }
+        & .bq-sheet-header.bq-rx-modern::before {
+            content: "";
+            position: absolute;
+            inset-block: 3.5mm 0;
+            inset-inline-end: 0;
+            width: 75mm;
+            background: linear-gradient(to right, var(--bq-tint), transparent);
+        }
+        & .bq-sheet-header.bq-rx-modern > * { position: relative; }
+
+        & .bq-rx-modern .bq-sheet-strip {
+            grid-column: 1 / -1;
+            height: 3.5mm;
+            background: linear-gradient(to left, var(--bq-navy) 0 70%, var(--bq-gold) 70%);
+        }
+        & .bq-rx-modern .bq-sheet-strip::after { content: none; }
+
+        & .bq-rx-modern .bq-sheet-head-inner {
+            text-align: start;
+            padding: 7mm 0 0;
+            padding-inline-start: 12mm;
+        }
+        & .bq-rx-modern .bq-sheet-clinic {
+            color: var(--bq-muted);
+            font-size: 10.5px;
+            letter-spacing: .6px;
+        }
+        & .bq-rx-modern .bq-sheet-dr-name span {
+            display: inline-block;
+            padding: 0;
+            background: none;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--bq-navy);
+        }
+        & .bq-rx-modern .bq-sheet-dr-name span::after {
+            content: "";
+            display: block;
+            width: 14mm;
+            height: 3px;
+            margin-top: 3px;
+            background: var(--bq-gold);
+        }
+        & .bq-rx-modern .bq-sheet-spec {
+            margin-top: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--bq-gold);
+        }
+
+        & .bq-rx-modern .bq-sheet-contact {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 5px;
+            max-width: 62mm;
+            margin: 7mm 0 0;
+            margin-inline-end: 12mm;
+            padding: 0;
+            padding-inline-start: 4mm;
+            border: 0;
+            border-inline-start: 2px solid var(--bq-gold);
+            font-size: 10.5px;
+            color: var(--bq-ink);
+        }
+        & .bq-rx-modern .bq-sheet-contact svg { color: var(--bq-gold); flex: none; }
+
+        /* ===== عنوان الورقة ===== */
+        & .bq-rx-modern .bq-sheet-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 2mm 0 4mm;
+            text-align: start;
+        }
+        & .bq-rx-modern .bq-sheet-title span {
+            padding: 0;
+            border-radius: 0;
+            background: none;
+            color: var(--bq-navy);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+        & .bq-rx-modern .bq-sheet-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--bq-line);
+        }
+
+        /* ===== بيانات المريض ===== */
+        & .bq-rx-modern .bq-sheet-meta {
+            gap: 0;
+            padding: 1mm 0;
+            border: 0;
+            border-radius: 3mm;
+            background: var(--bq-tint);
+        }
+        & .bq-rx-modern .bq-sheet-meta > span {
+            flex: 1 1 auto;
+            padding: 2mm 5mm;
+            border-inline-end: 1px solid var(--bq-line);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--bq-ink);
+        }
+        & .bq-rx-modern .bq-sheet-meta > span:last-child { border-inline-end: 0; }
+        & .bq-rx-modern .bq-sheet-meta-wide { flex: 2 1 40%; }
+        & .bq-rx-modern .bq-sheet-meta b {
+            display: block;
+            margin-bottom: 1px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--bq-muted);
+        }
+
+        /* ===== جدول الأدوية ===== */
+        & .bq-rx-modern .bq-sheet-table { table-layout: fixed; margin-top: 2mm; }
+        & .bq-rx-modern .bq-sheet-table th {
+            padding: 6px;
+            background: none;
+            color: var(--bq-muted);
+            font-size: 10px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--bq-navy);
+        }
+        & .bq-rx-modern .bq-sheet-table th:nth-child(2) { width: 32%; }
+        & .bq-rx-modern .bq-sheet-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--bq-line);
+            font-size: 12px;
+        }
+        & .bq-rx-modern .bq-sheet-table td strong { color: var(--bq-navy); font-size: 13.5px; }
+        & .bq-rx-modern .bq-sheet-table tbody tr:nth-child(even) { background: none; }
+        & .bq-rx-modern .bq-sheet-table .bq-col-num { width: 9mm; color: var(--bq-gold); font-weight: 800; }
+
+        /* ===== الملاحظات ===== */
+        & .bq-rx-modern .bq-sheet-note {
+            padding: 3mm 4mm;
+            border: 0;
+            border-radius: 3mm;
+            border-inline-start: 3px solid var(--bq-gold);
+            background: var(--bq-tint);
+        }
+
+        /* ===== الفوتر ===== */
+        & .bq-rx-modern .bq-sheet-footer-bar {
+            background: none;
+            color: var(--bq-muted);
+            border-top: 1px solid var(--bq-line);
+        }
+        & .bq-rx-modern .bq-sheet-footer-text strong { color: var(--bq-navy); }
+        & .bq-rx-modern .bq-sheet-footer-icon { background: var(--bq-navy); color: #fff; }
+        & .bq-sheet-footer.bq-rx-modern::after {
+            content: "";
+            display: block;
+            height: 2.5mm;
+            background: linear-gradient(to left, var(--bq-navy) 0 70%, var(--bq-gold) 70%);
+        }
+    }
+}
