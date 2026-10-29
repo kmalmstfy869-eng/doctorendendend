@@ -1,7 +1,16 @@
-@props(['doctor'])
+@props(['doctor', 'template' => null])
+
+@php
+    $key = \App\Support\PrescriptionTemplates::resolve($template ?? $doctor?->prescription_template);
+@endphp
+
+@once
+    <link rel="stylesheet" href="{{ asset('css/prescriptions/common.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/prescriptions/' . $key . '.css') }}">
+@endonce
 
 <template id="bq-print-header-tpl">
-    <header class="bq-sheet-header">
+    <header class="bq-sheet-header bq-rx bq-rx-{{ $key }}">
 
         <div class="bq-sheet-strip"></div>
 
@@ -92,7 +101,7 @@
 
 
 <template id="bq-print-footer-tpl">
-    <footer class="bq-sheet-footer">
+   <footer class="bq-sheet-footer bq-rx bq-rx-{{ $key }}">
 
         <div class="bq-sheet-footer-bar">
 

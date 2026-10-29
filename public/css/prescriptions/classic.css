@@ -1,0 +1,9 @@
+/* Classic Medical: هو التصميم الحالي نفسه */
+@media print {
+    #bq-print-root[data-mode="rx"] {
+        & .bq-rx-classic {
+            --bq-navy: #0b4f6c; --bq-gold: #f4b400; --bq-tint: #eef6f9;
+            --bq-line: #cfe1e8; --bq-ink: #12222b; --bq-muted: #5b6f7a;
+        }
+    }
+}
