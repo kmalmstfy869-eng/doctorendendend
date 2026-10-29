@@ -847,15 +847,13 @@
 
     #bq-print-root .bq-sheet-footer-icon {
         display: grid;
-
         place-items: center;
-
         width: 9mm;
         height: 9mm;
+    }
 
-        border-radius: 999px;
-
-        background: var(--bq-gold);
-        color: var(--bq-navy);
+    #bq-print-root .bq-sheet-footer-icon svg {
+        width: 100%;
+        height: 100%;
     }
 }

@@ -170,7 +170,6 @@
             border-top: 1px solid var(--bq-line);
         }
         & .bq-rx-modern .bq-sheet-footer-text strong { color: var(--bq-navy); }
-        & .bq-rx-modern .bq-sheet-footer-icon { background: var(--bq-navy); color: #fff; }
         & .bq-sheet-footer.bq-rx-modern::after {
             content: "";
             display: block;
