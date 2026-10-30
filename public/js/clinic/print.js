@@ -1,4 +1,3 @@
-
 /*
 |--------------------------------------------------------------------------
 | Clinic Print Engine  —  public/js/clinic/print.js
@@ -13,6 +12,7 @@
 |
 | للـ visit / rx: بنسحب أول .bq-print-only داخل العنصر [data-print-target]
 | ونحط حواليه الترويسة والتذييل من <template> (print-letterhead).
+| للروشتة (rx) بنستخدم ترويسة وتذييل القالب المختار لو موجودين.
 |--------------------------------------------------------------------------
 */
 
@@ -45,6 +45,17 @@
             : document.createDocumentFragment();
     }
 
+    /* ترويسة/تذييل: للروشتة نستخدم نسخة القالب (-rx-tpl)، وغير كده الأصلية */
+    function sheetTemplate(name, mode) {
+        var rxId = 'bq-print-' + name + '-rx-tpl';
+
+        if (mode === 'rx' && document.getElementById(rxId)) {
+            return templateFragment(rxId);
+        }
+
+        return templateFragment('bq-print-' + name + '-tpl');
+    }
+
     /* طباعة الملف: كل التابات تظهر، وأي UI أو عنصر طباعة فردي يتشال */
     function buildFile(source) {
         var clone = source.cloneNode(true);
@@ -63,7 +74,7 @@
     }
 
     /* طباعة زيارة / روشتة: ترويسة + المحتوى + تذييل */
-    function buildSheet(source) {
+    function buildSheet(source, mode) {
         var body = source.querySelector('.bq-print-only');
 
         if (!body) {
@@ -90,14 +101,14 @@
         var sheet = document.createElement('div');
         sheet.className = 'bq-sheet';
 
-        sheet.appendChild(templateFragment('bq-print-header-tpl'));
+        sheet.appendChild(sheetTemplate('header', mode));
 
         var main = document.createElement('div');
         main.className = 'bq-sheet-main';
         main.appendChild(content);
         sheet.appendChild(main);
 
-        sheet.appendChild(templateFragment('bq-print-footer-tpl'));
+        sheet.appendChild(sheetTemplate('footer', mode));
 
         return sheet;
     }
@@ -109,7 +120,7 @@
 
         var content = mode === 'file'
             ? buildFile(source)
-            : buildSheet(source);
+            : buildSheet(source, mode);
 
         if (!content) {
             return;

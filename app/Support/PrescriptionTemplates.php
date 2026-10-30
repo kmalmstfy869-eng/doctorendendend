@@ -21,14 +21,16 @@ final class PrescriptionTemplates
     }
 
     /** القوالب اللي ملف الـ CSS بتاعها موجود فعلاً */
-public static function available(): array
-{
-    return array_values(array_filter(
-        self::keys(),
-        fn (string $k) => is_file(public_path("css/prescriptions/{$k}.css"))
-            && view()->exists("components.prescriptions.templates.{$k}")
-    ));
-}
+    public static function available(): array
+    {
+        return array_values(array_filter(
+            self::keys(),
+            fn (string $k) => is_file(public_path("css/prescriptions/{$k}.css"))
+                && view()->exists("components.prescriptions.templates.{$k}")
+                && view()->exists("components.prescriptions.headers.{$k}")
+                && view()->exists("components.prescriptions.footers.{$k}")
+        ));
+    }
 
     public static function resolve(?string $key): string
     {

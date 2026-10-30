@@ -1,9 +1,9 @@
-/* قواعد أمان الطباعة المشتركة: بتتطبق على الروشتة بس */
+/* قواعد أمان الطباعة المشتركة لكل قوالب الروشتة (rx فقط) */
 @media print {
     #bq-print-root[data-mode="rx"] {
         & .bq-rx { overflow-wrap: anywhere; }
-        & .bq-rx .bq-sheet-table thead { display: table-header-group; }
-        & .bq-rx .bq-sheet-table tr,
+        & .bq-rx thead { display: table-header-group; }
+        & .bq-rx tr,
         & .bq-rx .rx-med,
         & .bq-rx .bq-sheet-note,
         & .bq-rx .rx-sign { break-inside: avoid; }

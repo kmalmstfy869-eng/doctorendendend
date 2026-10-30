@@ -1,0 +1,81 @@
+/* Clinical Structured — عمود جانبي، نموذج بحدود واضحة، متوافق مع الطباعة أبيض وأسود */
+@media print {
+    #bq-print-root[data-mode="rx"] {
+
+        & .bq-sheet-main:has(.bq-rx-clinical) { padding: 0 14mm 3mm 6mm; }
+
+        & .bq-rx-clinical {
+            --c-teal: #0f766e; --c-ink: #111827; --c-line: #4b5563;
+            --c-tint: #eef3f2; --c-muted: #4b5563;
+            color: var(--c-ink);
+        }
+        & .bq-rx-clinical svg { display: block; }
+
+        /* ===== العمود الجانبي ===== */
+        & .rxc-spine {
+            position: absolute; top: 0; bottom: 0; right: 0; z-index: 0; width: 8mm;
+            display: flex; justify-content: center; padding-top: 6mm; overflow: hidden;
+            background: var(--c-teal);
+        }
+        & .rxc-spine span {
+            writing-mode: vertical-rl; max-height: 130mm; overflow: hidden; white-space: nowrap;
+            font-size: 10px; font-weight: 700; letter-spacing: .5px; color: #fff;
+        }
+
+        /* ===== الهيدر ===== */
+        & .rxc-head {
+            display: grid; grid-template-columns: 1fr 50mm; gap: 0 5mm; align-items: start;
+            margin: 0 14mm 0 6mm; padding: 7mm 0 3mm; border-bottom: 1.6px solid var(--c-ink);
+        }
+        & .rxc-clinic { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .5px; color: var(--c-teal); }
+        & .rxc-id h1 { margin: .4mm 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; color: var(--c-ink); }
+        & .rxc-spec { margin: .6mm 0 0; font-size: 11px; font-weight: 700; color: var(--c-muted); }
+        & .rxc-contact { margin: 0; padding-inline-start: 3.5mm; border-inline-start: 1px solid var(--c-line); font-size: 10px; }
+        & .rxc-contact div { display: flex; gap: 2mm; padding-block: .5mm; }
+        & .rxc-contact dt { flex: none; width: 11mm; font-weight: 800; color: var(--c-teal); }
+        & .rxc-contact dd { margin: 0; }
+
+        /* ===== العنوان ===== */
+        & .rxc-title { display: flex; align-items: center; gap: 2.5mm; margin: 4.5mm 0 3.5mm; }
+        & .rxc-rx {
+            display: grid; place-items: center; width: 8mm; height: 8mm; background: var(--c-teal); color: #fff;
+            font: italic 800 12px/1 Georgia, serif;
+        }
+        & .rxc-title-t { font-size: 16px; font-weight: 800; }
+        & .rxc-title i { flex: 1; height: 0; border-top: 1px solid var(--c-line); }
+
+        /* ===== نموذج البيانات ===== */
+        & .rxc-form { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+        & .rxc-form th, & .rxc-form td { padding: 1.4mm 2.5mm; border: 1px solid var(--c-line); }
+        & .rxc-form th { width: 24mm; text-align: start; font-size: 10px; font-weight: 800; background: var(--c-tint); }
+        & .rxc-form td { font-weight: 700; }
+
+        /* ===== جدول الأدوية ===== */
+        & .rxc-table { width: 100%; table-layout: fixed; margin-top: 4mm; border-collapse: collapse; font-size: 11px; }
+        & .rxc-table th {
+            padding: 1.8mm 1mm; font-size: 10px; font-weight: 800; text-align: center;
+            background: var(--c-tint); border: 1px solid var(--c-line); border-bottom: 1.6px solid var(--c-ink);
+        }
+        & .rxc-table td { padding: 2mm 1.2mm; text-align: center; vertical-align: middle; border: 1px solid var(--c-line); }
+        & .rxc-drug { text-align: start !important; padding-inline-start: 2mm !important; }
+        & .rxc-drug strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; }
+        & .rxc-drug small { display: block; margin-top: .5mm; font-size: 9.5px; line-height: 1.4; color: var(--c-muted); }
+        & .rxc-num { font-weight: 800; background: var(--c-tint); }
+
+        /* ===== الملاحظات والتوقيع ===== */
+        & .rxc-bottom { display: flex; gap: 4mm; align-items: stretch; margin-top: 6mm; }
+        & .rxc-box { position: relative; border: 1.2px solid var(--c-ink); padding: 4mm 3mm 2.5mm; break-inside: avoid; }
+        & .rxc-note { flex: 1 1 0; }
+        & .rxc-note p { margin: 0; font-size: 11.5px; line-height: 1.7; white-space: pre-line; }
+        & .rxc-sign { flex: none; width: 42mm; min-height: 24mm; }
+        & .rxc-tab { position: absolute; top: -2.6mm; inset-inline-start: 3mm; padding: 0 1.6mm; background: #fff; font-size: 10px; font-weight: 800; }
+
+        /* ===== الفوتر ===== */
+        & .rxc-foot { margin: auto 14mm 0 6mm; padding: 2mm 0 4mm; border-top: 1.6px solid var(--c-teal); }
+        & .rxc-foot-in { display: flex; align-items: center; gap: 2.2mm; font-size: 9.5px; color: var(--c-muted); }
+        & .rxc-logo { display: block; width: 6mm; height: 6mm; }
+        & .rxc-logo svg { width: 100%; height: 100%; }
+        & .rxc-foot-name b { font-family: 'Segoe UI', Arial, sans-serif; color: var(--c-ink); }
+        & .rxc-foot-co { margin-inline-start: auto; }
+    }
+}

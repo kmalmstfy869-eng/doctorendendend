@@ -1,397 +1,165 @@
-
-/* Modern Blue — Premium Medical Prescription */
+/* Modern Blue — هيدر ثلاثي الأعمدة بلوحة تواصل مائلة، عنوان بنبض قلب، فوتر موجة */
 @media print {
     #bq-print-root[data-mode="rx"] {
 
-        & .bq-rx-modern {
-            --bq-navy: #123b72;
-            --bq-gold: #087f8c;
-            --bq-tint: #edf5fb;
-            --bq-line: #cbdceb;
-            --bq-ink: #172b43;
-            --bq-muted: #60758d;
-            color: var(--bq-ink);
-            font-family: "Cairo", sans-serif;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
+        & .bq-sheet-main:has(.bq-rx-modern) { padding: 0 8mm 4mm; }
 
-        /* ===== PREMIUM HEADER ===== */
-        & .bq-sheet-header.bq-rx-modern {
+        & .bq-rx-modern {
+            --m-navy: #0c2d6b; --m-navy2: #14409a; --m-deep: #071d49;
+            --m-blue: #1f6fd6; --m-sky: #eaf2fd; --m-line: #d3e0f5;
+            --m-ink: #0b1730; --m-muted: #5d6b85; --m-teal: #17b8a6;
+            color: var(--m-ink);
+        }
+        & .bq-rx-modern svg { display: block; }
+        & .bq-rx-modern .rxm-ico svg,
+        & .bq-rx-modern .rxm-thi svg,
+        & .bq-rx-modern .rxm-clinic-ico svg,
+        & .bq-rx-modern .rxm-pill-ico svg,
+        & .bq-rx-modern .rxm-sign-ico svg { width: 100%; height: 100%; }
+
+        /* ================= الهيدر ================= */
+        & .rxm-head {
             position: relative;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            column-gap: 7mm;
-            align-items: center;
-            padding: 8mm 7mm 6mm;
+            grid-template-columns: 50mm 1fr 44mm;
+            min-height: 34mm;
             overflow: hidden;
-            border-bottom: 1px solid var(--bq-line);
-            background: linear-gradient(
-                125deg,
-                #f4f9ff 0%,
-                #ffffff 62%,
-                #e9f4fa 100%
-            );
+            background: linear-gradient(180deg, #eef5ff 0, #fff 100%);
         }
-
-        & .bq-sheet-header.bq-rx-modern::before {
-            content: "";
-            position: absolute;
-            inset-block: 0;
-            inset-inline-end: 0;
-            width: 3mm;
-            background: var(--bq-navy);
+        & .rxm-stripe {
+            position: absolute; top: 0; bottom: 0; right: 0; width: 53mm;
+            background: linear-gradient(180deg, var(--m-teal), var(--m-blue));
+            clip-path: polygon(10mm 0, 100% 0, 100% 100%, 0 100%);
         }
-
-        & .bq-sheet-header.bq-rx-modern::after {
-            content: "";
-            position: absolute;
-            inset-block-start: 0;
-            inset-inline-end: 3mm;
-            width: 1.2mm;
-            height: 25mm;
-            background: var(--bq-gold);
+        & .rxm-contact {
+            position: relative; z-index: 1;
+            display: flex; flex-direction: column; justify-content: center; gap: 2.4mm;
+            padding: 5mm 5mm 5mm 12mm;
+            color: #fff; background: var(--m-navy);
+            clip-path: polygon(10mm 0, 100% 0, 100% 100%, 0 100%);
         }
-
-        & .bq-rx-modern .bq-sheet-strip {
-            grid-column: 1 / -1;
-            height: 2.2mm;
-            margin: -8mm -7mm 5mm;
-            background: linear-gradient(
-                to left,
-                var(--bq-navy) 0%,
-                var(--bq-navy) 76%,
-                var(--bq-gold) 76%,
-                var(--bq-gold) 100%
-            );
+        & .rxm-ci { display: flex; align-items: center; gap: 2mm; font-size: 10.5px; line-height: 1.35; }
+        & .rxm-ico {
+            flex: none; display: block; width: 5.4mm; height: 5.4mm; padding: 1.1mm;
+            border-radius: 50%; background: rgba(255, 255, 255, .16);
         }
+        & .rxm-addr { font-size: 9.5px; }
 
-        & .bq-rx-modern .bq-sheet-strip::after {
-            content: none;
+        & .rxm-doctor { align-self: center; padding: 4mm 3mm 3mm; text-align: center; }
+        & .rxm-doctor h1 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.3; color: var(--m-navy); }
+        & .rxm-spec { margin: 1mm 0 0; font-size: 11.5px; font-weight: 700; color: var(--m-blue); }
+        & .rxm-rule {
+            display: block; width: 34mm; height: 2px; margin: 2mm auto;
+            background: linear-gradient(90deg, transparent, var(--m-teal), transparent);
         }
-
-        & .bq-rx-modern .bq-sheet-head-inner {
-            position: relative;
-            z-index: 1;
-            min-width: 0;
-            padding: 0;
-            text-align: start;
+        & .rxm-clinic {
+            display: inline-flex; align-items: center; gap: 1.6mm;
+            padding: .8mm 3.5mm; border-radius: 999px;
+            background: var(--m-sky); color: var(--m-navy); font-size: 10.5px; font-weight: 700;
         }
+        & .rxm-clinic-ico { display: block; width: 4mm; height: 4mm; color: var(--m-blue); }
 
-        & .bq-rx-modern .bq-sheet-clinic {
-            margin: 0 0 2mm;
-            color: var(--bq-gold);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .2px;
+        & .rxm-brand {
+            align-self: center; display: grid; grid-template-columns: auto 1fr;
+            gap: 1.2mm 2mm; align-items: center; padding: 5mm 5mm 4mm 6mm;
         }
+        & .rxm-logo { display: block; width: 10mm; height: 10mm; }
+        & .rxm-logo svg { width: 100%; height: 100%; }
+        & .rxm-brand-name { display: flex; flex-direction: column; line-height: 1.2; }
+        & .rxm-brand-name b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 800; color: var(--m-navy); direction: ltr; text-align: start; }
+        & .rxm-brand-name strong { font-size: 12px; font-weight: 800; color: var(--m-blue); }
+        & .rxm-brand small { grid-column: 1 / -1; font-size: 8.5px; color: var(--m-muted); }
 
-        & .bq-rx-modern .bq-sheet-dr-name {
-            margin: 0;
-            line-height: 1.45;
+        /* ================= العنوان ================= */
+        & .rxm-title { display: flex; align-items: center; gap: 3mm; margin: 3.5mm 0 3mm; color: var(--m-blue); }
+        & .rxm-ecg { flex: 1; height: 5mm; }
+        & .rxm-ecg-flip { transform: scaleX(-1); }
+        & .rxm-pill {
+            display: inline-flex; align-items: center; gap: 2mm;
+            padding: 1.4mm 6mm; border-radius: 999px; color: #fff;
+            background: linear-gradient(90deg, var(--m-navy), var(--m-navy2));
+            font-size: 16px; font-weight: 800;
         }
+        & .rxm-pill-ico { display: block; width: 5mm; height: 5mm; }
 
-        & .bq-rx-modern .bq-sheet-dr-name span {
-            display: inline-block;
-            padding: 0;
-            border: 0;
-            border-radius: 0;
-            background: none;
-            color: var(--bq-navy);
-            font-size: 25px;
-            font-weight: 900;
-            line-height: 1.5;
+        /* ================= بيانات المريض ================= */
+        & .rxm-meta {
+            display: grid; gap: 2mm; padding: 2.6mm 3.5mm;
+            border: 1px solid var(--m-line); border-radius: 4mm; background: var(--m-sky);
         }
+        & .rxm-meta small { display: block; font-size: 9px; line-height: 1.2; color: var(--m-muted); }
+        & .rxm-meta b { display: block; font-size: 13px; line-height: 1.35; color: var(--m-ink); }
+        & .rxm-meta-name { display: flex; align-items: center; gap: 2.5mm; padding-bottom: 2mm; border-bottom: 1px solid var(--m-line); }
+        & .rxm-meta-name b { font-size: 15px; }
+        & .rxm-ico-solid { width: 7mm; height: 7mm; padding: 1.5mm; color: #fff; background: var(--m-navy); }
+        & .rxm-meta-row { display: flex; }
+        & .rxm-cell { flex: 1 1 0; display: flex; align-items: center; gap: 2mm; padding-inline: 2.5mm; border-inline-start: 1px solid var(--m-line); }
+        & .rxm-cell:first-child { padding-inline-start: 0; border-inline-start: 0; }
+        & .rxm-cell .rxm-ico { width: 6mm; height: 6mm; padding: 1.3mm; color: var(--m-blue); background: #fff; }
 
-        & .bq-rx-modern .bq-sheet-dr-name span::after {
-            content: "";
-            display: block;
-            width: 20mm;
-            height: 1mm;
-            margin-top: 2mm;
-            border-radius: 2mm;
-            background: linear-gradient(
-                to left,
-                var(--bq-gold) 0 35%,
-                #9dc9d4 35% 100%
-            );
+        /* ================= جدول الأدوية ================= */
+        & .rxm-table {
+            width: 100%; table-layout: fixed; margin-top: 3.5mm;
+            border-collapse: separate; border-spacing: 0; font-size: 11px;
         }
-
-        & .bq-rx-modern .bq-sheet-spec {
-            margin: 2mm 0 0;
-            color: var(--bq-muted);
-            font-size: 11px;
-            font-weight: 700;
+        & .rxm-table th {
+            padding: 1.8mm 1mm; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.25; text-align: center;
+            background: linear-gradient(90deg, var(--m-navy), var(--m-navy2));
         }
-
-        & .bq-rx-modern .bq-sheet-contact {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            flex-wrap: nowrap;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 2.5mm;
-            max-width: 65mm;
-            min-width: 0;
-            margin: 0;
-            padding: 3mm 4mm;
-            border: 1px solid var(--bq-line);
-            border-inline-start: 1mm solid var(--bq-gold);
-            border-radius: 3mm;
-            background: #ffffff;
-            color: var(--bq-ink);
-            font-size: 9.5px;
-            line-height: 1.7;
+        & .rxm-table th:first-child { border-start-start-radius: 3.5mm; }
+        & .rxm-table th:last-child { border-start-end-radius: 3.5mm; }
+        & .rxm-thi { display: block; width: 3.6mm; height: 3.6mm; margin: 0 auto .6mm; opacity: .9; }
+        & .rxm-table td {
+            padding: 1.8mm 1.5mm; text-align: center; vertical-align: middle;
+            border-bottom: 1px solid var(--m-line);
+            border-inline-start: 1px solid var(--m-line);
         }
+        & .rxm-table td:last-child { border-inline-end: 1px solid var(--m-line); }
+        & .rxm-table tbody tr:nth-child(even) td { background: #f5f9ff; }
+        & .rxm-table tbody tr:last-child td:first-child { border-end-start-radius: 3.5mm; }
+        & .rxm-table tbody tr:last-child td:last-child { border-end-end-radius: 3.5mm; }
+        & .rxm-th-name, & .rxm-drug { text-align: start !important; padding-inline-start: 2.2mm !important; }
+        & .rxm-th-name { text-align: start; }
+        & .rxm-th-name .rxm-thi { margin-inline: 0 auto; }
+        & .rxm-drug strong { display: block; font-size: 12px; font-weight: 800; color: var(--m-navy); line-height: 1.35; }
+        & .rxm-drug small { display: block; margin-top: .6mm; font-size: 9.5px; line-height: 1.4; color: var(--m-muted); }
+        & .rxm-num { font-weight: 800; color: var(--m-blue); background: var(--m-sky); }
+        & .rxm-table tbody tr:nth-child(even) td.rxm-num { background: var(--m-sky); }
 
-        & .bq-rx-modern .bq-sheet-contact > span {
-            display: flex;
-            align-items: flex-start;
-            gap: 2mm;
-            min-width: 0;
-            overflow-wrap: anywhere;
+        /* ================= الملاحظات ================= */
+        & .rxm-note {
+            margin-top: 3.5mm; padding: 2.6mm 4mm; break-inside: avoid;
+            border: 1px solid var(--m-line); border-radius: 3.5mm;
+            background: linear-gradient(180deg, #f4f8ff, #fff);
         }
+        & .rxm-note-head { display: flex; align-items: center; gap: 2mm; padding-bottom: 1.4mm; border-bottom: 1px solid var(--m-line); }
+        & .rxm-note-head b { font-size: 12px; font-weight: 800; color: var(--m-navy); }
+        & .rxm-note p { margin: 1.6mm 0 0; font-size: 11.5px; line-height: 1.7; white-space: pre-line; }
 
-        & .bq-rx-modern .bq-sheet-contact svg {
-            flex: 0 0 12px;
-            margin-top: 1px;
-            color: var(--bq-gold);
+        /* ================= التوقيع ================= */
+        & .rxm-sign-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; margin-top: 4mm; break-inside: avoid; }
+        & .rxm-wish { font-size: 11px; font-weight: 700; color: var(--m-blue); }
+        & .rxm-sign { width: 48mm; }
+        & .rxm-sign-label { display: flex; align-items: center; justify-content: center; gap: 1.5mm; padding-top: .8mm; font-size: 10.5px; font-weight: 800; color: var(--m-navy); }
+        & .rxm-sign-ico { display: block; width: 3.8mm; height: 3.8mm; color: var(--m-blue); }
+        & .rxm-sign-line { display: block; height: 9mm; border-bottom: 1.2px solid var(--m-ink); }
+
+        /* ================= الفوتر ================= */
+        & .rxm-foot { position: relative; height: 28mm; margin-top: auto; }
+        & .rxm-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+        & .rxm-foot-in {
+            position: absolute; inset: 11mm 9mm 8.5mm; display: flex; align-items: center; gap: 4mm; color: #fff;
         }
-
-        /* ===== PRESCRIPTION TITLE ===== */
-        & .bq-rx-modern .bq-sheet-title {
-            display: flex;
-            align-items: center;
-            gap: 4mm;
-            margin: 7mm 0 4mm;
-            text-align: start;
-        }
-
-        & .bq-rx-modern .bq-sheet-title span {
-            display: inline-block;
-            padding: 2.5mm 6mm;
-            border: 0;
-            border-radius: 2mm;
-            background: var(--bq-navy);
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: .1px;
-            box-shadow: inset -1mm 0 0 var(--bq-gold);
-        }
-
-        & .bq-rx-modern .bq-sheet-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(
-                to left,
-                transparent,
-                var(--bq-line)
-            );
-        }
-
-        /* ===== PATIENT INFORMATION ===== */
-        & .bq-rx-modern .bq-sheet-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
-            gap: 0;
-            padding: 1mm;
-            border: 1px solid var(--bq-line);
-            border-radius: 3mm;
-            background: var(--bq-tint);
-            overflow: hidden;
-        }
-
-        & .bq-rx-modern .bq-sheet-meta > span {
-            flex: 1 1 25%;
-            min-width: 0;
-            padding: 3mm 4mm;
-            border-inline-end: 1px solid var(--bq-line);
-            color: var(--bq-ink);
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        & .bq-rx-modern .bq-sheet-meta > span:last-child {
-            border-inline-end: 0;
-        }
-
-        & .bq-rx-modern .bq-sheet-meta-wide {
-            flex: 2 1 40%;
-        }
-
-        & .bq-rx-modern .bq-sheet-meta b {
-            display: block;
-            margin-bottom: 1mm;
-            color: var(--bq-muted);
-            font-size: 9px;
-            font-weight: 700;
-        }
-
-        /* ===== MEDICATION TABLE ===== */
-        & .bq-rx-modern .bq-sheet-table {
-            width: 100%;
-            margin-top: 5mm;
-            border: 1px solid var(--bq-line);
-            border-collapse: separate;
-            border-spacing: 0;
-            border-radius: 2.5mm;
-            overflow: hidden;
-            table-layout: fixed;
-            font-size: 10.5px;
-        }
-
-        & .bq-rx-modern .bq-sheet-table thead {
-            display: table-header-group;
-        }
-
-        & .bq-rx-modern .bq-sheet-table th {
-            padding: 3mm 2mm;
-            border: 0;
-            border-bottom: 2px solid var(--bq-gold);
-            background: var(--bq-navy);
-            color: #ffffff;
-            font-size: 9.5px;
-            font-weight: 800;
-            line-height: 1.6;
-            text-align: center;
-            overflow-wrap: anywhere;
-        }
-
-        & .bq-rx-modern .bq-sheet-table th:nth-child(2) {
-            width: 30%;
-            text-align: start;
-        }
-
-        & .bq-rx-modern .bq-sheet-table td {
-            padding: 3mm 2mm;
-            border: 0;
-            border-bottom: 1px solid var(--bq-line);
-            color: var(--bq-ink);
-            font-size: 10.5px;
-            line-height: 1.8;
-            text-align: center;
-            vertical-align: top;
-            overflow-wrap: anywhere;
-            word-break: normal;
-        }
-
-        & .bq-rx-modern .bq-sheet-table td:nth-child(2) {
-            text-align: start;
-        }
-
-        & .bq-rx-modern .bq-sheet-table tbody tr:nth-child(even) {
-            background: #f2f7fc;
-        }
-
-        & .bq-rx-modern .bq-sheet-table tbody tr:nth-child(odd) {
-            background: #ffffff;
-        }
-
-        & .bq-rx-modern .bq-sheet-table tbody tr {
-            break-inside: avoid;
-            page-break-inside: avoid;
-        }
-
-        & .bq-rx-modern .bq-sheet-table tbody tr:last-child td {
-            border-bottom: 0;
-        }
-
-        & .bq-rx-modern .bq-sheet-table td strong {
-            display: block;
-            color: var(--bq-navy);
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        & .bq-rx-modern .bq-sheet-table td small {
-            display: block;
-            margin-top: 1mm;
-            color: var(--bq-muted);
-            font-size: 9px;
-            line-height: 1.7;
-        }
-
-        & .bq-rx-modern .bq-sheet-table .bq-col-num {
-            width: 9mm;
-            color: var(--bq-gold);
-            font-weight: 900;
-        }
-
-        /* ===== DOCTOR NOTES ===== */
-        & .bq-rx-modern .bq-sheet-note {
-            margin-top: 5mm;
-            padding: 4mm 5mm;
-            border: 1px solid var(--bq-line);
-            border-inline-start: 1.2mm solid var(--bq-gold);
-            border-radius: 2.5mm;
-            background: linear-gradient(
-                110deg,
-                #ffffff,
-                var(--bq-tint)
-            );
-            color: var(--bq-ink);
-            font-size: 10.5px;
-            line-height: 1.9;
-            overflow-wrap: anywhere;
-            break-inside: avoid;
-            page-break-inside: avoid;
-        }
-
-        & .bq-rx-modern .bq-sheet-note b {
-            display: block;
-            margin-bottom: 1.5mm;
-            color: var(--bq-navy);
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        /* ===== FOOTER ===== */
-        & .bq-rx-modern .bq-sheet-footer-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4mm;
-            margin-top: 6mm;
-            padding: 3mm 0;
-            border-top: 1px solid var(--bq-line);
-            background: transparent;
-            color: var(--bq-muted);
-        }
-
-        & .bq-rx-modern .bq-sheet-footer-text strong {
-            color: var(--bq-navy);
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        & .bq-rx-modern .bq-sheet-footer-text span {
-            color: var(--bq-muted);
-            font-size: 9px;
-        }
-
-        & .bq-rx-modern .bq-sheet-footer-icon {
-            color: var(--bq-gold);
-        }
-
-        & .bq-sheet-footer.bq-rx-modern::after {
-            content: "";
-            display: block;
-            height: 2mm;
-            margin-top: 2mm;
-            background: linear-gradient(
-                to left,
-                var(--bq-navy) 0%,
-                var(--bq-navy) 76%,
-                var(--bq-gold) 76%,
-                var(--bq-gold) 100%
-            );
+        & .rxm-foot-brand { display: flex; align-items: center; gap: 2mm; }
+        & .rxm-foot-brand .rxm-logo { width: 8mm; height: 8mm; }
+        & .rxm-foot .rxm-brand-name b,
+        & .rxm-foot .rxm-brand-name strong { color: #fff; font-size: 11px; }
+        & .rxm-foot-div { width: 1px; height: 7mm; background: rgba(255, 255, 255, .35); }
+        & .rxm-foot-in p { margin: 0; font-size: 11px; font-weight: 700; }
+        & .rxm-foot-strip {
+            position: absolute; inset: auto 9mm 0 9mm; height: 5.5mm;
+            display: flex; align-items: center; justify-content: flex-end;
+            color: #fff; font-size: 8.5px; font-weight: 700;
         }
     }
 }
