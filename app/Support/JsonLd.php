@@ -72,6 +72,17 @@ final class JsonLd
             'name' => (string) config('app.name'),
             'url' => self::url('/'),
             'logo' => self::url('/logo/favicon.png'),
+            'description' => 'منصة عربية في مصر للبحث عن الأطباء وقراءة تقييمات المرضى وحجز المواعيد، ونظام لإدارة العيادات.',
+            'sameAs' => [
+                'https://www.facebook.com/share/1CDpvJ6KVJ/',
+            ],
+            'contactPoint' => [[
+                '@type' => 'ContactPoint',
+                'telephone' => '+201093796014',
+                'contactType' => 'customer support',
+                'areaServed' => 'EG',
+                'availableLanguage' => ['ar'],
+            ]],
         ];
     }
 

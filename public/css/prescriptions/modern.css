@@ -163,3 +163,39 @@
         }
     }
 }
+
+
+
+
+
+
+
+
+
+& .rxm-brand-name {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 1mm !important;
+    direction: rtl !important;
+    line-height: 1.4 !important;
+}
+
+& .rxm-brand-name b,
+& .rxm-brand-name strong {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+& .rxm-brand-name b {
+    direction: ltr !important;
+    text-align: right !important;
+}
+
+& .rxm-brand-name strong {
+    direction: rtl !important;
+    text-align: right !important;
+}
