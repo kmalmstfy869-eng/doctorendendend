@@ -4,7 +4,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Exceptions;
 function catchPayload(): array
 {
-    return ['title' => 'T', 'company_name' => 'Co', 'phone' => '01012345678', 'whatsapp' => '01012345678', 'category' => 'cat', 'qualification' => 'q', 'job_type' => 'دوام كامل', 'experience' => 'أقل من سنة', 'description' => 'a long enough job description text', 'vacancies' => 1, 'application_deadline' => now()->addMonth()->toDateString()];
+    return ['title' => 'T', 'company_name' => 'Co', 'phone' => '01012345678', 'whatsapp' => '01012345678', 'category' => 'cat', 'location' => 'Cairo', 'qualification' => 'q', 'job_type' => 'دوام كامل', 'experience' => 'أقل من سنة', 'description' => 'a long enough job description text', 'vacancies' => 1, 'application_deadline' => now()->addMonth()->toDateString()];
 }
 function catchJob(User $u): Job
 {

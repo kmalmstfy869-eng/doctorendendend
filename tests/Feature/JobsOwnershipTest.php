@@ -83,6 +83,7 @@ it('does not let the owner change user_id or self-approve on update', function (
         'description' => 'a long enough job description text',
         'vacancies' => 1,
         'application_deadline' => now()->addMonth()->toDateString(),
+        'location' => 'Cairo',
         'user_id' => $b->id,
         'status' => 'approved',
     ]);
@@ -127,6 +128,7 @@ function jobPayload(): array
 {
     return [
         'title' => 'New job',
+        'location' => 'Cairo',
         'company_name' => 'Co',
         'category' => 'cat',
         'qualification' => 'q',
