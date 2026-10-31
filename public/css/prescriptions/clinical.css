@@ -25,7 +25,7 @@
         /* ===== الهيدر ===== */
         & .rxc-head {
             display: grid; grid-template-columns: 1fr 50mm; gap: 0 5mm; align-items: start;
-            margin: 0 14mm 0 6mm; padding: 7mm 0 3mm; border-bottom: 1.6px solid var(--c-ink);
+            margin: 0 14mm 0 6mm; padding: 5.5mm 0 2.5mm; border-bottom: 1.6px solid var(--c-ink);
         }
         & .rxc-clinic { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .5px; color: var(--c-teal); }
         & .rxc-id h1 { margin: .4mm 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; color: var(--c-ink); }
@@ -36,7 +36,7 @@
         & .rxc-contact dd { margin: 0; }
 
         /* ===== العنوان ===== */
-        & .rxc-title { display: flex; align-items: center; gap: 2.5mm; margin: 4.5mm 0 3.5mm; }
+        & .rxc-title { display: flex; align-items: center; gap: 2.5mm; margin: 3.5mm 0 3mm; }
         & .rxc-rx {
             display: grid; place-items: center; width: 8mm; height: 8mm; background: var(--c-teal); color: #fff;
             font: italic 800 12px/1 Georgia, serif;
@@ -46,28 +46,28 @@
 
         /* ===== نموذج البيانات ===== */
         & .rxc-form { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-        & .rxc-form th, & .rxc-form td { padding: 1.4mm 2.5mm; border: 1px solid var(--c-line); }
+        & .rxc-form th, & .rxc-form td { padding: 1.1mm 2.5mm; border: 1px solid var(--c-line); }
         & .rxc-form th { width: 24mm; text-align: start; font-size: 10px; font-weight: 800; background: var(--c-tint); }
         & .rxc-form td { font-weight: 700; }
 
         /* ===== جدول الأدوية ===== */
-        & .rxc-table { width: 100%; table-layout: fixed; margin-top: 4mm; border-collapse: collapse; font-size: 11px; }
+        & .rxc-table { width: 100%; table-layout: fixed; margin-top: 3mm; border-collapse: collapse; font-size: 11px; }
         & .rxc-table th {
             padding: 1.8mm 1mm; font-size: 10px; font-weight: 800; text-align: center;
             background: var(--c-tint); border: 1px solid var(--c-line); border-bottom: 1.6px solid var(--c-ink);
         }
-        & .rxc-table td { padding: 2mm 1.2mm; text-align: center; vertical-align: middle; border: 1px solid var(--c-line); }
+        & .rxc-table td { padding: 1.4mm 1.2mm; text-align: center; vertical-align: middle; border: 1px solid var(--c-line); }
         & .rxc-drug { text-align: start !important; padding-inline-start: 2mm !important; }
         & .rxc-drug strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; }
         & .rxc-drug small { display: block; margin-top: .5mm; font-size: 9.5px; line-height: 1.4; color: var(--c-muted); }
         & .rxc-num { font-weight: 800; background: var(--c-tint); }
 
         /* ===== الملاحظات والتوقيع ===== */
-        & .rxc-bottom { display: flex; gap: 4mm; align-items: stretch; margin-top: 6mm; }
+        & .rxc-bottom { display: flex; gap: 4mm; align-items: stretch; margin-top: 4.5mm; }
         & .rxc-box { position: relative; border: 1.2px solid var(--c-ink); padding: 4mm 3mm 2.5mm; break-inside: avoid; }
         & .rxc-note { flex: 1 1 0; }
         & .rxc-note p { margin: 0; font-size: 11.5px; line-height: 1.7; white-space: pre-line; }
-        & .rxc-sign { flex: none; width: 42mm; min-height: 24mm; }
+        & .rxc-sign { flex: none; width: 42mm; min-height: 15mm; }
         & .rxc-tab { position: absolute; top: -2.6mm; inset-inline-start: 3mm; padding: 0 1.6mm; background: #fff; font-size: 10px; font-weight: 800; }
 
         /* ===== الفوتر ===== */

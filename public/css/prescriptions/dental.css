@@ -1,0 +1,61 @@
+/* Dental — تيل وكحلي، شارة سن، صفوف أدوية بطاقات، موجات */
+@media print {
+    #bq-print-root[data-mode="rx"] {
+        & .bq-sheet-main:has(.bq-rx-dental) { padding: 0 8mm 2mm; }
+        & .bq-rx-dental { --d-teal: #12a4a0; --d-deep: #0b4f5c; --d-tint: #e8f7f6; --d-line: #bfe6e3; --d-ink: #0e2a30; --d-muted: #5b7479; color: var(--d-ink); }
+        & .bq-rx-dental svg { display: block; }
+        & .bq-rx-dental em svg, & .rxd-badge svg, & .rxd-ti svg, & .rxd-note-ico svg { width: 100%; height: 100%; }
+
+        & .rxd-head { position: relative; }
+        & .rxd-wave { position: absolute; top: 0; left: 0; width: 100%; height: 16mm; }
+        & .rxd-top { position: relative; display: flex; align-items: center; gap: 3.5mm; padding: 8.5mm 8mm 0; }
+        & .rxd-badge { flex: none; display: block; width: 14mm; height: 14mm; padding: 3mm; border-radius: 50%; background: #fff; color: var(--d-teal); border: 1.4px solid var(--d-teal); box-shadow: 0 0 0 1.2mm #fff; }
+        & .rxd-clinic { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: var(--d-teal); }
+        & .rxd-head h1 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--d-deep); }
+        & .rxd-spec { margin: .2mm 0 0; font-size: 11px; font-weight: 600; color: var(--d-muted); }
+        & .rxd-contact { position: relative; display: flex; flex-wrap: wrap; gap: 1.5mm; padding: 2mm 8mm 0; font-size: 10px; }
+        & .rxd-contact span { display: inline-flex; align-items: center; gap: 1.5mm; padding: .6mm 3mm; border: 1px solid var(--d-line); border-radius: 999px; background: #fff; }
+        & .rxd-ico { display: block; width: 3.4mm; height: 3.4mm; color: var(--d-teal); }
+
+        & .rxd-title { display: flex; align-items: center; gap: 2.4mm; margin: 3mm 0 2.2mm; }
+        & .rxd-ti { display: block; width: 7mm; height: 7mm; padding: 1.4mm; border-radius: 50%; background: var(--d-teal); color: #fff; }
+        & .rxd-title b { font-size: 15px; font-weight: 800; color: var(--d-deep); }
+        & .rxd-title i { flex: 1; height: 0; border-top: 1.4px dotted var(--d-teal); }
+
+        & .rxd-meta { display: flex; flex-wrap: wrap; gap: 1mm 0; padding: 1.8mm 3mm; border-radius: 3mm; background: var(--d-tint); border-inline-start: 3px solid var(--d-teal); }
+        & .rxd-m { flex: 1 1 auto; padding-inline: 2mm; }
+        & .rxd-m + .rxd-m:not(.rxd-m-wide) { border-inline-start: 1px solid var(--d-line); }
+        & .rxd-m-wide { flex: 1 1 100%; padding-bottom: 1mm; border-bottom: 1px solid var(--d-line); }
+        & .rxd-m small { display: block; font-size: 9px; line-height: 1.2; color: var(--d-muted); }
+        & .rxd-m b { display: block; font-size: 12.5px; line-height: 1.4; }
+
+        & .rxd-table { width: 100%; table-layout: fixed; margin-top: 2mm; border-collapse: separate; border-spacing: 0 .7mm; font-size: 11px; }
+        & .rxd-table th { padding: 1.1mm 1mm; font-size: 9.5px; font-weight: 700; text-align: center; color: #fff; background: var(--d-deep); }
+        & .rxd-table th:first-child { border-start-start-radius: 2.5mm; border-end-start-radius: 2.5mm; }
+        & .rxd-table th:last-child { border-start-end-radius: 2.5mm; border-end-end-radius: 2.5mm; }
+        & .rxd-table td { padding: 1mm 1mm; text-align: center; vertical-align: middle; background: var(--d-tint); }
+        & .rxd-table tbody tr:nth-child(even) td { background: #f6fbfb; }
+        & .rxd-table td:first-child { border-start-start-radius: 2.5mm; border-end-start-radius: 2.5mm; }
+        & .rxd-table td:last-child { border-start-end-radius: 2.5mm; border-end-end-radius: 2.5mm; }
+        & .rxd-th-name, & .rxd-drug { text-align: start !important; padding-inline-start: 2mm !important; }
+        & .rxd-drug strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; color: var(--d-deep); }
+        & .rxd-drug small { display: block; font-size: 9.5px; line-height: 1.4; color: var(--d-muted); }
+        & .rxd-n { display: inline-grid; place-items: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--d-teal); color: #fff; font-size: 10px; font-weight: 800; }
+
+        & .rxd-note { margin-top: 2.4mm; padding: 1.8mm 3.5mm; border: 1px solid var(--d-line); border-radius: 3mm; background: #fbfefe; break-inside: avoid; }
+        & .rxd-note b { display: flex; align-items: center; gap: 1.6mm; font-size: 10.5px; font-weight: 800; color: var(--d-deep); }
+        & .rxd-note-ico { display: block; width: 3.6mm; height: 3.6mm; color: var(--d-teal); }
+        & .rxd-note p { margin: .6mm 0 0; font-size: 11px; line-height: 1.7; white-space: pre-line; }
+        & .rxd-sign { width: 46mm; margin: 2mm 0 0; margin-inline-start: auto; text-align: center; font-size: 9.5px; color: var(--d-muted); break-inside: avoid; }
+        & .rxd-sign i { display: block; height: 6mm; border-bottom: .8px solid var(--d-ink); margin-bottom: .6mm; }
+
+        & .rxd-foot { position: relative; height: 17mm; margin-top: auto; }
+        & .rxd-fwave { position: absolute; inset: 0; width: 100%; height: 100%; }
+        & .rxd-foot-in { position: absolute; inset: auto 8mm 2.2mm; display: flex; align-items: center; gap: 2.2mm; color: #fff; font-size: 9.5px; }
+        & .rxd-logo { display: block; width: 6.5mm; height: 6.5mm; }
+        & .rxd-logo svg { width: 100%; height: 100%; }
+        & .rxd-foot-name b { font-family: 'Segoe UI', Arial, sans-serif; }
+        & .rxd-foot-in i { width: 1px; height: 5mm; background: rgba(255,255,255,.4); }
+        & .rxd-foot-co { margin-inline-start: auto; opacity: .85; }
+    }
+}

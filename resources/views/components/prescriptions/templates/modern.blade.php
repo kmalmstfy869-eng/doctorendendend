@@ -57,8 +57,8 @@
     @if ($meds->isNotEmpty())
         <table class="rxm-table">
             <colgroup>
-                <col style="width:8mm"><col style="width:36mm"><col style="width:21mm">
-                <col style="width:23mm"><col style="width:20mm"><col>
+                <col style="width:8mm"><col style="width:34mm"><col style="width:18mm">
+                <col style="width:21mm"><col style="width:17mm"><col>
             </colgroup>
             <thead>
                 <tr>

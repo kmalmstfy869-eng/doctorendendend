@@ -7,12 +7,15 @@ final class PrescriptionTemplates
     public const DEFAULT = 'classic';
 
     public const ALL = [
-        'classic'   => ['label' => 'Classic Medical',     'ar' => 'كلاسيكي طبي',        'accent' => '#0b4f6c'],
-        'modern'    => ['label' => 'Modern Blue',         'ar' => 'عصري أزرق',          'accent' => '#1d4ed8'],
-        'minimal'   => ['label' => 'Minimal Clean',       'ar' => 'بسيط هادئ',          'accent' => '#374151'],
-        'executive' => ['label' => 'Executive Elegant',   'ar' => 'فاخر أنيق',          'accent' => '#a98b4f'],
-        'clinical'  => ['label' => 'Clinical Structured', 'ar' => 'عملي منظم',          'accent' => '#0f766e'],
-        'neutral'   => ['label' => 'Specialty Neutral',   'ar' => 'محايد لكل التخصصات', 'accent' => '#475569'],
+        'classic'   => ['label' => 'Classic Medical',     'ar' => 'كلاسيكي طبي',        'accent' => '#0b4f6c', 'group' => 'general'],
+        'modern'    => ['label' => 'Modern Blue',         'ar' => 'عصري أزرق',          'accent' => '#1d4ed8', 'group' => 'general'],
+        'minimal'   => ['label' => 'Minimal Clean',       'ar' => 'بسيط هادئ',          'accent' => '#374151', 'group' => 'general'],
+        'executive' => ['label' => 'Executive Elegant',   'ar' => 'فاخر أنيق',          'accent' => '#a98b4f', 'group' => 'general'],
+        'clinical'  => ['label' => 'Clinical Structured', 'ar' => 'عملي منظم',          'accent' => '#0f766e', 'group' => 'general'],
+        'neutral'   => ['label' => 'Specialty Neutral',   'ar' => 'محايد لكل التخصصات', 'accent' => '#475569', 'group' => 'general'],
+        'dental'    => ['label' => 'Dental',              'ar' => 'أسنان',              'accent' => '#12a4a0', 'group' => 'specialty'],
+        'eyes'      => ['label' => 'Eye Care',            'ar' => 'عيون',               'accent' => '#1d3a6b', 'group' => 'specialty'],
+        'women'     => ['label' => 'Women & Obstetrics',  'ar' => 'نساء وتوليد',        'accent' => '#b4527a', 'group' => 'specialty'],
     ];
 
     public static function keys(): array
@@ -20,7 +23,7 @@ final class PrescriptionTemplates
         return array_keys(self::ALL);
     }
 
-    /** القوالب اللي ملف الـ CSS بتاعها موجود فعلاً */
+    /** القوالب اللي كل أجزائها موجودة فعلاً */
     public static function available(): array
     {
         return array_values(array_filter(

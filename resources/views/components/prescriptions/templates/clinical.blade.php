@@ -76,7 +76,7 @@
         @endif
 
         <section class="rxc-box rxc-sign">
-            <b class="rxc-tab">التوقيع / الختم</b>
+            <b class="rxc-tab">التوقيع</b>
         </section>
     </div>
 

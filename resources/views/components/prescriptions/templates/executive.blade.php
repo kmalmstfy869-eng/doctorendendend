@@ -74,7 +74,6 @@
             <i class="rxe-sign-line"></i>
             <span>توقيع الطبيب</span>
         </div>
-        <div class="rxe-stamp"><span>الختم</span></div>
     </div>
 
 </div>

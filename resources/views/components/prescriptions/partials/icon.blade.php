@@ -15,6 +15,9 @@
         'rx' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
         'pen' => '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
         'clipboard' => '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/>',
+        'tooth' => '<path d="M7.5 3.5c-2.3 0-4 1.8-3.8 4.3.2 2.1 1 3.4 1.4 5.3.4 2 .5 5 1.9 6 1.2.9 1.8-.9 2.3-2.7.3-1.2.7-2.1 1.7-2.1s1.4.9 1.7 2.1c.5 1.8 1.1 3.6 2.3 2.7 1.4-1 1.5-4 1.9-6 .4-1.9 1.2-3.2 1.4-5.3.2-2.5-1.5-4.3-3.8-4.3-1.5 0-2.3.8-3.5.8s-2-.8-3.5-.8z"/>',
+        'eye' => '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+        'leaf' => '<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c2-4 5-7 9-9"/>',
     ];
 @endphp
 <svg viewBox="0 0 24 24" width="{{ $s ?? 12 }}" height="{{ $s ?? 12 }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$n] ?? '' !!}</svg>
