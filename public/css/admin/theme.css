@@ -136,6 +136,16 @@ body.dark-mode .notification-cancel-btn:hover {
     background: rgba(255, 255, 255, .07);
     color: #fff;
 }
+
+
+
+
+
+
+
+
+
+
 body.dark-mode .card-header,
 body.dark-mode .dashboard-card .card-header,
 body.dark-mode .doctor-pending-card-header {
