@@ -1,3 +1,4 @@
+
 /*
 |--------------------------------------------------------------------------
 | Clinic Print Engine  —  public/js/clinic/print.js
@@ -12,7 +13,6 @@
 |
 | للـ visit / rx: بنسحب أول .bq-print-only داخل العنصر [data-print-target]
 | ونحط حواليه الترويسة والتذييل من <template> (print-letterhead).
-| للروشتة (rx) بنستخدم ترويسة وتذييل القالب المختار لو موجودين.
 |--------------------------------------------------------------------------
 */
 
@@ -45,17 +45,6 @@
             : document.createDocumentFragment();
     }
 
-    /* ترويسة/تذييل: للروشتة نستخدم نسخة القالب (-rx-tpl)، وغير كده الأصلية */
-    function sheetTemplate(name, mode) {
-        var rxId = 'bq-print-' + name + '-rx-tpl';
-
-        if (mode === 'rx' && document.getElementById(rxId)) {
-            return templateFragment(rxId);
-        }
-
-        return templateFragment('bq-print-' + name + '-tpl');
-    }
-
     /* طباعة الملف: كل التابات تظهر، وأي UI أو عنصر طباعة فردي يتشال */
     function buildFile(source) {
         var clone = source.cloneNode(true);
@@ -74,44 +63,47 @@
     }
 
     /* طباعة زيارة / روشتة: ترويسة + المحتوى + تذييل */
-    function buildSheet(source, mode) {
-        var body = source.querySelector('.bq-print-only');
+function buildSheet(source, mode) {
+    var body = source.querySelector('.bq-print-only');
 
-        if (!body) {
-            return null;
-        }
-
-        var content = body.cloneNode(true);
-
-        /*
-         * مهم:
-         * bq-print-only متخفي في CSS بشكل افتراضي.
-         * بعد عمل clone، لازم نشيله من النسخة الجديدة
-         * حتى يظهر محتوى الزيارة / الروشتة داخل ورقة الطباعة.
-         */
-        content.classList.remove('bq-print-only');
-
-        content.querySelectorAll('.bq-print-only').forEach(function (el) {
-            el.classList.remove('bq-print-only');
-        });
-
-        /* أي عنصر عليه bq-no-print يختفي من نسخة الطباعة */
-        removeAll(content, '.bq-no-print');
-
-        var sheet = document.createElement('div');
-        sheet.className = 'bq-sheet';
-
-        sheet.appendChild(sheetTemplate('header', mode));
-
-        var main = document.createElement('div');
-        main.className = 'bq-sheet-main';
-        main.appendChild(content);
-        sheet.appendChild(main);
-
-        sheet.appendChild(sheetTemplate('footer', mode));
-
-        return sheet;
+    if (!body) {
+        return null;
     }
+
+    var content = body.cloneNode(true);
+
+    content.classList.remove('bq-print-only');
+
+    content.querySelectorAll('.bq-print-only').forEach(function (el) {
+        el.classList.remove('bq-print-only');
+    });
+
+    removeAll(content, '.bq-no-print');
+
+    var isRx = mode === 'rx';
+
+    var headerId = isRx
+        ? 'bq-print-header-rx-tpl'
+        : 'bq-print-header-tpl';
+
+    var footerId = isRx
+        ? 'bq-print-footer-rx-tpl'
+        : 'bq-print-footer-tpl';
+
+    var sheet = document.createElement('div');
+    sheet.className = 'bq-sheet';
+
+    sheet.appendChild(templateFragment(headerId));
+
+    var main = document.createElement('div');
+    main.className = 'bq-sheet-main';
+    main.appendChild(content);
+    sheet.appendChild(main);
+
+    sheet.appendChild(templateFragment(footerId));
+
+    return sheet;
+}
 
     function printSource(source, mode) {
         if (!source) {

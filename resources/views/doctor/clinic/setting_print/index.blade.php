@@ -1,5 +1,7 @@
 @push('extra_style')
     <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
+    <link rel="stylesheet"
+        href="{{ asset('css/doctor/clinic/print-settings.css') }}?v={{ filemtime(public_path('css/doctor/clinic/print-settings.css')) }}">
 @endpush
 
 @extends('doctor.layouts.app_clinc')
@@ -23,7 +25,7 @@
         <div class="mb-6 min-w-0">
             <h1 class="truncate text-xl font-bold sm:text-2xl">الروشتات</h1>
             <p class="mt-1 text-sm text-muted-foreground">
-                اختار شكل الروشتة اللي هتتطبع بيه في عيادتك. الصور دي أمثلة بشكل الطباعة الحقيقي.
+                اختار شكل الروشتة اللي هتتطبع بيه في عيادتك. اضغط على الصورة لمعاينة الروشتة كاملة.
             </p>
         </div>
 
@@ -33,43 +35,48 @@
             @endphp
 
             @if (count($keys))
-                <h2 class="mb-3 mt-8 text-base font-bold first:mt-0">{{ $title }}</h2>
+                <h2 class="rx-sec-title">{{ $title }}</h2>
 
-                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="rx-grid">
                     @foreach ($keys as $key)
-                        @php $t = T::ALL[$key]; @endphp
+                        @php
+                            $t = T::ALL[$key];
+                            $src = asset('images/prescriptions/' . $key . '.webp');
+                            $isCurrent = $key === $current;
+                        @endphp
 
-                        <article class="clinic-surface-card space-y-3 p-4"
-                            style="{{ $key === $current ? 'border:2px solid ' . $t['accent'] : '' }}">
+                        <article class="clinic-surface-card rx-card {{ $isCurrent ? 'rx-card-current' : '' }}"
+                            style="--rx-accent: {{ $t['accent'] }}">
 
-                            <a href="{{ asset('images/prescriptions/' . $key . '.webp') }}" target="_blank" rel="noopener"
-                                class="block overflow-hidden rounded-lg border border-border/60 bg-white"
-                                aria-label="معاينة {{ $t['ar'] }} بحجم كبير">
-                                <img src="{{ asset('images/prescriptions/' . $key . '.webp') }}"
-                                    alt="شكل روشتة {{ $t['ar'] }}" width="560" height="794" loading="lazy"
-                                    class="block h-auto w-full">
-                            </a>
+                            <button type="button" class="rx-thumb" data-rx-open data-src="{{ $src }}"
+                                data-key="{{ $key }}" data-label="{{ $t['label'] }} - {{ $t['ar'] }}"
+                                data-current="{{ $isCurrent ? '1' : '0' }}" aria-label="معاينة {{ $t['ar'] }}">
+                                <img src="{{ $src }}" alt="شكل روشتة {{ $t['ar'] }}" width="560" height="794"
+                                    loading="lazy" decoding="async" draggable="false">
+                            </button>
 
-                            <div class="flex items-center justify-between gap-2">
+                            <div class="rx-info">
                                 <div>
-                                    <h3 class="font-bold">{{ $t['label'] }}</h3>
-                                    <p class="text-xs text-muted-foreground">{{ $t['ar'] }}</p>
+                                    <h3>{{ $t['label'] }}</h3>
+                                    <p>{{ $t['ar'] }}</p>
                                 </div>
-                                @if ($key === $current)
-                                    <span class="badge">التصميم الحالي</span>
+                                @if ($isCurrent)
+                                    <span class="badge">الحالي</span>
                                 @endif
                             </div>
 
-                            <div class="flex flex-wrap gap-2">
-                                <a href="{{ asset('images/prescriptions/' . $key . '.webp') }}" target="_blank"
-                                    rel="noopener" class="btn btn-outline btn-sm">معاينة</a>
+                            <div class="rx-actions">
+                                <button type="button" class="btn btn-outline btn-sm" data-rx-open
+                                    data-src="{{ $src }}" data-key="{{ $key }}"
+                                    data-label="{{ $t['label'] }} - {{ $t['ar'] }}"
+                                    data-current="{{ $isCurrent ? '1' : '0' }}">معاينة</button>
 
                                 <form method="POST" action="{{ route('clinic.print-settings.update') }}">
                                     @csrf
                                     @method('PUT')
                                     <input type="hidden" name="template" value="{{ $key }}">
-                                    <button type="submit" class="btn btn-default btn-sm" @disabled($key === $current)>
-                                        اختيار هذا التصميم
+                                    <button type="submit" class="btn btn-default btn-sm" @disabled($isCurrent)>
+                                        اختيار
                                     </button>
                                 </form>
                             </div>
@@ -81,4 +88,31 @@
         @endforeach
 
     </main>
+
+    {{-- نافذة المعاينة: واحدة بس، بتتملي من الكارت اللي اتضغط --}}
+    <dialog id="rx-preview-dialog" class="rx-dialog" aria-labelledby="rx-preview-title">
+        <div class="rx-dialog-box">
+            <header class="rx-dialog-head">
+                <h3 id="rx-preview-title"></h3>
+                <button type="button" class="rx-dialog-close" data-rx-close aria-label="إغلاق">&times;</button>
+            </header>
+
+            <div class="rx-dialog-body">
+                <img id="rx-preview-img" alt="" decoding="async" draggable="false">
+            </div>
+
+            <footer class="rx-dialog-foot">
+                <form method="POST" action="{{ route('clinic.print-settings.update') }}">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="template" id="rx-preview-input" value="">
+                    <button type="submit" class="btn btn-default btn-sm" id="rx-preview-choose">اختيار هذا التصميم</button>
+                </form>
+                <button type="button" class="btn btn-outline btn-sm" data-rx-close>إغلاق</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <script src="{{ asset('js/clinic/print-settings.js') }}?v={{ filemtime(public_path('js/clinic/print-settings.js')) }}"
+        defer></script>
 @endsection
