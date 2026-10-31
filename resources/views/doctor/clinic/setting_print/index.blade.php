@@ -1,7 +1,6 @@
 @push('extra_style')
     <link rel="stylesheet" href="@assetv('css/home/pagination.css')">
-    <link rel="stylesheet"
-        href="{{ asset('css/doctor/clinic/print-settings.css') }}?v={{ filemtime(public_path('css/doctor/clinic/print-settings.css')) }}">
+    <link rel="stylesheet" href="@assetv('css/doctor/clinic/print-settings.css')">
 @endpush
 
 @extends('doctor.layouts.app_clinc')
@@ -113,6 +112,5 @@
         </div>
     </dialog>
 
-    <script src="{{ asset('js/clinic/print-settings.js') }}?v={{ filemtime(public_path('js/clinic/print-settings.js')) }}"
-        defer></script>
+    <script src="@assetv('js/clinic/print-settings.js')" defer></script>
 @endsection

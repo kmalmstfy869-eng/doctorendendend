@@ -6,8 +6,8 @@
 
 {{-- بيتحمّل CSS القالب المختار بس --}}
 @once
-    <link rel="stylesheet" href="{{ asset('css/prescriptions/common.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/prescriptions/' . $key . '.css') }}">
+    <link rel="stylesheet" href="@assetv('css/prescriptions/common.css')">
+    <link rel="stylesheet" href="@assetv('css/prescriptions/' . $key . '.css')">
 @endonce
 
 {{-- للزيارة وملف المريض: التصميم الأصلي ثابت --}}
