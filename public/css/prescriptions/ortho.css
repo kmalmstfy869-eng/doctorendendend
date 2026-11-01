@@ -1,0 +1,101 @@
+/* Orthopedics — كحلي وبرتقالي، هيدر بقطع مائل، علامة مائية، جدول يتسع لـ 8 أدوية */
+@media print {
+    #bq-print-root[data-mode="rx"] {
+
+        & .bq-sheet-main:has(.bq-rx-ortho) { position: relative; padding: 0 9mm 2mm; }
+
+        & .bq-rx-ortho {
+            --o-navy: #14213d; --o-navy2: #1d2f57; --o-orange: #e8590c; --o-soft: #ffb27a;
+            --o-ink: #111827; --o-tint: #f3f6fb; --o-line: #c9d0dc; --o-muted: #566074;
+            color: var(--o-ink);
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        & .bq-rx-ortho svg { display: block; }
+
+        /* ===== الهيدر ===== */
+        & .rxo-head { position: relative; color: #fff; }
+        & .rxo-hbg-o, & .rxo-hbg-n { position: absolute; inset: 0; display: block; }
+        & .rxo-hbg-o { background: var(--o-orange); clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+        & .rxo-hbg-n { background: linear-gradient(100deg, var(--o-navy) 40%, var(--o-navy2)); clip-path: polygon(0 0, 100% 0, 100% 79%, 0 93%); }
+
+        & .rxo-top { position: relative; display: flex; align-items: center; gap: 4.5mm; padding: 6.5mm 10mm 12mm; }
+        & .rxo-emblem {
+            flex: none; display: block; width: 17mm; height: 17mm; padding: 3mm; border-radius: 50%;
+            color: var(--o-orange); background: #fff; box-shadow: 0 0 0 1.2mm rgba(255,255,255,.25);
+        }
+        & .rxo-emblem svg { width: 100%; height: 100%; }
+        & .rxo-id { flex: 1 1 auto; min-width: 0; }
+        & .rxo-clinic { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .5px; color: var(--o-soft); }
+        & .rxo-id h1 { margin: .4mm 0 0; font-size: 23px; font-weight: 800; line-height: 1.3; color: #fff; }
+        & .rxo-spec {
+            display: inline-block; margin: 1.2mm 0 0; padding: .7mm 3.2mm; border-radius: 999px;
+            font-size: 10.5px; font-weight: 700; color: #ffd9bf; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1);
+        }
+
+        & .rxo-contact { flex: none; width: 47mm; margin: 0; padding-inline-start: 4mm; border-inline-start: 1px solid rgba(255,255,255,.35); font-size: 10px; }
+        & .rxo-contact div { display: flex; align-items: center; gap: 2.2mm; padding-block: .8mm; }
+        & .rxo-contact dt { flex: none; display: grid; place-items: center; width: 5.2mm; height: 5.2mm; border-radius: 50%; color: #fff; background: var(--o-orange); }
+        & .rxo-contact dd { margin: 0; line-height: 1.35; }
+
+        /* ===== علامة مائية ===== */
+        & .rxo-wm { position: absolute; left: 50%; bottom: 20mm; width: 78mm; height: 78mm; margin-left: -39mm; color: var(--o-navy); opacity: .055; pointer-events: none; }
+
+        /* ===== العنوان ===== */
+        & .rxo-title { display: flex; align-items: center; gap: 2.6mm; margin: 4mm 0 3mm; }
+        & .rxo-rx {
+            display: grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--o-orange); color: #fff;
+            font: italic 800 13px/1 Georgia, serif;
+        }
+        & .rxo-title-t { font-size: 18px; font-weight: 800; color: var(--o-navy); }
+        & .rxo-title i { flex: 1; height: 1.4px; background: linear-gradient(to left, var(--o-orange) 0 14mm, var(--o-line) 14mm); }
+
+        /* ===== بطاقة بيانات المريض ===== */
+        & .rxo-meta {
+            position: relative; display: flex; flex-wrap: wrap; overflow: hidden;
+            border: 1px solid var(--o-line); border-inline-start: 4px solid var(--o-orange); border-radius: 2.5mm; background: var(--o-tint);
+        }
+        & .rxo-m { flex: 1 1 auto; display: flex; align-items: center; gap: 2.4mm; padding: 1.6mm 3.5mm; }
+        & .rxo-m + .rxo-m { border-inline-start: 1px solid var(--o-line); }
+        & .rxo-m-wide { flex: 1 1 100%; border-bottom: 1px solid var(--o-line); }
+        & .rxo-m-wide + .rxo-m { border-inline-start: 0; }
+        & .rxo-mi { flex: none; display: grid; place-items: center; width: 6.2mm; height: 6.2mm; border-radius: 50%; color: #fff; background: var(--o-navy); }
+        & .rxo-m small { display: block; font-size: 9px; line-height: 1.2; color: var(--o-muted); }
+        & .rxo-m b { display: block; font-size: 12.5px; line-height: 1.4; color: var(--o-ink); }
+
+        /* ===== جدول الأدوية ===== */
+        & .rxo-table { position: relative; width: 100%; table-layout: fixed; margin-top: 3.2mm; border-collapse: collapse; font-size: 11px; }
+        & .rxo-c1 { width: 9mm; } & .rxo-c2 { width: 38mm; } & .rxo-c3 { width: 19mm; }
+        & .rxo-c4 { width: 21mm; } & .rxo-c5 { width: 16mm; }
+        & .rxo-table th {
+            padding: 1.9mm 1mm; font-size: 9.5px; font-weight: 800; text-align: center; color: #fff;
+            background: var(--o-navy); border: 0; border-bottom: 1.3mm solid var(--o-orange);
+        }
+        & .rxo-table td { padding: 1.3mm 1mm; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--o-line); }
+        & .rxo-table tbody tr { break-inside: avoid; }
+        & .rxo-table tbody tr:nth-child(even) td { background: rgba(243,246,251,.85); }
+        & .rxo-table tbody tr:last-child td { border-bottom: 1.4px solid var(--o-navy); }
+        & .rxo-drug { text-align: start !important; padding-inline-start: 2.2mm !important; }
+        & .rxo-drug strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; color: var(--o-navy); }
+        & .rxo-drug small { display: block; margin-top: .4mm; font-size: 9.5px; line-height: 1.4; color: var(--o-muted); }
+        & .rxo-n { display: inline-grid; place-items: center; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--o-orange); color: #fff; font-size: 9.5px; font-weight: 800; }
+
+        /* ===== الملاحظات والتوقيع ===== */
+        & .rxo-bottom { position: relative; display: flex; gap: 5mm; align-items: flex-end; margin-top: 5mm; }
+        & .rxo-note {
+            flex: 1 1 0; padding: 2.2mm 3.5mm; border: 1px solid var(--o-line); border-inline-start: 3px solid var(--o-navy);
+            border-radius: 2mm; background: var(--o-tint); break-inside: avoid;
+        }
+        & .rxo-note b { display: block; font-size: 10px; font-weight: 800; color: var(--o-orange); }
+        & .rxo-note p { margin: .8mm 0 0; font-size: 11.5px; line-height: 1.65; white-space: pre-line; }
+        & .rxo-sign { flex: none; width: 46mm; margin-inline-start: auto; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--o-muted); break-inside: avoid; }
+        & .rxo-sign i { display: block; height: 11mm; border-bottom: 1px solid var(--o-navy); margin-bottom: .8mm; }
+
+        /* ===== الفوتر ===== */
+        & .rxo-foot { margin: auto 0 0; padding: 2.6mm 10mm; color: #fff; border-top: 1.2mm solid var(--o-orange); background: linear-gradient(100deg, var(--o-navy) 40%, var(--o-navy2)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        & .rxo-foot-in { display: flex; align-items: center; gap: 2.4mm; font-size: 9.5px; }
+        & .rxo-logo { display: block; width: 7mm; height: 7mm; padding: .8mm; border-radius: 1.6mm; background: #fff; }
+        & .rxo-logo svg { width: 100%; height: 100%; }
+        & .rxo-foot-name b { font-family: 'Segoe UI', Arial, sans-serif; }
+        & .rxo-foot-co { margin-inline-start: auto; color: var(--o-soft); font-weight: 700; }
+    }
+}

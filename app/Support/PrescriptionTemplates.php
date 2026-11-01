@@ -16,8 +16,10 @@ final class PrescriptionTemplates
         'dental'    => ['label' => 'Dental',              'ar' => 'أسنان',              'accent' => '#12a4a0', 'group' => 'specialty'],
         'eyes'      => ['label' => 'Eye Care',            'ar' => 'عيون',               'accent' => '#1d3a6b', 'group' => 'specialty'],
         'women'     => ['label' => 'Women & Obstetrics',  'ar' => 'نساء وتوليد',        'accent' => '#b4527a', 'group' => 'specialty'],
+        'ortho'     => ['label' => 'Orthopedics',         'ar' => 'عظام',               'accent' => '#e8590c', 'group' => 'specialty'],
+        'surgery'   => ['label' => 'Surgery',             'ar' => 'جراحة',              'accent' => '#15803d', 'group' => 'specialty'],
+        'ent'       => ['label' => 'ENT',                 'ar' => 'أنف وأذن وحنجرة',    'accent' => '#7c3aed', 'group' => 'specialty'],
     ];
-
     public static function keys(): array
     {
         return array_keys(self::ALL);

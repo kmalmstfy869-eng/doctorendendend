@@ -78,7 +78,7 @@
                         </h2>
 
                         <p>
-                            الصورة التي ستظهر في  {{ config('app.name') }}
+                            الصورة التي ستظهر في {{ config('app.name') }}
                         </p>
 
                     </div>
@@ -134,8 +134,7 @@
 
                             @if ($doctor->doctor_image)
                                 <form method="POST" action="{{ route('admin.doctor.deleteImage', $doctor) }}"
-                                    class="delete-profile-image-form"
-                                    data-confirm="هل أنت متأكد من حذف صورة الطبيب؟">
+                                    class="delete-profile-image-form" data-confirm="هل أنت متأكد من حذف صورة الطبيب؟">
 
                                     @csrf
 
@@ -481,7 +480,7 @@
 
                                 <div class="input-wrapper">
 
-                         
+
 
                                     <input id="experience" type="number" name="experience"
                                         value="{{ old('experience', $doctor->experience) }}"
@@ -538,7 +537,7 @@
 
                                 <div class="input-wrapper">
 
-                            
+
 
                                     <input id="consultationPrice" type="number" name="consultation_price"
                                         value="{{ old('consultation_price', $doctor->consultation_price) }}"
@@ -705,17 +704,17 @@
                     ================================================== --}}
 
                     <div class="save-section">
+                    {{-- @if (!($showSubscriptionForm || $hasPreviousSubscription)) --}}
+                            <button type="submit" class="save-btn" data-submit-form="editDoctorForm">
 
-                        <button type="submit" class="save-btn" data-submit-form="editDoctorForm">
+                                <i class="fa-solid fa-floppy-disk"></i>
 
-                            <i class="fa-solid fa-floppy-disk"></i>
+                                <span>
+                                    حفظ التغييرات
+                                </span>
 
-                            <span>
-                                حفظ التغييرات
-                            </span>
-
-                        </button>
-
+                            </button>
+                        {{-- @endif --}}
                     </div>
 
                 </form>
@@ -894,7 +893,7 @@
 
                                         <div class="input-wrapper">
 
-                                          
+
 
                                             <select id="subscriptionPlan" name="plan_id" required>
 
@@ -1054,7 +1053,7 @@
 
                                         <div class="input-wrapper">
 
-                                            
+
 
                                             <input id="googleMapsUrl" type="url" name="google_maps_url"
                                                 value="{{ old('google_maps_url', $doctor->google_maps_url ?? '') }}"
@@ -1243,8 +1242,7 @@
 
                         @if ($isCurrentlySubscribed)
                             <form method="POST" action="{{ route('admin.doctor.cancelSubscription', $doctor) }}"
-                                class="cancel-subscription-form"
-                                data-confirm="هل أنت متأكد من إلغاء اشتراك الطبيب؟">
+                                class="cancel-subscription-form" data-confirm="هل أنت متأكد من إلغاء اشتراك الطبيب؟">
 
                                 @csrf
 
@@ -1347,5 +1345,7 @@
 
 @endsection
 @push('extra_java')
-    <script src="{{ asset('js/admin/image-lightbox.js') }}?v={{ @filemtime(public_path('js/admin/image-lightbox.js')) ?: time() }}"></script>
+    <script
+        src="{{ asset('js/admin/image-lightbox.js') }}?v={{ @filemtime(public_path('js/admin/image-lightbox.js')) ?: time() }}">
+    </script>
 @endpush
