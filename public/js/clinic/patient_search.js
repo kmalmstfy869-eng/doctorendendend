@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 div.textContent =
                     value ?? '';
 
-                return div.innerHTML;
+                return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
             }
 
 

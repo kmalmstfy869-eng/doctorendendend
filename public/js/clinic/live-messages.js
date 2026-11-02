@@ -16,7 +16,7 @@
         const csrfToken = config.csrfToken || '';
         const role = live.role;
 
-        const POLL_VISIBLE = 2500;
+        const POLL_VISIBLE = 10000;
         const POLL_HIDDEN = 15000;
         const REQUEST_TIMEOUT = 8000;
         const BUTTON_COOLDOWN = 30000;

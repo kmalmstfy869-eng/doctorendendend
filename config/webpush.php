@@ -35,7 +35,7 @@ return [
     /**
      * The HTTP client options used to deliver push notifications.
      */
-    'client_options' => [],
+    'client_options' => ['timeout' => 5, 'connect_timeout' => 3],
 
     /**
      * The automatic padding in bytes used by Minishlink\WebPush.
