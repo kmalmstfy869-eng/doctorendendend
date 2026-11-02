@@ -4559,3 +4559,38 @@ body.dark .med-form-alert {
     border-color: rgba(248, 113, 113, .22);
     color: #ff8589;
 }
+/* sticky sidebar: clip بدل hidden علشان ما يعملش scroll container */
+@supports (overflow: clip) {
+    html,
+    body,
+    .med-profile-page {
+        overflow-x: clip;
+    }
+}
+
+@media (min-width: 992px) and (min-height: 700px) {
+    .med-profile-sidebar {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+    }
+}
+/* لوحة الطبيب: .app و .main بيكسروا الـ sticky، نحوّلهم لـ clip في صفحة الملف الطبي بس */
+@supports (overflow: clip) {
+    .app:has(.med-profile-page) {
+        overflow: clip;
+    }
+
+    .main:has(.med-profile-page) {
+        overflow-x: clip;
+    }
+}
+/* أطباء مشابهون: عنوان وروابط الدارك مود */
+body.dark .med-similar-section .med-section-header h2 {
+    color: #f1f5f9;
+}
+
+body.dark .med-similar-section .med-section-header > div > span,
+body.dark .med-similar-section .med-section-header > a {
+    color: #60a5fa;
+}
