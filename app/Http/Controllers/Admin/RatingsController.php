@@ -37,19 +37,19 @@ class RatingsController extends Controller
 
                     $query->whereHas('user', function ($query) use ($search) {
 
-                        $query->where('name', 'like', "%{$search}%");
+                        $query->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', ['%' . \App\Support\ArabicSearch::normalize((string) $search) . '%']);
 
                     })
 
 
                     ->orWhereHas('doctor.user', function ($query) use ($search) {
 
-                        $query->where('name', 'like', "%{$search}%");
+                        $query->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', ['%' . \App\Support\ArabicSearch::normalize((string) $search) . '%']);
 
                     })
 
 
-                    ->orWhere('comment', 'like', "%{$search}%");
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('comment') . ' like ?', ['%' . \App\Support\ArabicSearch::normalize((string) $search) . '%']);
                 });
 
             })

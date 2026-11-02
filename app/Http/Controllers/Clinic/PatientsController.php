@@ -44,8 +44,8 @@ class PatientsController extends Controller
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', addcslashes($search, '%_\\') . '%')
-                    ->orWhere('phone', 'like', addcslashes($search, '%_\\') . '%');
+                $q->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [\App\Support\ArabicSearch::like($search)])
+                    ->orWhere('phone', 'like', \App\Support\ArabicSearch::like($search));
             });
         }
 

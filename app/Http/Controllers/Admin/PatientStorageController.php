@@ -64,7 +64,7 @@ class PatientStorageController extends Controller
         $type = in_array($request->input('type'), ['pdf', 'image'], true) ? $request->input('type') : null;
         $from = $this->dateOrNull($request->input('from'));
         $to = $this->dateOrNull($request->input('to'));
-        $like = $search !== '' ? '%'.addcslashes($search, '%_\\').'%' : null;
+        $like = $search !== '' ? \App\Support\ArabicSearch::like($search) : null;
 
         if ($view === 'deleted') {
             // نسخ احتياطية اتحذف أصلها من الـ Primary وماسكينها فترة الاحتفاظ.
@@ -84,9 +84,9 @@ class PatientStorageController extends Controller
                 ->when($from, fn ($q) => $q->whereDate('patient_file_backups.source_deleted_at', '>=', $from))
                 ->when($to, fn ($q) => $q->whereDate('patient_file_backups.source_deleted_at', '<=', $to))
                 ->when($like, fn ($q) => $q->where(fn ($w) => $w
-                    ->where('patient_file_backups.original_name', 'like', $like)
-                    ->orWhere('patients.name', 'like', $like)
-                    ->orWhere('users.name', 'like', $like)))
+                    ->whereRaw(\App\Support\ArabicSearch::column('patient_file_backups.original_name') . ' like ?', [$like])
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('patients.name') . ' like ?', [$like])
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('users.name') . ' like ?', [$like])))
                 ->latest('patient_file_backups.source_deleted_at')
                 ->paginate(12)
                 ->withQueryString();
@@ -114,10 +114,10 @@ class PatientStorageController extends Controller
                 ->when($from, fn ($q) => $q->whereDate('patient_files.created_at', '>=', $from))
                 ->when($to, fn ($q) => $q->whereDate('patient_files.created_at', '<=', $to))
                 ->when($like, fn ($q) => $q->where(function ($w) use ($like, $search) {
-                    $w->where('patient_files.original_name', 'like', $like)
-                        ->orWhere('patients.name', 'like', $like)
+                    $w->whereRaw(\App\Support\ArabicSearch::column('patient_files.original_name') . ' like ?', [$like])
+                        ->orWhereRaw(\App\Support\ArabicSearch::column('patients.name') . ' like ?', [$like])
                         ->orWhere('patients.phone', 'like', $like)
-                        ->orWhere('users.name', 'like', $like);
+                        ->orWhereRaw(\App\Support\ArabicSearch::column('users.name') . ' like ?', [$like]);
 
                     if (ctype_digit($search)) {
                         $w->orWhere('patient_files.id', (int) $search);
@@ -198,8 +198,8 @@ class PatientStorageController extends Controller
         $q = $this->quotaQuery();
 
         if ($search !== '') {
-            $like = '%'.addcslashes($search, '%_\\').'%';
-            $q->where(fn ($w) => $w->where('users.name', 'like', $like)->orWhere('users.email', 'like', $like));
+            $like = \App\Support\ArabicSearch::like($search);
+            $q->where(fn ($w) => $w->whereRaw(\App\Support\ArabicSearch::column('users.name') . ' like ?', [$like])->orWhere('users.email', 'like', $like));
         }
 
         $this->limitFilter($q, $limit);

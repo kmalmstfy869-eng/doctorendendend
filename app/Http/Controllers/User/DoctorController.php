@@ -27,10 +27,10 @@ class DoctorController extends Controller
             ->active()
             ->doctors()
             ->when($q !== '', function ($query) use ($q) {
-                $like = '%'.addcslashes($q, '%_\\').'%';
+                $like = \App\Support\ArabicSearch::like($q);
                 $query->where(function ($w) use ($like) {
-                    $w->whereHas('user', fn ($u) => $u->where('name', 'like', $like))
-                        ->orWhereHas('specialty', fn ($s) => $s->where('name', 'like', $like));
+                    $w->whereHas('user', fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]))
+                        ->orWhereHas('specialty', fn ($s) => $s->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]));
                 });
             })
             ->when(

@@ -38,7 +38,7 @@ class ExtraStorageController extends Controller
             ->when($state === 'expired', fn ($q) => $q->ended())
             ->when($search !== '', fn ($q) => $q->whereHas(
                 'doctor.user',
-                fn ($u) => $u->where('name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [\App\Support\ArabicSearch::like($search)])
             ))
             ->orderByRaw("CASE WHEN status = 'active' AND end_date > CURDATE() THEN 0 ELSE 1 END")
             ->orderBy('end_date')
@@ -79,12 +79,12 @@ class ExtraStorageController extends Controller
     public function searchDoctors(Request $request)
     {
         $q = trim((is_string($request->input('q')) ? $request->input('q') : ''));
-        $like = '%' . addcslashes($q, '%_\\') . '%';
+        $like = \App\Support\ArabicSearch::like($q);
 
         $rows = Doctor::query()->doctors()->active()
             ->join('users', 'users.id', '=', 'doctors.user_id')
             ->whereDoesntHave('storageSubscription', fn ($s) => $s->running())
-            ->when($q !== '', fn ($d) => $d->where(fn ($w) => $w->where('users.name', 'like', $like)->orWhere('doctors.phone', 'like', $like)))
+            ->when($q !== '', fn ($d) => $d->where(fn ($w) => $w->whereRaw(\App\Support\ArabicSearch::column('users.name') . ' like ?', [$like])->orWhere('doctors.phone', 'like', $like)))
             ->select(['doctors.id', 'doctors.phone', 'doctors.patient_files_quota_gb', 'users.name as doctor_name'])
             ->selectSub($this->usedBytes('doctors.id'), 'used_bytes')
             ->orderBy('users.name')

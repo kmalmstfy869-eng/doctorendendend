@@ -19,17 +19,17 @@ class VisitController extends Controller
 
         $search = trim((is_string($request->query('search')) ? $request->query('search') : ''));
 
-        $like = '%' . addcslashes($search, '%_\\') . '%';
+        $like = \App\Support\ArabicSearch::like($search);
 
         $visits = Visit::query()
             ->forDoctor($doctor->id)
             ->with('patient:id,name,phone')
             ->when($search !== '', function ($query) use ($like) {
                 $query->where(function ($q) use ($like) {
-                    $q->where('patient_name', 'like', $like)
+                    $q->whereRaw(\App\Support\ArabicSearch::column('patient_name') . ' like ?', [$like])
                         ->orWhere('patient_phone', 'like', $like)
                         ->orWhereHas('patient', function ($p) use ($like) {
-                            $p->where('name', 'like', $like)
+                            $p->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like])
                                 ->orWhere('phone', 'like', $like);
                         });
                 });

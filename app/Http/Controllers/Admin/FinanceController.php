@@ -26,7 +26,7 @@ class FinanceController extends Controller
             ->whereBetween('entry_date', [$from, $to])
             ->when($type, fn ($q) => $q->where('type', $type))
             ->when($category, fn ($q) => $q->where('category', $category))
-            ->when($search !== '', fn ($q) => $q->where('title', 'like', '%' . addcslashes($search, '%_\\') . '%'));
+            ->when($search !== '', fn ($q) => $q->whereRaw(\App\Support\ArabicSearch::column('title') . ' like ?', [\App\Support\ArabicSearch::like($search)]));
 
         $income = (float) (clone $base)->where('type', 'income')->sum('amount');
         $expense = (float) (clone $base)->where('type', 'expense')->sum('amount');

@@ -46,7 +46,7 @@ class SubscriptionController extends Controller
             ->when($state === 'expired', fn ($q) => $q->ended())
             ->when($search !== '', fn ($q) => $q->whereHas(
                 'doctor.user',
-                fn ($u) => $u->where('name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [\App\Support\ArabicSearch::like($search)])
             ))
             ->orderByRaw("CASE WHEN status = 'active' AND end_date >= CURDATE() THEN 0 ELSE 1 END")
             ->orderBy('end_date')
@@ -86,14 +86,14 @@ class SubscriptionController extends Controller
     public function searchDoctors(Request $request)
     {
         $q    = trim((is_string($request->input('q')) ? $request->input('q') : ''));
-        $like = '%' . addcslashes($q, '%_\\') . '%';
+        $like = \App\Support\ArabicSearch::like($q);
 
         $doctors = Doctor::query()
             ->active() // status = approved
             ->with(['user:id,name', 'specialty:id,name'])
             ->whereDoesntHave('subscription', fn ($s) => $s->paidPlans()->running())
             ->when($q !== '', fn ($d) => $d->where(
-                fn ($w) => $w->whereHas('user', fn ($u) => $u->where('name', 'like', $like))
+                fn ($w) => $w->whereHas('user', fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]))
                     ->orWhere('phone', 'like', $like)
             ))
             ->limit(8)

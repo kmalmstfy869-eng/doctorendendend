@@ -115,7 +115,7 @@ class BookingController extends Controller
         $patients = $doctor->patients()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                    $q->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [\App\Support\ArabicSearch::like($search)])
                         ->orWhere('phone', 'like', '%' . addcslashes($search, '%_\\') . '%');
                 });
             })
@@ -678,7 +678,7 @@ class BookingController extends Controller
             $search = is_string($request->search) ? trim($request->search) : '';
 
             $query->where(function ($q) use ($search) {
-                $q->where('patient_name', 'like', '%' . addcslashes($search, '%_\\') . '%')
+                $q->whereRaw(\App\Support\ArabicSearch::column('patient_name') . ' like ?', [\App\Support\ArabicSearch::like($search)])
                     ->orWhere('patient_phone', 'like', '%' . addcslashes($search, '%_\\') . '%');
             });
         }

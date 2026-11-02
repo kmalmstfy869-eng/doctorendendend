@@ -19,7 +19,7 @@ class PatientRestoreController extends Controller
     {
         $search = trim((is_string($request->input('search')) ? $request->input('search') : ''));
         $scope = in_array($request->input('scope'), ['deleted', 'no_record'], true) ? $request->input('scope') : null;
-        $like = $search !== '' ? '%' . addcslashes($search, '%_\\') . '%' : null;
+        $like = $search !== '' ? \App\Support\ArabicSearch::like($search) : null;
 
         $rows = PatientFileBackup::query()
             ->leftJoin('patients', 'patients.id', '=', 'patient_file_backups.patient_id')
@@ -36,9 +36,9 @@ class PatientRestoreController extends Controller
             ->when($scope === 'no_record', fn ($q) => $q->whereNotExists(fn ($x) => $x->select(DB::raw(1))
                 ->from('patient_files')->whereColumn('patient_files.stored_path', 'patient_file_backups.source_path')))
             ->when($like, fn ($q) => $q->where(fn ($w) => $w
-                ->where('patient_file_backups.original_name', 'like', $like)
-                ->orWhere('patients.name', 'like', $like)
-                ->orWhere('users.name', 'like', $like)))
+                ->whereRaw(\App\Support\ArabicSearch::column('patient_file_backups.original_name') . ' like ?', [$like])
+                ->orWhereRaw(\App\Support\ArabicSearch::column('patients.name') . ' like ?', [$like])
+                ->orWhereRaw(\App\Support\ArabicSearch::column('users.name') . ' like ?', [$like])))
             ->latest('patient_file_backups.backed_up_at')
             ->paginate(10)
             ->withQueryString();

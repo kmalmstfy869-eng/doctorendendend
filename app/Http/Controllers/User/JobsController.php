@@ -19,12 +19,12 @@ class JobsController extends Controller
         $jobs = Job::with('user')
             ->active()
             ->when($q !== '', function ($query) use ($q) {
-                $like = '%' . addcslashes($q, '%_\\') . '%';
+                $like = \App\Support\ArabicSearch::like($q);
                 $query->where(function ($w) use ($like) {
-                    $w->where('title', 'like', $like)
-                    ->orWhere('company_name', 'like', $like)
-                    ->orWhere('category', 'like', $like)
-                    ->orWhere('location', 'like', $like);
+                    $w->whereRaw(\App\Support\ArabicSearch::column('title') . ' like ?', [$like])
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('company_name') . ' like ?', [$like])
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('category') . ' like ?', [$like])
+                    ->orWhereRaw(\App\Support\ArabicSearch::column('location') . ' like ?', [$like]);
                 });
             })
             ->latest()

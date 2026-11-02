@@ -182,15 +182,15 @@ protected static function booted(): void { static::deleting(function (Doctor $do
                 return $query;
             }
 
-            $like = '%' . addcslashes($term, '%_\\') . '%';
+            $like = \App\Support\ArabicSearch::like($term);
             $id   = ltrim($term, '#');
 
             return $query->where(function ($q) use ($like, $id) {
                 $q->where('phone', 'like', $like)
                 ->orwhere('whatsapp', 'like', $like)
-                ->orWhereHas('user', fn ($u) => $u->where('name', 'like', $like))
-                ->orWhereHas('specialty', fn ($s) => $s->where('name', 'like', $like))
-                ->orWhereHas('area', fn ($a) => $a->where('name', 'like', $like));
+                ->orWhereHas('user', fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]))
+                ->orWhereHas('specialty', fn ($s) => $s->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]))
+                ->orWhereHas('area', fn ($a) => $a->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]));
 
                 if (ctype_digit($id)) {
                     $q->orWhere('id', (int) $id);

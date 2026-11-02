@@ -43,8 +43,8 @@ class PaymentController extends Controller
             ->fromSub($this->ledger($doctor->id, $fromStr, $toStr), 'ledger')
             ->when($q !== '', function ($query) use ($q) {
                 $query->where(function ($w) use ($q) {
-                    $w->where('patient_name', 'like', '%' . addcslashes($q, '%_\\') . '%')
-                        ->orWhere('title', 'like', '%' . addcslashes($q, '%_\\') . '%');
+                    $w->whereRaw(\App\Support\ArabicSearch::column('patient_name') . ' like ?', [\App\Support\ArabicSearch::like($q)])
+                        ->orWhereRaw(\App\Support\ArabicSearch::column('title') . ' like ?', [\App\Support\ArabicSearch::like($q)]);
                 });
             })
             ->when(

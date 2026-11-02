@@ -86,7 +86,7 @@ class HistoryBookingController extends Controller
             $escaped = addcslashes($search, '%_\\');
 
             $query->where(function ($q) use ($escaped) {
-                $q->where('patient_name', 'like', "%{$escaped}%")
+                $q->whereRaw(\App\Support\ArabicSearch::column('patient_name') . ' like ?', ['%' . \App\Support\ArabicSearch::normalize($escaped) . '%'])
                     ->orWhere('patient_phone', 'like', "%{$escaped}%");
             });
         }

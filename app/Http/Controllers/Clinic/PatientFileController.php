@@ -36,7 +36,7 @@ class PatientFileController extends Controller
                     'patient_id',
                     Patient::query()
                         ->where('doctor_id', $doctor->id)
-                        ->where(fn ($p) => $p->where('name', 'like', $like)->orWhere('phone', 'like', $like))
+                        ->where(fn ($p) => $p->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [\App\Support\ArabicSearch::normalize($like)])->orWhere('phone', 'like', $like))
                         ->select('id')
                 );
             })

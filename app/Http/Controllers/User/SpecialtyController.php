@@ -15,10 +15,10 @@ class SpecialtyController extends Controller
 
         $Specialties = Specialties::orderBy('sort_order')
             ->when($q !== '', function ($query) use ($q) {
-                $like = '%' . addcslashes($q, '%_\\') . '%';
+                $like = \App\Support\ArabicSearch::like($q);
                 $query->where(function ($w) use ($like) {
-                    $w->where('name', 'like', $like)
-                      ->orWhere('title', 'like', $like);
+                    $w->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like])
+                      ->orWhereRaw(\App\Support\ArabicSearch::column('title') . ' like ?', [$like]);
                 });
             })
             ->paginate(12)
@@ -69,8 +69,8 @@ public function show(Request $request, string $slug)
         ->where('doctors.specialty_id', $specialty->id)
         ->when($areaId, fn ($query) => $query->where('doctors.area_id', $areaId))
         ->when($q !== '', function ($query) use ($q) {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
-            $query->whereHas('user', fn ($u) => $u->where('name', 'like', $like));
+            $like = \App\Support\ArabicSearch::like($q);
+            $query->whereHas('user', fn ($u) => $u->whereRaw(\App\Support\ArabicSearch::column('name') . ' like ?', [$like]));
         })
         ->when($sort === 'price', fn ($query) => $query->reorder()->orderBy('doctors.consultation_price', 'asc'))
         ->paginate(12, ['*'], 'page', $page)
