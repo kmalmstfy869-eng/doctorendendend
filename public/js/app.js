@@ -612,6 +612,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     const imageURL =
                         image.dataset.image;
 
+                    // GALLERY-DEDUP: gallery.js handles opening here (delete this line and the next to revert)
+                    if (window.AppGallery && image.hasAttribute('data-gallery')) { return; }
+
 
                     if (!imageURL) {
                         return;
