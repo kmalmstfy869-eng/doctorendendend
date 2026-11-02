@@ -42,6 +42,7 @@ class AreaController extends Controller
                 'required',
                 'string',
                 'max:255',
+                'unique:areas,name',
             ],
 
             'slug' => [

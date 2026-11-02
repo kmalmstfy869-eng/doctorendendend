@@ -70,9 +70,9 @@ class ClinicSlotsController extends Controller
     public function close(Request $request)
     {
         $validated = $request->validate([
-            'date' => ['required', 'date'],
-            'times' => ['required', 'array', 'min:1'],
-            'times.*' => ['required', 'string'],
+            'date' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:+90 days'],
+            'times' => ['required', 'array', 'min:1', 'max:48'],
+            'times.*' => ['required', 'date_format:H:i'],
             'reason' => ['nullable', 'string', 'max:255'],
         ]);
 

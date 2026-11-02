@@ -75,10 +75,13 @@ class RejectedDoctorsController extends Controller
     public function restore(Request $request, Doctor $doctor)
     {
 
+            abort_if($doctor->status !== 'rejected', 404);
             $doctor->status = 'approved';
-            $doctor->subscription->status="active";
-
             $doctor->save();
+            if ($doctor->subscription) {
+                $doctor->subscription->status = 'active';
+                $doctor->subscription->save();
+            }
 
             return redirect()
                 ->back()
@@ -97,6 +100,7 @@ class RejectedDoctorsController extends Controller
 
         public function destroy(Doctor $rejected_doctor)
         {
+            abort_if($rejected_doctor->status !== 'rejected', 404);
 
             try {
 
