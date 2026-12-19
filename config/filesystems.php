@@ -59,11 +59,10 @@ return [
             'throw' => false,
             'report' => false,
         ],
-        // Disk ملفات المرضى. حاليًا local، ولما R2 يجهز نغيّر MEDICAL_FILES_DRIVER=s3 والـ ENV بس، من غير تعديل أي كود.
-        // الجذر برّه public/ فمفيش أي رابط مباشر للملفات.
+
         'medical_files' => [
             'driver' => env('MEDICAL_FILES_DRIVER', 'local'),
-            'root' => env('MEDICAL_FILES_ROOT', storage_path('app/medical-files')),
+            'root' => env('MEDICAL_FILES_DRIVER', 'local') === 's3' ? '' : env('MEDICAL_FILES_ROOT', storage_path('app/medical-files')),
             'key' => env('MEDICAL_FILES_KEY'),
             'secret' => env('MEDICAL_FILES_SECRET'),
             'region' => env('MEDICAL_FILES_REGION', 'auto'),
@@ -74,10 +73,10 @@ return [
             'report' => false,
         ],
 
-        // Disk النسخ الاحتياطي: credentials ومتغيرات منفصلة تمامًا (MEDICAL_BACKUP_*) لحساب Cloudflare التاني.
+
         'medical_files_backup' => [
             'driver' => env('MEDICAL_BACKUP_DRIVER', 'local'),
-            'root' => env('MEDICAL_BACKUP_ROOT', storage_path('app/medical-files-backup')),
+            'root' => env('MEDICAL_BACKUP_DRIVER', 'local') === 's3' ? '' : env('MEDICAL_BACKUP_ROOT', storage_path('app/medical-files-backup')),
             'key' => env('MEDICAL_BACKUP_KEY'),
             'secret' => env('MEDICAL_BACKUP_SECRET'),
             'region' => env('MEDICAL_BACKUP_REGION', 'auto'),
