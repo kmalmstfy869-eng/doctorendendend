@@ -1,0 +1,118 @@
+@startuml use-case
+title Clinic Platform - Use Case Diagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Visitor
+actor "Registered User" as User
+actor Doctor
+actor Assistant
+actor Admin
+actor "Scheduler" as Cron <<system>>
+
+User -up-|> Visitor
+
+rectangle "Public Website" {
+  usecase "Browse doctors / specialties" as U1
+  usecase "Book appointment online" as U2
+  usecase "Browse jobs" as U3
+  usecase "Send contact message" as U4
+  usecase "Register / Login" as U5
+  usecase "Join as doctor" as U6
+}
+
+rectangle "User Account" {
+  usecase "Rate doctor" as U7
+  usecase "Manage favorites" as U8
+  usecase "Post / manage job" as U9
+  usecase "Manage profile & email" as U10
+}
+
+rectangle "Doctor Panel" {
+  usecase "Manage public profile" as D1
+  usecase "View subscription & stats" as D2
+  usecase "View reviews\n<<paid plan>>" as D3
+  usecase "Manage notifications" as D4
+  usecase "Manage assistants\n<<Clinic System>>" as D5
+}
+
+rectangle "Clinic (Booking plan)" {
+  usecase "Manage schedules & slots" as C1
+  usecase "Manage bookings & queue" as C2
+  usecase "View booking history" as C3
+}
+
+rectangle "Clinic System plan" {
+  usecase "Manage patients" as C4
+  usecase "Visits & patient notes" as C5
+  usecase "Prescriptions & printing" as C6
+  usecase "Patient files" as C7
+  usecase "Payments & reports" as C8
+  usecase "Doctor / assistant messages" as C9
+}
+
+rectangle "Admin Panel" {
+  usecase "Approve / reject doctors" as A1
+  usecase "Manage doctors & users" as A2
+  usecase "Manage plans & subscriptions" as A3
+  usecase "Manage finance" as A4
+  usecase "Manage storage, backup & restore" as A5
+  usecase "Manage specialties, areas, jobs" as A6
+  usecase "Moderate ratings & contact messages" as A7
+  usecase "Send notifications / view site stats" as A8
+}
+
+rectangle "Scheduled Tasks" {
+  usecase "Back up patient files" as S1
+  usecase "Expire extra storage" as S2
+  usecase "Clean old data" as S3
+}
+
+Visitor -- U1
+Visitor -- U2
+Visitor -- U3
+Visitor -- U4
+Visitor -- U5
+Visitor -- U6
+
+User -- U7
+User -- U8
+User -- U9
+User -- U10
+
+Doctor -- D1
+Doctor -- D2
+Doctor -- D3
+Doctor -- D4
+Doctor -- D5
+Doctor -- U9
+Doctor -- C1
+Doctor -- C2
+Doctor -- C3
+Doctor -- C4
+Doctor -- C5
+Doctor -- C6
+Doctor -- C7
+Doctor -- C8
+Doctor -- C9
+
+Assistant -- C1
+Assistant -- C2
+Assistant -- C3
+Assistant -- C4
+Assistant -- C9
+
+Admin -- A1
+Admin -- A2
+Admin -- A3
+Admin -- A4
+Admin -- A5
+Admin -- A6
+Admin -- A7
+Admin -- A8
+
+Cron -- S1
+Cron -- S2
+Cron -- S3
+@enduml

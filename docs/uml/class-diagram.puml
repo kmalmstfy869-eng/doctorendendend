@@ -1,0 +1,174 @@
+@startuml class-diagram
+title Clinic Platform - Class Diagram (Domain Models)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "Accounts & Directory" {
+  class User {
+    +name
+    +email
+    +role : user|admin|doctor|assistant
+    +pending_email
+  }
+  class Doctor {
+    +phone
+    +consultation_price
+    +status
+    +services : json
+    +prescription_template
+    +patient_files_quota_gb
+    +hasFeature(feature) : bool
+  }
+  class DoctorAssistant {
+    +phone
+    +is_active
+  }
+  class Specialties {
+    +name
+    +slug
+    +sort_order
+  }
+  class Area {
+    +name
+    +slug
+  }
+  class Rating {
+    +rating : 1..5
+    +comment
+    +status
+  }
+  class Favorite
+  class Job {
+    +title
+    +company_name
+    +status
+    +application_deadline
+  }
+  class DoctorNotification {
+    +type
+    +title
+    +is_read
+  }
+}
+
+package "Billing" {
+  class Plan {
+    +name
+    +price
+    +duration
+    +features : json
+  }
+  class Subscription {
+    +start_date
+    +end_date
+    +status
+    +price
+  }
+  class StorageSubscription {
+    +units
+    +gb
+    +status
+    +locked_price
+  }
+}
+
+package "Clinic" {
+  class ClinicSchedule {
+    +day_of_week
+    +start_time
+    +end_time
+    +slot_duration
+  }
+  class BlockedSlot {
+    +date
+    +start_time
+    +reason
+  }
+  class Patient {
+    +name
+    +phone
+    +birth_date
+    +gender
+  }
+  class Booking {
+    +patient_name
+    +patient_phone
+    +booking_type
+    +appointment_date
+    +start_time
+    +status
+    +price
+  }
+  class Visit {
+    +visit_date
+    +diagnosis
+    +treatment : json
+  }
+  class Prescription {
+    +prescription_date
+    +medications : json
+  }
+  class PatientNote {
+    +note
+  }
+  class PatientFile {
+    +original_name
+    +mime_type
+    +size
+  }
+  class Payment {
+    +type : income|expense
+    +amount
+    +paid_at
+  }
+  class ClinicMessage {
+    +type
+    +status
+    +message
+  }
+}
+
+package "System (no direct relations)" {
+  class ContactMessage
+  class FinanceEntry
+  class SiteVisitStat
+  class PatientFileBackup
+  class PatientFileBackupRun
+}
+
+User "1" -- "0..1" Doctor
+User "1" -- "0..1" DoctorAssistant
+Doctor "1" -- "0..*" DoctorAssistant
+Specialties "1" -- "0..*" Doctor
+Area "1" -- "0..*" Doctor
+User "1" -- "0..*" Rating
+Doctor "1" -- "0..*" Rating
+User "1" -- "0..*" Favorite
+Doctor "1" -- "0..*" Favorite
+User "1" -- "0..*" Job
+Doctor "1" *-- "0..*" DoctorNotification
+
+Doctor "1" -- "0..1" Subscription
+Plan "1" -- "0..*" Subscription
+Doctor "1" -- "0..1" StorageSubscription
+
+Doctor "1" *-- "0..*" ClinicSchedule
+Doctor "1" *-- "0..*" BlockedSlot
+Doctor "1" -- "0..*" Patient
+Doctor "1" -- "0..*" Booking
+Patient "0..1" -- "0..*" Booking
+Patient "0..1" -- "0..*" Visit
+Patient "0..1" -- "0..*" Prescription
+Patient "1" *-- "0..*" PatientNote
+Patient "1" *-- "0..*" PatientFile
+Patient "0..1" -- "0..*" Payment
+Doctor "1" -- "0..*" Visit
+Doctor "1" -- "0..*" Prescription
+Doctor "1" -- "0..*" PatientNote
+Doctor "1" -- "0..*" PatientFile
+Doctor "1" -- "0..*" Payment
+Booking "1" *-- "0..*" ClinicMessage
+Doctor "1" -- "0..*" ClinicMessage
+User "0..1" -- "0..*" ClinicMessage : sender
+@enduml

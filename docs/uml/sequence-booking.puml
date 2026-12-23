@@ -1,0 +1,35 @@
+@startuml sequence-booking
+title Online Booking - Sequence Diagram
+skinparam shadowing false
+autonumber
+actor Visitor
+participant OnlineBookingController as C
+participant Doctor as D
+participant AppointmentSlotService as S
+participant BookingService as B
+database MySQL as DB
+
+Visitor -> C : POST /doctors/{doctor}/book
+C -> D : status approved & hasFeature('booking')?
+alt not eligible
+  C --> Visitor : error
+else eligible
+  C -> C : validate name, phone, date, time
+  C -> S : getAvailableSlots(doctor, date)
+  S --> C : slots
+  C -> DB : same-day booking? active online bookings < 2?
+  alt invalid data, slot unavailable or limit reached
+    C --> Visitor : error
+  else available
+    C -> B : createBooking(doctor, data)
+    B -> DB : transaction: check slot, insert Booking
+    alt slot already taken
+      B --> C : ValidationException
+      C --> Visitor : error
+    else saved
+      B --> C : Booking (pending)
+      C --> Visitor : success message
+    end
+  end
+end
+@enduml
